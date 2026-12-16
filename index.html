@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Was wäre möglich? Dein Strahlen Check</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lato@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lato@5/700.css">
+<style>
+  :root{--plum:#3a1f3d;--rose:#e7a9c4;--rose2:#f6d3e2;--gold:#f5c97a;--green:#8da276;--ink:#2b1a2c}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Lato",system-ui,sans-serif;color:#fff;min-height:100vh;
+    background:radial-gradient(ellipse at 50% 35%,#e9a5c3 0%,#c97fa6 28%,#7a3f6e 58%,#3a1f3d 85%) fixed;overflow-x:hidden}
+  #sky{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .star{position:absolute;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+  .bokeh{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffe3b8 0%,rgba(255,200,170,.35) 55%,transparent 70%);filter:blur(1px);animation:float 9s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  main{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:30px 18px 60px}
+  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;margin:0}
+  .label{display:inline-block;background:var(--green);color:#fff;padding:6px 14px;font-family:"Playfair Display",serif;font-size:15px;letter-spacing:.5px}
+  .center{text-align:center}
+  .hero{text-align:center}
+  .hero h1{font-size:clamp(34px,8vw,50px);line-height:1.15;margin:18px 0 8px;text-shadow:0 2px 18px rgba(58,31,61,.45)}
+  .hero .sub{display:inline;background:var(--ink);padding:4px 10px;line-height:1.9;font-size:18px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .startwrap{min-height:calc(100vh - 90px);display:flex;flex-direction:column;justify-content:center;align-items:center}
+  .me{width:180px;height:180px;border-radius:50%;margin-top:26px;border:3px solid rgba(245,201,122,.85);box-shadow:0 0 0 8px rgba(255,255,255,.08),0 0 40px rgba(245,201,122,.55);animation:float 7s ease-in-out infinite}
+  .by{margin-top:12px;text-align:center;font-family:"Playfair Display",serif;font-size:20px;text-shadow:0 1px 8px rgba(58,31,61,.5)}
+  .by small{display:block;font-family:"Lato",sans-serif;font-size:14px;opacity:.85;margin-top:3px}
+  .intro{margin:20px auto 0;max-width:500px;font-size:17px;line-height:1.6;text-align:center;text-shadow:0 1px 8px rgba(58,31,61,.5)}
+  .card{background:rgba(43,26,44,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:22px 20px;margin-top:18px}
+  .btn{display:inline-block;border:0;cursor:pointer;font-family:"Lato",sans-serif;font-weight:700;font-size:17px;padding:15px 28px;border-radius:999px;background:linear-gradient(135deg,#f5c97a,#e7a9c4);color:var(--ink);box-shadow:0 6px 22px rgba(245,201,122,.35);text-decoration:none;transition:transform .15s;text-align:center}
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);box-shadow:none}
+  .btn[disabled]{opacity:.4}
+  /* Fortschritt */
+  .prog{position:sticky;top:0;z-index:5;padding:12px 0 10px;background:linear-gradient(180deg,rgba(58,31,61,.85),rgba(58,31,61,0))}
+  .prog .top{display:flex;justify-content:space-between;font-size:14px;opacity:.9;margin-bottom:7px}
+  .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f5c97a,#e7a9c4);border-radius:99px;transition:width .4s}
+  .steptitle{text-align:center;margin-top:10px}
+  .steptitle h2{font-size:28px;margin-top:10px}
+  .area{font-family:"Playfair Display",serif;font-size:21px;display:flex;align-items:center;gap:8px}
+  .qq{margin-top:14px}
+  .qq p{margin:0 0 10px;font-size:16px;line-height:1.5}
+  .row{display:flex;align-items:center;gap:14px}
+  input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--gold) 0%,var(--gold) var(--p,50%),rgba(255,255,255,.25) var(--p,50%));outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#ffe7b0 45%,#f5c97a 100%);box-shadow:0 0 14px rgba(255,220,150,.9);cursor:pointer;border:0}
+  input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#ffe7b0 45%,#f5c97a 100%);box-shadow:0 0 14px rgba(255,220,150,.9);cursor:pointer;border:0}
+  .val{min-width:42px;text-align:center;font-family:"Playfair Display",serif;font-size:22px;color:var(--gold)}
+  .scale{display:flex;justify-content:space-between;gap:10px;font-size:13px;opacity:.8;margin-top:6px;padding-right:56px}
+  .scale span:last-child{text-align:right}
+  .skip{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;opacity:.9;cursor:pointer}
+  .skip input{width:20px;height:20px;accent-color:#f5c97a}
+  .off{opacity:.35;pointer-events:none}
+  .nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+  .nav .btn{flex:1;padding:14px 10px}
+  /* Ergebnis */
+  .chartwrap{display:flex;justify-content:center;margin:8px 0 4px}
+  svg text{font-family:"Lato",sans-serif}
+  .big{font-size:clamp(26px,6.5vw,34px);line-height:1.2;text-align:center;margin:6px 0 8px}
+  .msg{font-size:17px;line-height:1.6;text-align:center;margin:0}
+  .combo{font-family:"Playfair Display",serif;font-size:19px;line-height:1.45;text-align:center;margin:18px 0 0;color:var(--gold)}
+  .box h3{font-size:22px;margin:10px 0 8px}
+  .box p{font-size:16px;line-height:1.6;margin:0 0 10px}
+  .tag{display:inline-block;padding:5px 12px;font-family:"Playfair Display",serif;font-size:15px}
+  .tag.shine{background:var(--green)}
+  .tag.magic{background:var(--ink);border:1px solid var(--gold);color:var(--gold)}
+  .step{background:rgba(255,255,255,.1);border-left:3px solid var(--gold);padding:12px 14px;border-radius:10px;margin-top:8px;line-height:1.55}
+  .step b{color:var(--gold)}
+  .whatif{font-family:"Playfair Display",serif;font-size:20px;line-height:1.4;text-align:center;margin:18px 0 4px;color:var(--rose2)}
+  .list{margin:6px 0 0;padding:0;list-style:none}
+  .list li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}
+  .list li:last-child{border-bottom:0}
+  .list .nm{width:130px;flex-shrink:0}
+  .list .mini{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+  .list .mini i{display:block;height:100%;background:linear-gradient(90deg,#f5c97a,#e7a9c4)}
+  .list .n{width:34px;text-align:right;color:var(--gold);font-weight:700}
+  .me.small{display:block;width:120px;height:120px;margin:18px auto 6px}
+  .howintro{text-align:center;font-size:17px;line-height:1.6;margin:12px 0 8px}
+  .howlist{list-style:none;padding:0;margin:8px 0 0}
+  .howlist li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15.5px;line-height:1.55}
+  .howlist li:last-child{border-bottom:0}
+  .howlist span{font-size:24px;line-height:1.2}
+  .howlist b{display:block;font-family:"Playfair Display",serif;font-size:18px;color:var(--gold);margin-bottom:2px}
+  .invite p{text-align:center;font-size:17px;line-height:1.6;margin:0 0 14px}
+  .invite h2{text-align:center;font-size:26px;margin:6px 0 12px}
+  .field{margin-top:12px}
+  .field label{display:block;font-size:14px;opacity:.9;margin-bottom:5px}
+  .field input,.field textarea{width:100%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;border-radius:12px;padding:12px 14px;font:16px "Lato",sans-serif}
+  .field textarea{min-height:90px;resize:vertical}
+  .field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.55)}
+  .btns{display:flex;flex-direction:column;gap:12px;align-items:stretch;margin-top:18px}
+  .hint{font-size:13px;opacity:.75;text-align:center;line-height:1.5;margin-top:10px}
+  .note{font-size:13px;opacity:.7;text-align:center;line-height:1.5;margin-top:28px}
+  .sig{text-align:center;margin-top:26px;font-family:"Playfair Display",serif;font-size:18px}
+  .sig small{display:block;font-family:"Lato",sans-serif;font-size:14px;opacity:.8;margin-top:4px}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<main>
+
+  <section id="start">
+    <div class="startwrap">
+      <div class="hero">
+        <span class="label">Dein Strahlen Check</span>
+        <h1>Was wäre möglich? ✨</h1>
+        <span class="sub">Schau, wo du gerade stehst. Und wo dein Zauber auf dich wartet.</span>
+      </div>
+      <img class="me" src="kerstin.png" alt="Kerstin mit Wunderkerzen">
+      <div class="by">Ein Geschenk von Kerstin<small>Mentaltrainerin · InnerVision</small></div>
+      <p class="intro"><b>Jeder Mensch strahlt, wenn er in seiner Kraft ist. ✨</b><br>Wir kommen alle mit Talenten auf die Welt. Unterwegs verlieren wir sie, und mit ihnen unser Strahlen.<br><b>Finde raus, wo dein Strahlen gerade steckt.</b></p>
+      <p class="intro" style="margin-top:10px;font-size:15px;opacity:.9">10 kleine Schritte, ungefähr 4 Minuten. Es gibt kein richtig und kein falsch, nur dein ehrliches Bauchgefühl von heute.</p>
+      <div class="center" style="margin-top:22px"><button class="btn" id="go">Los geht's 🌙</button></div>
+    </div>
+  </section>
+
+  <section id="quiz" style="display:none">
+    <div class="prog">
+      <div class="top"><span id="partName"></span><span id="stepNo"></span></div>
+      <div class="bar"><i id="barFill"></i></div>
+    </div>
+    <div class="steptitle"><span class="label" id="stepLabel"></span><h2 id="stepTitle"></h2></div>
+    <div id="stepBody"></div>
+    <div class="nav">
+      <button class="btn ghost" id="back">Zurück</button>
+      <button class="btn" id="fwd">Weiter</button>
+    </div>
+  </section>
+
+  <section id="result" style="display:none">
+    <div class="center"><span class="label">Dein Ergebnis</span></div>
+    <div class="card">
+      <h2 class="big" id="headline"></h2>
+      <p class="msg" id="overall"></p>
+      <p class="combo" id="combo"></p>
+    </div>
+
+    <div class="card">
+      <div class="center"><span class="tag shine">Was in dir steckt</span></div>
+      <div class="chartwrap"><svg id="chart" viewBox="0 0 360 360" width="100%" style="max-width:360px"></svg></div>
+    </div>
+    <div class="card box">
+      <span class="tag shine">Hier strahlst du schon 🌟</span>
+      <h3 id="bestTitle"></h3><p id="bestText"></p>
+    </div>
+    <div class="card box">
+      <span class="tag magic">Hier wartet dein Zauber ✨</span>
+      <h3 id="growTitle"></h3><p id="growText"></p>
+      <div class="step"><b>Dein kleiner erster Schritt</b><br><span id="growStep"></span></div>
+      <p class="whatif" id="whatif"></p>
+    </div>
+
+    <div class="card">
+      <div class="center"><span class="tag shine">So fühlt sich dein Alltag an</span></div>
+      <div class="chartwrap"><svg id="chart2" viewBox="0 0 360 360" width="100%" style="max-width:360px"></svg></div>
+      <ul class="list" id="lifeList"></ul>
+    </div>
+    <div class="card box">
+      <span class="tag shine">Hier fühlst du dich schon wohl 🌸</span>
+      <h3 id="lBestTitle"></h3><p id="lBestText"></p>
+    </div>
+    <div class="card box">
+      <span class="tag magic">Hier darf es leichter werden 🦋</span>
+      <h3 id="lGrowTitle"></h3><p id="lGrowText"></p>
+      <div class="step"><b>Frag dich einmal ehrlich</b><br><span id="lGrowStep"></span></div>
+      <p class="whatif" id="lWhatif"></p>
+    </div>
+
+    <div class="card how">
+      <div class="center"><span class="tag shine">So arbeite ich mit dir</span></div>
+      <img class="me small" src="kerstin.png" alt="Kerstin">
+      <p class="howintro">Ich bin Kerstin. Ich hab selbst jahrelang nur funktioniert, bis gar nichts mehr ging. Heute zeig ich dir den Weg raus aus dem Funktionieren, zurück zu dir.</p>
+      <ul class="howlist">
+        <li><span>🏡</span><div><b>Bequem von daheim</b>Wir treffen uns über Zoom. Du bleibst in deinem Wohlfühlort, mit Tee und Kuscheldecke.</div></li>
+        <li><span>💭</span><div><b>Deine Gedanken</b>Wir schauen uns an, welche Sätze dich bremsen, und wie du sie veränderst. Nicht ewig in der Vergangenheit wühlen, sondern nach vorne schauen.</div></li>
+        <li><span>🌟</span><div><b>Deine Talente</b>Jedes Kind kommt mit Talenten auf die Welt. Unterwegs verlieren wir sie und machen Dinge, weil der Kopf es sagt, nicht weil sie uns rufen. Mit Human Design schauen wir, wer du wirklich bist und was dich zum Strahlen bringt.</div></li>
+        <li><span>✨</span><div><b>Dein Energiekörper</b>Mit Frequenzen und 5D Flash schau ich, wo gerade etwas feststeckt, und löse Blockaden.</div></li>
+        <li><span>🌿</span><div><b>Dein Körper</b>Klopfen, Atmen, kleine Übungen und Bewegung, die du sofort in deinen Alltag mitnimmst.</div></li>
+        <li><span>💛</span><div><b>Dein Tempo</b>Du entscheidest, wohin es geht. Ich begleite dich, und du bleibst in deiner Kraft.</div></li>
+      </ul>
+      <div class="btns"><a class="btn ghost" href="https://www.innervision.at" target="_blank" rel="noopener">Alles über mich, meine Angebote und Preise</a></div>
+    </div>
+
+    <div class="card invite">
+      <h2>Magst du mir dein Ergebnis schicken? 💛</h2>
+      <p>Dann schau ich es mir in Ruhe an und ruf dich zurück. Wir reden kurz darüber, ob es überhaupt was braucht und wenn ja, was dir guttun würde. Ganz ohne Druck.</p>
+      <div class="field"><label for="fName">Dein Vorname</label><input id="fName" placeholder="z. B. Sabine"></div>
+      <div class="field"><label for="fTel">Deine Telefonnummer für den Rückruf</label><input id="fTel" type="tel" placeholder="0664 …"></div>
+      <div class="field"><label for="fWhen">Wann erreiche ich dich am besten?</label><input id="fWhen" placeholder="z. B. Dienstag am Abend"></div>
+      <div class="field"><label for="fMsg">Was du mir noch sagen magst (freiwillig)</label><textarea id="fMsg" placeholder="Irgendwas passt nicht, aber …"></textarea></div>
+      <div class="btns">
+        <a class="btn" id="mailBtn" href="#">Per Mail an Kerstin schicken ✉️</a>
+        <a class="btn ghost" id="waBtn" href="#" target="_blank" rel="noopener">Lieber per WhatsApp schicken</a>
+      </div>
+      <p class="hint">Dein Mail Programm oder WhatsApp öffnet sich mit allem schon ausgefüllt. Du musst nur noch auf Senden drücken.</p>
+      <div class="btns"><button class="btn ghost" id="again">Nochmal machen</button></div>
+    </div>
+
+    <div class="sig">Von Herzen, Kerstin<small>Mentaltrainerin · InnerVision · innervision.at</small></div>
+    <p class="note">Dieser Check ist eine Einladung zum Hinschauen und ersetzt keine ärztliche oder therapeutische Begleitung. Deine Antworten bleiben auf deinem Handy, bis du sie selbst an mich schickst.</p>
+  </section>
+
+</main>
+<script>
+const MAIL="office@innervision.at";
+const WA="436764753114";
+
+const INNER=[
+  {key:"Energie",em:"🔋",q:"Wie viel Kraft hast du gerade für deinen Alltag?",lo:"Ich lauf auf Reserve",hi:"Voller Kraft",
+   best:"Du hast gerade richtig Kraft. Das ist wertvoll, pass gut darauf auf und gönn dir trotzdem Pausen, bevor du sie brauchst.",
+   grow:"Gerade läufst du eher auf Reserve. Das ist kein Versagen, sondern ein Zeichen, dass du lange viel gegeben hast.",
+   step:"Gönn dir heute 10 Minuten, in denen du gar nichts musst. Kein Handy, kein Aufräumen, nur du.",
+   wi:"Was wäre, wenn du wieder mit Kraft aufwachst?"},
+  {key:"Körpergefühl",em:"🌿",q:"Wie gut spürst du, was dein Körper gerade braucht?",lo:"Ich spür ihn erst, wenn's weh tut",hi:"Ich hör ihn gut",
+   best:"Du hörst gut auf deinen Körper. Er redet mit dir, und du verstehst ihn.",
+   grow:"Gerade spürst du deinen Körper eher, wenn er laut wird. Dabei flüstert er schon viel früher.",
+   step:"Leg die Hand aufs Herz, atme dreimal tief und frag dich, was brauch ich jetzt gerade?",
+   wi:"Was wäre, wenn dein Körper dein bester Wegweiser ist?"},
+  {key:"Nein sagen",em:"🛑",q:"Wie leicht fällt dir ein Nein, wenn du eigentlich keine Zeit oder Lust hast?",lo:"Ich sag immer Ja",hi:"Ganz leicht",
+   best:"Du kannst gut Nein sagen. Damit sagst du jedes Mal Ja zu dir, und das spüren die Menschen um dich.",
+   grow:"Ein Nein fühlt sich für dich oft schwer an. Viele von uns haben gelernt, dass man brav Ja sagt. Das darf sich ändern.",
+   step:"Sag diese Woche einmal bewusst Nein, zu etwas ganz Kleinem. Und spür nach, was danach passiert.",
+   wi:"Was wäre, wenn ein Nein zu anderen ein Ja zu dir ist?"},
+  {key:"Zeit für dich",em:"🕯️",q:"Wie oft nimmst du dir Zeit, die nur dir gehört?",lo:"Fast nie",hi:"Jeden Tag",
+   best:"Du nimmst dir Zeit für dich. Damit füllst du deinen Tank, bevor er leer ist. Weiter so.",
+   grow:"Für alle da, nur nicht für dich? Deine Zeit gehört gerade fast ganz den anderen.",
+   step:"Trag dir diese Woche einen fixen Termin mit dir selbst in den Kalender ein. Und halt ihn wie jeden anderen.",
+   wi:"Was wäre, wenn du dich selbst auf deine Liste schreibst?"},
+  {key:"Gedanken",em:"💭",q:"Wie freundlich redest du in Gedanken mit dir selbst?",lo:"Ziemlich streng",hi:"Liebevoll",
+   best:"Du bist liebevoll mit dir. Deine Gedanken sind wie ein guter Freund an deiner Seite.",
+   grow:"Die Stimme in deinem Kopf ist gerade ziemlich streng. Die meisten würden mit ihrer besten Freundin nie so reden.",
+   step:"Wenn du dich heute kritisierst, frag dich, würde ich so mit meiner besten Freundin reden?",
+   wi:"Was wäre, wenn du dein größter Fan wirst?"},
+  {key:"Eigene Wünsche",em:"🌠",q:"Wie gut weißt du, was du dir selbst wirklich wünschst?",lo:"Keine Ahnung",hi:"Ganz genau",
+   best:"Du weißt, was du willst. Das ist echter Zauber, denn nur wer seine Wünsche kennt, kann sie auch leben.",
+   grow:"Deine eigenen Wünsche sind gerade ein bisschen leise. Oft stehen die Wünsche von anderen einfach lauter davor.",
+   step:"Schreib drei Wünsche auf und frag dich bei jedem, will ich das oder soll ich das?",
+   wi:"Was wäre, wenn deine Wünsche wirklich deine sind?"},
+  {key:"Mut",em:"🦋",q:"Wie oft traust du dich, etwas Neues auszuprobieren?",lo:"Die Angst gewinnt",hi:"Ich trau mich",
+   best:"Du traust dich was. Mut heißt nicht, keine Angst zu haben, sondern trotzdem loszugehen, und genau das machst du.",
+   grow:"Gerade hält dich die Angst noch oft zurück. Das ist ganz normal, Mut fühlt sich am Anfang immer wie Angst an.",
+   step:"Mach heute eine Kleinigkeit zum ersten Mal. Einen neuen Weg, ein neues Rezept, ein Gespräch.",
+   wi:"Was wäre, wenn die Angst nur zeigt, dass es dir wichtig ist?"},
+  {key:"Freude",em:"🌸",q:"Wie oft lachst du richtig aus vollem Herzen?",lo:"Kaum noch",hi:"Ständig",
+   best:"Freude ist bei dir zuhause. Dein Lachen steckt an, und das ist ein Geschenk für alle um dich.",
+   grow:"Die Freude ist gerade ein bisschen untergegangen. Sie ist nicht weg, sie wartet nur darauf, dass du sie wieder einlädst.",
+   step:"Schreib dir heute Abend einen schönen Moment vom Tag auf, egal wie klein.",
+   wi:"Was wäre, wenn die kleinen Momente schon das Glück sind?"}
+];
+
+const LIFE=[
+  {key:"Job",em:"💼",skip:"Ich arbeite gerade nicht",qs:[
+    {q:"Montag, 6 Uhr in der Früh, der Wecker läutet und du musst in die Arbeit. Wie fühlt sich das an?",lo:"Ich will nur liegen bleiben",hi:"Ich freu mich drauf"},
+    {q:"Wenn du ganz ehrlich bist, ist das noch die Arbeit, die du wirklich machen willst?",lo:"Schon lange nicht mehr",hi:"Ja, voll und ganz"}],
+   best:"Du gehst gern in die Arbeit. Das ist nicht selbstverständlich, viele zählen jeden Tag die Stunden bis zum Feierabend.",
+   grow:"Die Arbeit fühlt sich für dich gerade schwer an. Viele halten das für normal. Ist es aber nicht, du verbringst einen großen Teil deines Lebens dort.",
+   ask:"Was genau macht es so schwer? Die Arbeit selbst, die Menschen dort oder das Gefühl, dass es nicht mehr deins ist?",
+   wi:"Was wäre, wenn du dich am Sonntagabend auf Montag freust?"},
+  {key:"Partnerschaft",em:"💞",skip:"Ich bin gerade Single",qs:[
+    {q:"Fühlst du dich in deiner Beziehung gesehen und gehört?",lo:"Eher allein",hi:"Total"},
+    {q:"Wenn es zwischen euch kracht, kannst du sagen, was du wirklich denkst?",lo:"Ich schluck es runter",hi:"Ja, ganz offen"}],
+   best:"Du fühlst dich in deiner Liebe wohl. Das ist ein sicherer Hafen, aus dem heraus ganz viel möglich ist.",
+   grow:"In der Liebe fühlt sich gerade etwas eng oder einsam an. Oft liegt das nicht nur am anderen, sondern daran, dass wir uns selbst zu wenig zeigen.",
+   ask:"Was würdest du deinem Partner sagen, wenn du keine Angst vor der Antwort hättest?",
+   wi:"Was wäre, wenn du so geliebt wirst, wie du wirklich bist?"},
+  {key:"Kinder",em:"🧸",skip:"Trifft auf mich nicht zu",qs:[
+    {q:"Am Abend, wenn die Kinder schlafen oder du allein bist, wie fühlst du dich?",lo:"Völlig leer",hi:"Dankbar und erfüllt"},
+    {q:"Wie oft denkst du, du müsstest eine bessere Mama oder ein besserer Papa sein?",lo:"Ständig",hi:"Fast nie"}],
+   best:"Mit deinen Kindern fühlst du dich verbunden. Du gibst ihnen, was sie am meisten brauchen, eine Mama oder einen Papa, der bei sich ist.",
+   grow:"Mit den Kindern fühlt sich gerade viel nach Pflicht und schlechtem Gewissen an. Das kennen so viele, und trotzdem musst du das nicht allein tragen.",
+   ask:"Was würdest du deinem Kind wünschen, wenn es so müde wäre wie du? Und darfst du dir das auch gönnen?",
+   wi:"Was wäre, wenn glückliche Eltern das größte Geschenk für Kinder sind?"},
+  {key:"Familie",em:"👨‍👩‍👧",qs:[
+    {q:"Das nächste Familienfest steht an. Was passiert in deinem Bauch?",lo:"Ich krieg Bauchweh",hi:"Ich freu mich riesig"}],
+   best:"Bei deiner Familie darfst du du sein. Das ist ein großes Geschenk und eine echte Kraftquelle.",
+   grow:"Familie kostet dich gerade viel Kraft. Oft spielen wir dort noch alte Rollen, die schon lange nicht mehr zu uns passen.",
+   ask:"Welche Rolle spielst du in deiner Familie? Und willst du die überhaupt noch spielen?",
+   wi:"Was wäre, wenn du bei deiner Familie einfach du sein darfst?"},
+  {key:"Freunde",em:"🤝",qs:[
+    {q:"Hast du Menschen, bei denen du einfach du sein kannst, ohne dich zu verstellen?",lo:"Eigentlich nicht",hi:"Ja, ganz viele"}],
+   best:"Du hast Menschen, bei denen du ganz du sein darfst. Die sind Gold wert.",
+   grow:"Gerade fehlen dir Menschen, bei denen du einfach sein kannst. Oder du bist bei ihnen immer die, die zuhört und stark ist.",
+   ask:"Bei wem kannst du auch mal schwach sein? Und wann hast du dich das letzte Mal bei jemandem gemeldet, einfach so?",
+   wi:"Was wäre, wenn du Menschen um dich hast, die dich auftanken?"},
+  {key:"Gesundheit",em:"🌱",qs:[
+    {q:"Wie fühlst du dich, wenn du in der Früh aufwachst?",lo:"Wie gerädert",hi:"Frisch und ausgeschlafen"}],
+   best:"Du wachst mit Energie auf. Dein Körper sagt dir damit, dass du ihm gut zuhörst.",
+   grow:"Dein Körper ist gerade oft schon in der Früh müde. Das ist meistens kein Zufall, sondern ein leises Zeichen, dass etwas zu viel ist.",
+   ask:"Was raubt dir gerade am meisten Kraft? Und was würde dein Körper sagen, wenn er reden könnte?",
+   wi:"Was wäre, wenn du wieder ausgeschlafen in den Tag startest?"},
+  {key:"Zuhause",em:"🏡",qs:[
+    {q:"Du sperrst deine Haustür auf. Kommst du dann wirklich an?",lo:"Da wartet die nächste Arbeit",hi:"Endlich daheim"}],
+   best:"Dein Zuhause ist dein Kraftort. Da kannst du auftanken und einfach sein.",
+   grow:"Zuhause wartet gerade eher die nächste Aufgabe als Erholung. Dabei soll genau das dein Ort zum Auftanken sein.",
+   ask:"Gibt es bei dir daheim einen Platz, der nur dir gehört? Und wenn nicht, wo könnte er sein?",
+   wi:"Was wäre, wenn dein Zuhause dich jeden Tag auffängt?"},
+  {key:"Geld",em:"💰",qs:[
+    {q:"Du schaust auf deinen Kontostand. Was spürst du?",lo:"Ich schau lieber nicht",hi:"Ganz entspannt"}],
+   best:"Beim Thema Geld bist du entspannt. Das gibt dir Freiheit und Raum für deine Träume.",
+   grow:"Geld macht dir gerade eher Druck oder Sorgen. Viele von uns haben schon als Kind gelernt, dass Geld knapp ist oder schwer verdient werden muss.",
+   ask:"Welchen Satz über Geld hast du als Kind oft gehört? Und glaubst du den heute noch?",
+   wi:"Was wäre, wenn Geld einfach zu dir fließen darf?"},
+  {key:"Freizeit",em:"🎨",qs:[
+    {q:"Wann hast du das letzte Mal etwas nur aus Spaß gemacht, ganz ohne Grund?",lo:"Weiß ich nicht mehr",hi:"Erst gestern"}],
+   best:"Du gönnst dir Spaß und Leichtigkeit. Genau das hält dein Strahlen am Leben.",
+   grow:"Spaß ohne Grund ist bei dir gerade ziemlich selten. Irgendwann ist alles nur noch Pflicht, und das Leben fühlt sich grau an.",
+   ask:"Was hast du als Kind stundenlang gemacht, einfach weil es Freude gemacht hat?",
+   wi:"Was wäre, wenn du wieder etwas nur aus Freude machst?"}
+];
+
+const STEPS=[
+  {part:"Teil 1 · Was in dir steckt",label:"Deine Kraft",title:"Wie geht's deinem Akku?",items:[["i",0],["i",1]]},
+  {part:"Teil 1 · Was in dir steckt",label:"Deine Grenzen",title:"Wo bleibst du?",items:[["i",2],["i",3]]},
+  {part:"Teil 1 · Was in dir steckt",label:"Deine Gedanken",title:"Was sagt die Stimme im Kopf?",items:[["i",4],["i",5]]},
+  {part:"Teil 1 · Was in dir steckt",label:"Dein Strahlen",title:"Wie viel Leichtigkeit ist da?",items:[["i",6],["i",7]]},
+  {part:"Teil 2 · Dein Alltag",label:"Arbeit",title:"Wie fühlt sich dein Job an?",items:[["l",0]]},
+  {part:"Teil 2 · Dein Alltag",label:"Liebe",title:"Wie geht's dir in der Liebe?",items:[["l",1]]},
+  {part:"Teil 2 · Dein Alltag",label:"Kinder",title:"Wie geht's dir als Mama oder Papa?",items:[["l",2]]},
+  {part:"Teil 2 · Dein Alltag",label:"Menschen",title:"Wer ist um dich?",items:[["l",3],["l",4]]},
+  {part:"Teil 2 · Dein Alltag",label:"Kraftquellen",title:"Wo tankst du auf?",items:[["l",5],["l",6]]},
+  {part:"Teil 2 · Dein Alltag",label:"Freiheit",title:"Wie viel Luft hast du?",items:[["l",7],["l",8]]}
+];
+
+/* Antworten */
+const iv=INNER.map(()=>5);
+const lv=LIFE.map(a=>a.qs.map(()=>5));
+const skipped=LIFE.map(()=>false);
+let cur=0;
+
+/* Sternenhimmel */
+(function(){
+  const sky=document.getElementById('sky');
+  for(let i=0;i<90;i++){const s=document.createElement('div');s.className='star';const z=Math.random()*2.6+0.8;
+    s.style.width=s.style.height=z+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*70+'%';
+    s.style.animationDelay=(Math.random()*3)+'s';s.style.animationDuration=(2+Math.random()*3)+'s';
+    if(z>2.8)s.style.boxShadow='0 0 8px 2px rgba(255,230,180,.9)';sky.appendChild(s);}
+  for(let i=0;i<18;i++){const b=document.createElement('div');b.className='bokeh';const z=Math.random()*46+14;
+    b.style.width=b.style.height=z+'px';b.style.left=Math.random()*100+'%';b.style.top=(72+Math.random()*26)+'%';
+    b.style.opacity=(.35+Math.random()*.5);b.style.animationDelay=(Math.random()*6)+'s';sky.appendChild(b);}
+})();
+
+function paint(el){el.style.setProperty('--p',((el.value-1)/9*100)+'%');}
+function slider(val,lo,hi,onch){
+  const w=document.createElement('div');
+  w.innerHTML=`<div class="row"><input type="range" min="1" max="10" value="${val}"><span class="val">${val}</span></div>
+  <div class="scale"><span>${lo}</span><span>${hi}</span></div>`;
+  const r=w.querySelector('input'),v=w.querySelector('.val');paint(r);
+  r.addEventListener('input',()=>{v.textContent=r.value;paint(r);onch(+r.value);});
+  return w;
+}
+
+function renderStep(){
+  const s=STEPS[cur];
+  document.getElementById('partName').textContent=s.part;
+  document.getElementById('stepNo').textContent=`Schritt ${cur+1} von ${STEPS.length}`;
+  document.getElementById('barFill').style.width=((cur+1)/STEPS.length*100)+'%';
+  document.getElementById('stepLabel').textContent=s.label;
+  document.getElementById('stepTitle').textContent=s.title;
+  const body=document.getElementById('stepBody');body.innerHTML='';
+  s.items.forEach(([t,idx])=>{
+    const c=document.createElement('div');c.className='card';
+    if(t==='i'){
+      const a=INNER[idx];
+      c.innerHTML=`<div class="area">${a.em} ${a.key}</div><div class="qq"><p>${a.q}</p></div>`;
+      c.querySelector('.qq').appendChild(slider(iv[idx],a.lo,a.hi,v=>iv[idx]=v));
+    }else{
+      const a=LIFE[idx];
+      c.innerHTML=`<div class="area">${a.em} ${a.key}</div>`;
+      const qwrap=document.createElement('div');
+      a.qs.forEach((q,qi)=>{const d=document.createElement('div');d.className='qq';d.innerHTML=`<p>${q.q}</p>`;
+        d.appendChild(slider(lv[idx][qi],q.lo,q.hi,v=>lv[idx][qi]=v));qwrap.appendChild(d);});
+      c.appendChild(qwrap);
+      if(a.skip){
+        const l=document.createElement('label');l.className='skip';
+        l.innerHTML=`<input type="checkbox" ${skipped[idx]?'checked':''}> ${a.skip}`;
+        const cb=l.querySelector('input');
+        const upd=()=>{skipped[idx]=cb.checked;qwrap.classList.toggle('off',cb.checked);};
+        cb.addEventListener('change',upd);upd();
+        c.appendChild(l);
+      }
+    }
+    body.appendChild(c);
+  });
+  document.getElementById('back').style.visibility=cur===0?'hidden':'visible';
+  document.getElementById('fwd').textContent=cur===STEPS.length-1?'Zeig mir mein Strahlen ✨':'Weiter';
+}
+
+const show=id=>{['start','quiz','result'].forEach(x=>document.getElementById(x).style.display=x===id?'block':'none');window.scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('go').onclick=()=>{cur=0;renderStep();show('quiz');};
+document.getElementById('back').onclick=()=>{if(cur>0){cur--;renderStep();window.scrollTo({top:0,behavior:'smooth'});}};
+document.getElementById('fwd').onclick=()=>{
+  if(cur<STEPS.length-1){cur++;renderStep();window.scrollTo({top:0,behavior:'smooth'});}
+  else{render();show('result');}
+};
+document.getElementById('again').onclick=()=>{cur=0;renderStep();show('quiz');};
+
+function minMax(vals){let bi=0,gi=0;vals.forEach((v,i)=>{if(v>vals[bi])bi=i;if(v<vals[gi])gi=i;});if(bi===gi)gi=(bi+1)%vals.length;return[bi,gi];}
+
+function drawChart(svgId,labels,vals){
+  const svg=document.getElementById(svgId),cx=180,cy=180,R=112,n=vals.length;
+  const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+r*Math.cos(a),cy+r*Math.sin(a)];};
+  const F=svgId+'F',G=svgId+'G';
+  let h=`<defs><radialGradient id="${F}"><stop offset="0%" stop-color="#ffe7b0" stop-opacity=".9"/><stop offset="100%" stop-color="#e7a9c4" stop-opacity=".55"/></radialGradient>
+  <filter id="${G}"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  [2,4,6,8,10].forEach(l=>{h+=`<polygon points="${labels.map((_,i)=>pt(i,R*l/10).join(',')).join(' ')}" fill="none" stroke="rgba(255,255,255,${l===10?.35:.15})"/>`;});
+  labels.forEach((_,i)=>{const[x,y]=pt(i,R);h+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(255,255,255,.15)"/>`;});
+  h+=`<polygon points="${vals.map((v,i)=>pt(i,R*v/10).join(',')).join(' ')}" fill="url(#${F})" stroke="#f5c97a" stroke-width="2.5" filter="url(#${G})"/>`;
+  vals.forEach((v,i)=>{const[x,y]=pt(i,R*v/10);h+=`<circle cx="${x}" cy="${y}" r="5" fill="#fff" filter="url(#${G})"/>`;});
+  labels.forEach((l,i)=>{const[x,y]=pt(i,R+28);const an=Math.abs(x-cx)<10?'middle':(x>cx?'start':'end');
+    h+=`<text x="${x}" y="${y}" fill="#fff" font-size="12.5" text-anchor="${an}" dominant-baseline="middle">${l}</text>`;});
+  svg.innerHTML=h;
+}
+
+let summary="";
+function render(){
+  const avgArr=a=>a.reduce((s,v)=>s+v,0)/a.length;
+  const lifeIdx=LIFE.map((_,i)=>i).filter(i=>!skipped[i]);
+  const lScore=lifeIdx.map(i=>Math.round(avgArr(lv[i])*10)/10);
+  const L=lifeIdx.map(i=>LIFE[i]);
+
+  drawChart('chart',INNER.map(a=>a.em+' '+a.key),iv);
+  drawChart('chart2',L.map(a=>a.em+' '+a.key),lScore);
+
+  const list=document.getElementById('lifeList');list.innerHTML='';
+  L.forEach((a,k)=>{const li=document.createElement('li');
+    li.innerHTML=`<span class="nm">${a.em} ${a.key}</span><span class="mini"><i style="width:${lScore[k]*10}%"></i></span><span class="n">${String(lScore[k]).replace('.',',')}</span>`;list.appendChild(li);});
+
+  const all=iv.concat(lScore),avg=avgArr(all);
+  let head,msg;
+  if(avg>=7.5){head="Du strahlst schon richtig ✨";msg="Da ist so viel Licht in dir. Jetzt geht es nur noch darum, es noch bewusster zu leben und es dir selbst zu gönnen.";}
+  else if(avg>=5){head="Dein Strahlen ist da 🌙";msg="Manches läuft schon richtig schön, anderes ist noch ein bisschen müde. Genau da wartet dein Zauber, und er ist näher, als du denkst.";}
+  else{head="Dein Strahlen ist nur gerade leise 💛";msg="Vieles fühlt sich im Moment schwer an. Das bleibt nicht so. Du hast diesen Check gemacht, und das ist schon der erste Schritt zu dir.";}
+  document.getElementById('headline').textContent=head;
+  document.getElementById('overall').textContent=msg;
+
+  const[bi,gi]=minMax(iv);const B=INNER[bi],Gr=INNER[gi];
+  const[lbi,lgi]=minMax(lScore);const LB=L[lbi],LG=L[lgi];
+  const combo=`Dein Zauber wartet beim Thema ${Gr.key}, und am meisten spürst du das gerade im Bereich ${LG.key}.`;
+  document.getElementById('combo').textContent=combo+' ✨';
+  const set=(id,t)=>document.getElementById(id).textContent=t;
+  set('bestTitle',B.em+' '+B.key);set('bestText',B.best);
+  set('growTitle',Gr.em+' '+Gr.key);set('growText',Gr.grow);set('growStep',Gr.step);set('whatif',Gr.wi);
+  set('lBestTitle',LB.em+' '+LB.key);set('lBestText',LB.best);
+  set('lGrowTitle',LG.em+' '+LG.key);set('lGrowText',LG.grow);set('lGrowStep',LG.ask);set('lWhatif',LG.wi);
+
+  const f=x=>String(x).replace('.',',');
+  summary="Was in mir steckt\n"+INNER.map((a,i)=>`${a.key} ${iv[i]}/10`).join("\n")+
+    "\n\nMein Alltag\n"+LIFE.map((a,i)=>skipped[i]?`${a.key} (${a.skip})`:`${a.key} ${f(Math.round(avgArr(lv[i])*10)/10)}/10`).join("\n")+
+    "\n\n"+combo;
+}
+
+function buildMsg(){
+  const n=document.getElementById('fName').value.trim(),t=document.getElementById('fTel').value.trim(),
+    w=document.getElementById('fWhen').value.trim(),m=document.getElementById('fMsg').value.trim();
+  let s=`Hallo Kerstin,\n\nich hab gerade deinen Strahlen Check gemacht und würde mich über einen Rückruf freuen.\n\n${summary}\n`;
+  if(m)s+=`\nWas ich dir noch sagen mag\n${m}\n`;
+  s+=`\nName ${n||'-'}\nTelefon ${t||'-'}\nAm besten erreichbar ${w||'-'}\n\nLiebe Grüße\n${n}`;
+  return s;
+}
+document.getElementById('mailBtn').addEventListener('click',e=>{
+  e.preventDefault();
+  location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Mein Strahlen Check Ergebnis')}&body=${encodeURIComponent(buildMsg())}`;
+});
+document.getElementById('waBtn').addEventListener('click',e=>{
+  e.currentTarget.href=`https://wa.me/${WA}?text=${encodeURIComponent(buildMsg())}`;
+});
+</script>
+</body>
+</html>
