@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deine Atempause für dich</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lato@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lato@5/700.css">
+<style>
+  :root{--beere:#842652;--dunkel:#3a1f3d;--gold:#f5c97a}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Lato",system-ui,sans-serif;color:#fff;min-height:100vh;
+    background:radial-gradient(ellipse at 50% 30%,#d98aa9 0%,#b45a82 30%,#842652 60%,#3a1f3d 92%) fixed}
+  main{max-width:560px;margin:0 auto;padding:40px 20px 60px;text-align:center}
+  h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(32px,8vw,46px);line-height:1.15;margin:18px 0 10px;text-shadow:0 2px 18px rgba(58,31,61,.45)}
+  .me{width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid rgba(245,201,122,.85);box-shadow:0 0 40px rgba(245,201,122,.5)}
+  p{font-size:18px;line-height:1.6;margin:12px 0;text-shadow:0 1px 8px rgba(58,31,61,.5)}
+  .card{background:rgba(43,26,44,.5);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:24px 20px;margin-top:26px}
+  .kreis{width:120px;height:120px;margin:6px auto 18px;border-radius:50%;background:radial-gradient(circle,#ffe3b8 0%,rgba(245,201,122,.45) 55%,transparent 72%);animation:atmen 10s ease-in-out infinite}
+  @keyframes atmen{0%,100%{transform:scale(.75);opacity:.7}50%{transform:scale(1.1);opacity:1}}
+  audio{width:100%;margin-top:6px}
+  .bald{display:none;font-size:17px}
+  .sig{margin-top:30px;font-family:"Playfair Display",serif;font-size:22px}
+  .sig small{display:block;font-family:"Lato",sans-serif;font-size:14px;opacity:.85;margin-top:4px}
+  a{color:var(--gold)}
+</style>
+</head>
+<body>
+<main>
+  <img class="me" src="../kerstin.jpg" alt="Kerstin">
+  <h1>Deine Atempause für dich</h1>
+  <p>Schön, dass du da bist 🤍<br>Such dir einen ruhigen Platz, setz dich bequem hin und gönn dir ein paar Minuten nur für dich.</p>
+  <div class="card">
+    <div class="kreis"></div>
+    <audio id="audio" controls preload="metadata" src="atemmeditation.mp3"></audio>
+    <p class="bald" id="bald">Deine Atemmeditation kommt in den nächsten Tagen hierher. Schau bald wieder vorbei 🤍</p>
+  </div>
+  <p style="margin-top:24px">Du musst nichts richtig machen. Einfach atmen.</p>
+  <div class="sig">Kerstin<small>Mentaltraining · 5D Flash · Human Design<br><a href="https://www.instagram.com/innervision_kerstin/">@innervision_kerstin</a></small></div>
+</main>
+<script>
+  var a=document.getElementById('audio');
+  a.addEventListener('error',function(){a.style.display='none';document.getElementById('bald').style.display='block';});
+</script>
+</body>
+</html>
