@@ -33,6 +33,16 @@
   .uebung{border-color:rgba(245,201,122,.6)}
   .preis{text-align:center;border-color:rgba(245,201,122,.7)}
   .preis .betrag{font-family:"Playfair Display",serif;font-size:40px;color:var(--gold);margin:4px 0}
+  .ich{display:flex;gap:16px;align-items:center;text-align:left;max-width:460px;margin:0 auto}
+  .ich .me{flex:0 0 110px;width:110px;height:110px}
+  .ich p{font-size:16px;margin:0}
+  details{border-top:1px solid rgba(255,255,255,.18);padding:12px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";float:right;color:var(--gold)}
+  details[open] summary:after{content:"−"}
+  details p{margin:8px 0 0;font-size:16px}
   .klein{font-size:15px;opacity:.85}
   .cta{text-align:center}
   .btn{display:block;margin:12px auto 0;max-width:340px;font-weight:700;font-size:17px;padding:15px 24px;border-radius:999px;background:linear-gradient(135deg,#f5c97a,#e7a9c4);color:var(--ink);text-decoration:none;box-shadow:0 6px 22px rgba(245,201,122,.35)}
@@ -47,7 +57,7 @@
 <body>
 <main>
   <div class="top">
-    <img class="me" src="../kerstin.jpg" alt="Kerstin">
+    <div class="ich"><img class="me" src="../kerstin.jpg" alt="Kerstin"><p>Ich bin Kerstin, Mentaltrainerin, Human Design Mentorin und ich arbeite mit dem 5D Flash. Ich hab selbst viele Umwege gemacht und begleite dich, damit du nicht so viele machen musst.</p></div>
     <div><span class="label">Emotionsblockaden</span></div>
     <h1>Wenn da was feststeckt</h1>
   </div>
@@ -76,10 +86,18 @@
     <h2>Wichtig für dich</h2>
     <p class="klein">Das ist eine energetische und mentale Begleitung, keine Therapie und kein Heilversprechen. Wenn es dir länger richtig schlecht geht, hol dir bitte auch ärztliche oder therapeutische Unterstützung.</p>
   </div>
+  <div class="card">
+    <h2>Fragen und Antworten</h2>
+    <details><summary>Findet das online statt?</summary><p>Ja, alles findet online statt. Du bleibst gemütlich daheim, mit Tee und Kuscheldecke.</p></details>
+    <details><summary>Wie fangen wir an?</summary><p>Du schreibst mir, ich meld mich innerhalb von 24 Stunden und wir machen ein kurzes Kennenlerngespräch. Das ist unverbindlich.</p></details>
+    <details><summary>Wie zahle ich?</summary><p>Du bekommst von mir eine Rechnung und zahlst einfach per Überweisung.</p></details>
+    <details><summary>Kann ich einen Termin verschieben?</summary><p>Ja, bis 12 Stunden vorher, ganz unkompliziert.</p></details>
+    <details><summary>Was, wenn es für mich nicht passt?</summary><p>Dann sagst du es mir einfach und es gibt keine weiteren Termine. Ganz ohne schlechtes Gewissen.</p></details>
+  </div>
 
   <div class="card cta">
     <h2>Klingt nach dir?</h2>
-    <p>Dann schreib mir STRAHLEN auf Instagram oder einfach auf WhatsApp. Ganz unverbindlich. Wir schauen gemeinsam, ob es für dich passt.</p>
+    <p>Dann schreib mir einfach auf Instagram oder WhatsApp. Ich meld mich innerhalb von 24 Stunden und wir machen ein kurzes Kennenlerngespräch. Unverbindlich und online.</p>
     <a class="btn" href="https://ig.me/m/innervision_kerstinpueringer">Schreib mir auf Instagram</a>
     <a class="btn ghost" href="https://wa.me/436764753114?text=Hallo%20Kerstin%2C%20ich%20interessiere%20mich%20f%C3%BCr%20das%20Thema%20Emotionsblockaden">Schreib mir auf WhatsApp</a>
   </div>

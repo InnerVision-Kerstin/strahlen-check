@@ -108,7 +108,7 @@
       <div class="hero">
         <span class="label">Dein Strahlen Check</span>
         <h1>Was wäre möglich? ✨</h1>
-        <span class="sub">Schau, wo du gerade stehst. Und wo dein Zauber auf dich wartet.</span>
+        <span class="sub">Schau, wo du gerade stehst. Und wo dein Strahlen auf dich wartet.</span>
       </div>
       <img class="me" src="kerstin.jpg" alt="Kerstin mit Wunderkerzen">
       <div class="by">Ein Geschenk von Kerstin<small>Mentaltrainerin · InnerVision</small></div>
@@ -148,7 +148,7 @@
       <h3 id="bestTitle"></h3><p id="bestText"></p>
     </div>
     <div class="card box">
-      <span class="tag magic">Hier wartet dein Zauber ✨</span>
+      <span class="tag magic">Hier wartet dein Strahlen ✨</span>
       <h3 id="growTitle"></h3><p id="growText"></p>
       <div class="step"><b>Dein kleiner erster Schritt</b><br><span id="growStep"></span></div>
       <p class="whatif" id="whatif"></p>
@@ -173,12 +173,12 @@
     <div class="card how">
       <div class="center"><span class="tag shine">So arbeite ich mit dir</span></div>
       <img class="me small" src="kerstin.jpg" alt="Kerstin">
-      <p class="howintro">Ich bin Kerstin. Ich hab selbst jahrelang nur funktioniert, bis gar nichts mehr ging. Heute zeig ich dir den Weg raus aus dem Funktionieren, zurück zu dir.</p>
+      <p class="howintro">Ich bin Kerstin, Mentaltrainerin, Human Design Mentorin und ich arbeite mit dem 5D Flash. Ich hab selbst viele Umwege gemacht und begleite dich, damit du nicht so viele machen musst.</p>
       <ul class="howlist">
         <li><span>🏡</span><div><b>Bequem von daheim</b>Wir treffen uns über Zoom. Du bleibst in deinem Wohlfühlort, mit Tee und Kuscheldecke.</div></li>
         <li><span>💭</span><div><b>Deine Gedanken</b>Wir schauen uns an, welche Sätze dich bremsen, und wie du sie veränderst. Nicht ewig in der Vergangenheit wühlen, sondern nach vorne schauen.</div></li>
         <li><span>🌟</span><div><b>Deine Talente</b>Jedes Kind kommt mit Talenten auf die Welt. Unterwegs verlieren wir sie und machen Dinge, weil der Kopf es sagt, nicht weil sie uns rufen. Mit Human Design schauen wir, wer du wirklich bist und was dich zum Strahlen bringt.</div></li>
-        <li><span>✨</span><div><b>Dein Energiekörper</b>Mit Frequenzen und 5D Flash schau ich, wo gerade etwas feststeckt, und löse Blockaden.</div></li>
+        <li><span>✨</span><div><b>Dein Energiekörper</b>Mit dem 5D Flash schau ich, wo gerade etwas feststeckt, und mach eine Schwingungsanpassung.</div></li>
         <li><span>🌿</span><div><b>Dein Körper</b>Klopfen, Atmen, kleine Übungen und Bewegung, die du sofort in deinen Alltag mitnimmst.</div></li>
         <li><span>💛</span><div><b>Dein Tempo</b>Du entscheidest, wohin es geht. Ich begleite dich, und du bleibst in deiner Kraft.</div></li>
       </ul>
@@ -236,7 +236,7 @@ const INNER=[
    step:"Wenn du dich heute kritisierst, frag dich, würde ich so mit meiner besten Freundin reden?",
    wi:"Was wäre, wenn du dein größter Fan wirst?"},
   {key:"Eigene Wünsche",em:"🌠",q:"Wie gut weißt du, was du dir selbst wirklich wünschst?",lo:"Keine Ahnung",hi:"Ganz genau",
-   best:"Du weißt, was du willst. Das ist echter Zauber, denn nur wer seine Wünsche kennt, kann sie auch leben.",
+   best:"Du weißt, was du willst. Das ist echte Stärke, denn nur wer seine Wünsche kennt, kann sie auch leben.",
    grow:"Deine eigenen Wünsche sind gerade ein bisschen leise. Oft stehen die Wünsche von anderen einfach lauter davor.",
    step:"Schreib drei Wünsche auf und frag dich bei jedem, will ich das oder soll ich das?",
    wi:"Was wäre, wenn deine Wünsche wirklich deine sind?"},
@@ -432,14 +432,14 @@ function render(){
   const all=iv.concat(lScore),avg=avgArr(all);
   let head,msg;
   if(avg>=7.5){head="Du strahlst schon richtig ✨";msg="Da ist so viel Licht in dir. Jetzt geht es nur noch darum, es noch bewusster zu leben und es dir selbst zu gönnen.";}
-  else if(avg>=5){head="Dein Strahlen ist da 🌙";msg="Manches läuft schon richtig schön, anderes ist noch ein bisschen müde. Genau da wartet dein Zauber, und er ist näher, als du denkst.";}
+  else if(avg>=5){head="Dein Strahlen ist da 🌙";msg="Manches läuft schon richtig schön, anderes ist noch ein bisschen müde. Genau da wartet dein Strahlen, und es ist näher, als du denkst.";}
   else{head="Dein Strahlen ist nur gerade leise 💛";msg="Vieles fühlt sich im Moment schwer an. Das bleibt nicht so. Du hast diesen Check gemacht, und das ist schon der erste Schritt zu dir.";}
   document.getElementById('headline').textContent=head;
   document.getElementById('overall').textContent=msg;
 
   const[bi,gi]=minMax(iv);const B=INNER[bi],Gr=INNER[gi];
   const[lbi,lgi]=minMax(lScore);const LB=L[lbi],LG=L[lgi];
-  const combo=`Dein Zauber wartet beim Thema ${Gr.key}, und am meisten spürst du das gerade im Bereich ${LG.key}.`;
+  const combo=`Dein Strahlen wartet beim Thema ${Gr.key}, und am meisten spürst du das gerade im Bereich ${LG.key}.`;
   document.getElementById('combo').textContent=combo+' ✨';
   const set=(id,t)=>document.getElementById(id).textContent=t;
   set('bestTitle',B.em+' '+B.key);set('bestText',B.best);
