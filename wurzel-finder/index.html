@@ -361,6 +361,7 @@ function renderResult(){
    </div></div>`;
   const helps=[T.help,"Wenn's dir gerade richtig schlecht geht, ist die <b>Telefonseelsorge unter 142</b> rund um die Uhr gratis für dich da. Und eine Ärztin oder Psychotherapeutin ist immer eine gute Adresse."].filter(Boolean);
   h+=`<div class="card help">${helps.map(x=>`<p style="margin:6px 0">${x}</p>`).join('')}</div>`;
+  h+=`<div class="card"><h3 class="center">Willst du mehr wissen?</h3><div class="btns"><a class="btn ghost" href="../mentaltraining/">Mentaltraining</a><a class="btn ghost" href="../selbstliebe/">Selbstliebe</a><a class="btn ghost" href="../emotionsblockaden/">Emotionsblockaden</a><a class="btn ghost" href="../5d-flash/">5D Flash</a></div></div>`;
   h+=`<div class="btns"><button class="btn ghost" id="again">Anderes Thema anschauen</button></div>
    <p class="small" style="margin-top:22px">Von Herzen, Kerstin · Mentaltrainerin · InnerVision · innervision.at<br>Dieser Test ist keine Diagnose und ersetzt keine ärztliche oder therapeutische Begleitung. Deine Antworten werden nirgends gespeichert.</p>`;
   app.innerHTML=h;
