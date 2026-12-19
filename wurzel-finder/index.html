@@ -48,7 +48,16 @@
   .q p{margin:0 0 12px;font-size:17px}
   .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
   .opts button,.multi button{border:1.5px solid var(--line);background:var(--chip);color:var(--text);border-radius:12px;padding:11px 3px;font:500 14px "Jost",sans-serif;cursor:pointer}
-  .opts button.on,.multi button.on{background:var(--beere);border-color:var(--beere);color:#fff}
+  .opts button,.multi button{box-shadow:0 2px 0 rgba(107,33,64,.25);font-weight:600}
+  .opts button.o0,.chip.o0{background:#fbeef1;border-color:#e7b9c6}
+  .opts button.o1,.chip.o1{background:#f3cfd9;border-color:#d996aa}
+  .opts button.o2,.chip.o2{background:#e3a3b7;border-color:#b85d7b}
+  .opts button.o3,.chip.o3{background:#ece6dc;border-color:#c9bfae}
+  .multi button{background:#f3cfd9;border-color:#d996aa}
+  @media (prefers-color-scheme:dark){.opts button.o0,.chip.o0{background:#4a2333;border-color:#7a3d55}.opts button.o1,.chip.o1{background:#6b2f48;border-color:#9a5070}.opts button.o2,.chip.o2{background:#8f3d5f;border-color:#c06a8d}.opts button.o3,.chip.o3{background:#3f3530;border-color:#6d5f55}.multi button{background:#6b2f48;border-color:#9a5070}}
+  .opts button.on,.multi button.on{background:var(--beere)!important;border-color:var(--gold)!important;color:#fff;box-shadow:0 0 0 2px var(--gold)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+  .chip{display:inline-block;border:1.5px solid;border-radius:12px;padding:8px 12px;font-weight:600;font-size:14.5px;color:var(--text);box-shadow:0 2px 0 rgba(107,33,64,.25)}
   .multi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
   .multi button{padding:14px 6px;font-size:15.5px}
   .nav{display:flex;gap:12px;margin-top:20px}
@@ -246,9 +255,14 @@ function renderStart(){
   </div>
   <div class="card">
     <h3>Was ist ein Muster?</h3>
-    <p>Ein Muster ist etwas, das du immer wieder gleich machst, fast automatisch. Du isst weiter, obwohl du satt bist. Du sagst Ja, obwohl du Nein meinst. Meistens hat das einen Grund, und der liegt oft in deiner Kindheit. Damals war das Muster klug, es hat dir geholfen. Heute kostet es dich vielleicht Kraft.</p>
+    <p>Ein Muster ist ein Verhalten, das du immer wieder gleich machst. Fast automatisch, ohne nachzudenken. Du isst weiter, obwohl du satt bist. Du sagst Ja, obwohl du Nein meinst.</p>
+    <p><b>Jedes Muster hat einen Ursprung.</b> Und dieser Ursprung wurde in deiner Kindheit gelegt, meistens schon in den ersten Lebensjahren. Ganz unbewusst. Du hast damals einfach gelernt, was du tun musst, damit du geliebt wirst und dazugehörst.</p>
+    <p>Damals war das klug, es hat dir geholfen. Heute kostet es dich vielleicht Kraft. Und weil es so früh passiert ist, merkst du gar nicht, dass es ein Muster ist. Es fühlt sich einfach an wie „so bin ich halt“.</p>
     <h3 style="margin-top:14px">So geht der Test</h3>
-    <p>Du wählst ein Thema. Dann kommen 8 Sätze zu heute und 20 Sätze zu früher. Du tippst an, gar nicht, manchmal, oft oder weiß ich nicht. Am Ende siehst du, welche Muster bei dir am lautesten sind und wo sie herkommen könnten. Dauert ungefähr 5 Minuten.</p>
+    <p>1. Du tippst unten ein Thema an.<br>2. Dann kommen 8 Sätze zu heute und 20 Sätze zu früher.<br>3. Bei jedem Satz tippst du einen dieser Knöpfe an</p>
+    <div class="chips"><span class="chip o0">Gar nicht</span><span class="chip o1">Manchmal</span><span class="chip o2">Oft</span><span class="chip o3">Weiß ich nicht</span></div>
+    <p>4. Am Ende siehst du, welche Muster bei dir am lautesten sind und wo sie herkommen können.</p>
+    <p class="small" style="text-align:left">Dauert ungefähr 5 Minuten. Mit Zurück kannst du jederzeit was ändern.</p>
     <p class="hint">🤍 Das ist keine Diagnose, sondern eine Einladung zum Hinschauen. Es gibt kein richtig und kein falsch. Nichts wird gespeichert.</p>
   </div>
   <div class="card">
@@ -273,9 +287,9 @@ function renderStep(){
   if(s.kind==="q"){
     const first=s.id==="f0";
     app.innerHTML=`<div class="steph"><span class="tag">${s.early?'Früher':'Heute'} · ${T.name}</span><h2>${s.title}</h2></div>
-    ${first?'<p class="hint"><b>Jetzt gehen wir zurück in deine Kindheit.</b> Denk an die Zeit, als du ungefähr 5 bis 12 Jahre alt warst. Wenn du dich nicht erinnern kannst, tipp einfach weiß ich nicht.</p>':''}
+    ${first?'<p class="hint"><b>Jetzt gehen wir zurück in deine Kindheit.</b> Denk an alles, woran du dich von früher erinnerst. Vieles ist schon in den ersten Lebensjahren passiert, da hat man oft keine Erinnerung mehr. Dann tipp einfach Weiß ich nicht, das zählt nicht mit.</p>':''}
     <p class="hint">${s.hint}</p>
-    ${s.qs.map(([q],i)=>`<div class="card q"><p>${q}</p><div class="opts" data-i="${i}">${OPTS.map(([t,v],j)=>`<button data-j="${j}"${ans[s.id+i]===j?' class="on"':''}>${t}</button>`).join('')}</div></div>`).join('')}
+    ${s.qs.map(([q],i)=>`<div class="card q"><p>${q}</p><div class="opts" data-i="${i}">${OPTS.map(([t,v],j)=>`<button data-j="${j}" class="o${j}${ans[s.id+i]===j?' on':''}">${t}</button>`).join('')}</div></div>`).join('')}
     ${navHtml(false)}`;
     app.querySelectorAll('.opts').forEach(o=>o.querySelectorAll('button').forEach(b=>b.onclick=()=>{ans[s.id+o.dataset.i]=+b.dataset.j;o.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('miss').textContent='';}));
     bindNav(()=>{if(s.qs.some((_,i)=>ans[s.id+i]===undefined)){document.getElementById('miss').textContent='Magst du noch bei jedem Satz was antippen? 🤍';return false;}return true;});
