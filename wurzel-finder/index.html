@@ -213,11 +213,11 @@ const SHARED=[
 ];
 
 const BODY={
- magen:{n:"Magen",em:"🫃",rw:"„Das liegt mir schwer im Magen.“",bel:"Wenn du vieles runterschluckst, kann sich Anspannung im Bauch zeigen, als Druck, Grummeln oder Enge.",gut:"Leg beide Hände auf den Bauch und atme so, dass sich die Hände heben. Fünf ruhige Atemzüge. Und iss, wenn's geht, langsam und ohne Handy."},
+ magen:{n:"Magen",em:"🫃",rw:"„Das liegt mir schwer im Magen.“",bel:"Wenn du vieles runterschluckst, kann sich Anspannung im Bauch zeigen, als Druck, Grummeln oder Enge.",hd:"Im Human Design hängt der Magen mit dem Herz Zentrum zusammen, da geht's um deinen Wert und deine Willenskraft. Gleich daneben im Bauch sitzt das Solarplexus Zentrum mit deinen Gefühlen.",gut:"Leg beide Hände auf den Bauch und atme so, dass sich die Hände heben. Fünf ruhige Atemzüge. Und iss, wenn's geht, langsam und ohne Handy."},
  schultern:{n:"Schultern und Nacken",em:"🧣",rw:"„Ich trag die ganze Last auf meinen Schultern.“",bel:"Wenn du viel trägst und immer auf der Hut bist, ziehst du die Schultern oft hoch, ohne es zu merken.",gut:"Zieh die Schultern ganz hoch zu den Ohren, halt kurz, und lass sie mit dem Ausatmen fallen. Dreimal. Wärme im Nacken tut vielen gut."},
- hals:{n:"Hals",em:"🗣️",rw:"„Mir bleibt das Wort im Hals stecken.“",bel:"Wenn du oft runterschluckst, was du sagen willst, kann sich das wie ein Kloß im Hals anfühlen.",gut:"Summ eine Minute lang ein Lied, das du magst. Und sprich einen Satz laut aus, den du dir sonst verkneifst, auch wenn's nur allein im Auto ist."},
- kiefer:{n:"Kiefer",em:"😬",rw:"„Zähne zusammenbeißen und durch.“",bel:"Wer sich ständig zusammenreißt, beißt oft wortwörtlich die Zähne zusammen, manchmal sogar in der Nacht.",gut:"Lippen zu, Zähne auseinander, Zunge locker. Massier mit den Fingerspitzen in kleinen Kreisen vor den Ohren, da sitzen die Kaumuskeln."},
- kreuz:{n:"Kreuz und unterer Rücken",em:"🪨",rw:"„Da hab ich mir zu viel aufgeladen.“",bel:"Wenn du viel trägst und wenig Halt bekommst, spürst du das oft im Kreuz.",gut:"Leg dich auf den Rücken, zieh die Knie zur Brust und schaukel sanft hin und her. Und geh jeden Tag ein paar Minuten spazieren."}
+ hals:{n:"Hals",em:"🗣️",rw:"„Mir bleibt das Wort im Hals stecken.“",bel:"Wenn du oft runterschluckst, was du sagen willst, kann sich das wie ein Kloß im Hals anfühlen.",hd:"Im Human Design gehört der Hals zum Kehlzentrum. Das ist das Zentrum fürs Sprechen und dafür, dass du dich zeigst.",gut:"Summ eine Minute lang ein Lied, das du magst. Und sprich einen Satz laut aus, den du dir sonst verkneifst, auch wenn's nur allein im Auto ist."},
+ kiefer:{n:"Kiefer",em:"😬",rw:"„Zähne zusammenbeißen und durch.“",bel:"Wer sich ständig zusammenreißt, beißt oft wortwörtlich die Zähne zusammen, manchmal sogar in der Nacht.",hd:"Der Kiefer liegt im Human Design ganz nah am Kehlzentrum, dem Zentrum fürs Sprechen. Was nicht gesagt werden darf, wird oft festgebissen.",gut:"Lippen zu, Zähne auseinander, Zunge locker. Massier mit den Fingerspitzen in kleinen Kreisen vor den Ohren, da sitzen die Kaumuskeln."},
+ kreuz:{n:"Kreuz und unterer Rücken",em:"🪨",rw:"„Da hab ich mir zu viel aufgeladen.“",bel:"Wenn du viel trägst und wenig Halt bekommst, spürst du das oft im Kreuz.",hd:"Im Human Design sitzt ganz unten das Wurzelzentrum, das Zentrum für Druck und Stress. Ist es bei dir offen, nimmst du den Druck der anderen besonders leicht mit auf.",gut:"Leg dich auf den Rücken, zieh die Knie zur Brust und schaukel sanft hin und her. Und geh jeden Tag ein paar Minuten spazieren."}
 };
 const BODYOPTS=[["magen","Magen"],["schultern","Schultern und Nacken"],["hals","Hals"],["kiefer","Kiefer"],["kreuz","Kreuz und unterer Rücken"],["nirgends","Nirgends"],["weissnicht","Weiß ich nicht"]];
 const OPTS=[["Gar nicht",0],["Manchmal",1],["Oft",2],["Weiß ich nicht",null]];
@@ -336,7 +336,7 @@ function patCard(k,pct){
    <div class="part"><h3>Heute</h3><p>${P.heute} ${P.t[topic]}</p></div>
    <div class="part"><h3>Der Zusammenhang</h3><p>${P.zus}</p></div>
    <div class="step"><b>Dein kleiner Schritt</b><br>${P.schritt}</div>
-   <p class="blick"><span class="hand" style="display:block;font-size:22px">Kerstins Blick</span>${P.blick}</p>
+   <p class="blick"><span class="hand" style="display:block;font-size:22px">Kerstins Blick</span>${P.blick.replace(/\. /g,".<br>")}</p>
    ${videoHtml(k)}</div>`;
 }
 
@@ -361,8 +361,8 @@ function renderResult(){
   if(satz){h+=`<div class="card center"><span class="tag">Dein Satz von damals</span><p class="satz">„${esc(satz)}“</p>${wer?`<p class="hand" style="margin:0">${esc(wer)}</p>`:''}<p class="small">Dieser Satz war damals vielleicht gut gemeint. Heute darfst du entscheiden, ob er noch für dich gilt.</p></div>`;}
   if(bodyK.length){
     h+=`<div class="card"><span class="tag">Dein Körper</span><p class="small" style="text-align:left;margin-top:8px">Unsere Sprache weiß oft schon lang, was wir im Körper spüren.</p>`+
-    bodyK.map(k=>{const B=BODY[k];return `<div class="body part"><h3 style="font-family:'Playfair Display',serif;text-transform:none;letter-spacing:0;font-size:21px;color:inherit">${B.em} ${B.n}</h3><p class="rw">${B.rw}</p><p>${B.bel}</p><div class="step"><b>Was zusätzlich guttun kann</b><br>${B.gut}</div></div>`;}).join('')+
-    `<p class="hint">🩺 Wenn du Beschwerden hast, lass sie bitte immer ärztlich abklären. Die Redewendungen sind ein Bild, keine Erklärung für eine Krankheit.</p></div>`;
+    bodyK.map(k=>{const B=BODY[k];return `<div class="body part"><h3 style="font-family:'Playfair Display',serif;text-transform:none;letter-spacing:0;font-size:21px;color:inherit">${B.em} ${B.n}</h3><p class="rw">${B.rw}</p><p>${B.bel}</p>${B.hd?`<p class="small" style="text-align:left;margin-top:6px">🔮 ${B.hd}</p>`:""}<div class="step"><b>Was zusätzlich guttun kann</b><br>${B.gut}</div></div>`;}).join('')+
+    `<p class="small" style="text-align:left">Im Human Design hat jedes Zentrum seinen Platz im Körper. Welche Zentren bei dir offen sind, zeigt dir dein Chart. <a href="../human-design/" style="color:inherit;font-weight:600">Mehr über Human Design</a></p><p class="hint">🩺 Wenn du Beschwerden hast, lass sie bitte immer ärztlich abklären. Die Redewendungen sind ein Bild, keine Erklärung für eine Krankheit.</p></div>`;
   }
   h+=`<div class="card"><span class="tag">Eine Übung zu deinem Thema</span><h3 style="margin-top:10px">${T.uebung.t}</h3><p>${T.uebung.x}</p></div>`;
   h+=`<div class="card"><span class="tag">Alle Muster im Überblick</span><ul class="list">${sorted.map(k=>`<li><span class="nm">${PAT[k].em} ${PAT[k].name}</span><span class="mini"><i style="width:${Math.max(pct[k],2)}%"></i></span><span class="n">${pct[k]} %</span></li>`).join('')}</ul>
