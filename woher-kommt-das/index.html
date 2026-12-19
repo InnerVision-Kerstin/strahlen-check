@@ -375,6 +375,12 @@ function renderResult(){
    <p class="hand" style="font-size:24px;margin:6px 0 0">Die gute Nachricht, das lässt sich wieder lernen.</p>
    <p style="margin-top:4px">Mit kleinen Schritten, mit Hinhören und manchmal mit wem, der von außen draufschaut.</p></div>`;
   if(satz){h+=`<div class="card center"><span class="tag">Dein Satz von damals</span><p class="satz">„${esc(satz)}“</p>${wer?`<p class="hand" style="margin:0">${esc(wer)}</p>`:''}<p class="small">Dieser Satz war damals vielleicht gut gemeint. Heute darfst du entscheiden, ob er noch für dich gilt.</p></div>`;}
+  h+=`<div class="card"><span class="tag">Was ist ein Glaubenssatz?</span>
+   <p style="margin-top:10px">Ein Glaubenssatz ist ein Satz, den du über dich oder das Leben glaubst. So fest, dass er sich anfühlt wie die Wahrheit.</p>
+   <p>Die meisten haben wir als Kind aufgeschnappt. Von den Eltern, in der Schule, von Oma und Opa oder aus eigenen Erfahrungen. Wenn ein Kind oft hört „Ruhe jetzt, du bist zu laut“, wird daraus innen vielleicht „Ich bin nicht richtig, so wie ich bin“.</p>
+   <p>Du erkennst sie oft an kleinen Wörtern wie <b>immer, nie, man, muss</b> oder <b>darf nicht</b>. Zum Beispiel „Ich muss immer stark sein“ oder „Man sagt nicht Nein“.</p>
+   <p>Das Gute ist, Glaubenssätze wollten dich mal schützen. Und sie lassen sich verändern.</p>
+   <p class="hand" style="font-size:23px;margin:8px 0 0">Wie das geht, zeig ich dir in meinen Begleitungen.</p></div>`;
   if(bodyK.length){
     h+=`<div class="card"><span class="tag">Dein Körper</span><p class="small" style="text-align:left;margin-top:8px">Unsere Sprache weiß oft schon lang, was wir im Körper spüren.</p>`+
     bodyK.map(k=>{const B=BODY[k];return `<div class="body part"><h3 style="font-family:'Playfair Display',serif;text-transform:none;letter-spacing:0;font-size:21px;color:inherit">${B.em} ${B.n}</h3><p class="rw">${B.rw}</p><p>${B.bel}</p>${B.hd?`<p class="small" style="text-align:left;margin-top:6px">🔮 ${B.hd}</p>`:""}<div class="step"><b>Was zusätzlich guttun kann</b><br>${B.gut}</div></div>`;}).join('')+
