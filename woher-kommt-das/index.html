@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woher kommt das? Finde den Ursprung deiner Muster</title>
+<meta name="description" content="Ein kostenloser Selbsttest von Kerstin Püringer, InnerVision. Finde raus, wo als Kind der Grundstein für ein Muster von heute gelegt wurde.">
+<meta property="og:title" content="Woher kommt das? Ein Selbsttest von Kerstin">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  :root{--beere:#6B2140;--rosa:#F6E3E7;--creme:#FCF8F2;--gold:#C9A24A;
+    --bg:var(--creme);--card:#fff;--text:#3b1424;--soft:#7a4a5c;--line:#ecd6dc;--chip:var(--rosa)}
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#24101a;--card:#341826;--text:#fbeef2;--soft:#d9b3c2;--line:#4d2638;--chip:#4a1e33}
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Jost",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:17px;line-height:1.55}
+  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;margin:0;line-height:1.2}
+  .hand{font-family:"Caveat",cursive;font-weight:600;color:var(--gold);font-size:1.35em}
+  header{position:sticky;top:0;z-index:10;background:var(--beere);color:#fff;padding:12px 18px 12px}
+  header .in{max-width:620px;margin:0 auto}
+  header .t{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
+  header .t b{font-family:"Playfair Display",serif;font-size:17px}
+  .bar{height:7px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .4s}
+  main{max-width:620px;margin:0 auto;padding:22px 18px 60px}
+  .center{text-align:center}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;margin-top:16px;box-shadow:0 4px 18px rgba(107,33,64,.06)}
+  .me{width:130px;height:130px;object-fit:cover;border-radius:50%;border:3px solid var(--gold);display:block;margin:6px auto 0}
+  .hero h1{font-size:clamp(32px,8vw,44px);color:var(--beere);margin:8px 0 6px}
+  @media (prefers-color-scheme:dark){.hero h1,.big,.pat h2{color:#f3c6d6}}
+  .lead{font-size:18px;color:var(--soft)}
+  .btn{display:inline-block;border:0;cursor:pointer;font:600 17px "Jost",sans-serif;padding:15px 26px;border-radius:999px;background:var(--beere);color:#fff;text-decoration:none;text-align:center;transition:transform .15s}
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--beere)}
+  @media (prefers-color-scheme:dark){.btn.ghost{border-color:#f3c6d6}}
+  .btn.gold{background:var(--gold);color:#2b1a10}
+  .topics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .topics button{border:2px solid var(--line);background:var(--chip);color:var(--text);border-radius:16px;padding:16px 8px;font:600 16px "Jost",sans-serif;cursor:pointer}
+  .topics button span{display:block;font-size:26px;margin-bottom:4px}
+  .topics button.on{border-color:var(--beere);background:var(--beere);color:#fff}
+  .hint{background:var(--chip);border-radius:14px;padding:12px 14px;font-size:15.5px;margin-top:14px}
+  .hint b{color:var(--beere)}
+  @media (prefers-color-scheme:dark){.hint b{color:var(--gold)}}
+  .steph{text-align:center;margin-top:6px}
+  .steph h2{font-size:26px;margin-top:4px}
+  .q p{margin:0 0 12px;font-size:17px}
+  .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .opts button,.multi button{border:1.5px solid var(--line);background:var(--chip);color:var(--text);border-radius:12px;padding:11px 3px;font:500 14px "Jost",sans-serif;cursor:pointer}
+  .opts button,.multi button{box-shadow:0 2px 0 rgba(107,33,64,.25);font-weight:600}
+  .opts button.o0,.chip.o0{background:#fbeef1;border-color:#e7b9c6}
+  .opts button.o1,.chip.o1{background:#f3cfd9;border-color:#d996aa}
+  .opts button.o2,.chip.o2{background:#e3a3b7;border-color:#b85d7b}
+  .opts button.o3,.chip.o3{background:#ece6dc;border-color:#c9bfae}
+  .multi button{background:#f3cfd9;border-color:#d996aa}
+  @media (prefers-color-scheme:dark){.opts button.o0,.chip.o0{background:#4a2333;border-color:#7a3d55}.opts button.o1,.chip.o1{background:#6b2f48;border-color:#9a5070}.opts button.o2,.chip.o2{background:#8f3d5f;border-color:#c06a8d}.opts button.o3,.chip.o3{background:#3f3530;border-color:#6d5f55}.multi button{background:#6b2f48;border-color:#9a5070}}
+  .opts button.on,.multi button.on{background:var(--beere)!important;border-color:var(--gold)!important;color:#fff;box-shadow:0 0 0 2px var(--gold)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+  .chip{display:inline-block;border:1.5px solid;border-radius:12px;padding:8px 12px;font-weight:600;font-size:14.5px;color:var(--text);box-shadow:0 2px 0 rgba(107,33,64,.25)}
+  .multi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .multi button{padding:14px 6px;font-size:15.5px}
+  .nav{display:flex;gap:12px;margin-top:20px}
+  .nav .btn{flex:1;padding:14px 10px}
+  .miss{text-align:center;font-size:14.5px;color:var(--beere);min-height:20px;margin-top:10px}
+  @media (prefers-color-scheme:dark){.miss{color:var(--gold)}}
+  label.lb{display:block;font-size:15px;color:var(--soft);margin:12px 0 5px}
+  input.tx,textarea.tx{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--text);border-radius:12px;padding:12px 14px;font:16px "Jost",sans-serif}
+  textarea.tx{min-height:80px;resize:vertical}
+  .tag{display:inline-block;background:var(--beere);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;letter-spacing:.5px;text-transform:uppercase;font-weight:600}
+  .big{font-size:clamp(28px,7vw,36px);color:var(--beere);text-align:center;margin:6px 0}
+  .pat h2{font-size:30px;color:var(--beere);margin:8px 0 2px}
+  .pct{font-family:"Caveat",cursive;font-weight:600;color:var(--gold);font-size:26px}
+  .part{margin-top:14px}
+  .part h3{font-size:18px;color:var(--soft);font-family:"Jost",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.6px;font-size:13.5px}
+  .part p{margin:4px 0 0}
+  .blick{font-family:"Playfair Display",serif;font-size:21px;line-height:1.4;text-align:center;color:var(--beere);margin:16px 0 4px;padding:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  @media (prefers-color-scheme:dark){.blick{color:#f3c6d6}}
+  .step{background:var(--chip);border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px;margin-top:14px}
+  .video{margin-top:14px;border:2px dashed var(--line);border-radius:14px;padding:16px;text-align:center;color:var(--soft);font-size:15px}
+  .video video{width:100%;border-radius:12px}
+  .satz{font-family:"Playfair Display",serif;font-size:clamp(24px,6.5vw,32px);line-height:1.35;text-align:center;color:var(--beere);margin:10px 0 6px}
+  @media (prefers-color-scheme:dark){.satz{color:#f3c6d6}}
+  .body h3{font-size:21px;margin-top:4px}
+  .body .rw{font-family:"Caveat",cursive;font-weight:600;font-size:24px;color:var(--gold);margin:4px 0}
+  .list{list-style:none;padding:0;margin:8px 0 0}
+  .list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+  .list li:last-child{border-bottom:0}
+  .list .nm{width:150px;flex-shrink:0}
+  .list .mini{flex:1;height:9px;border-radius:99px;background:var(--chip);overflow:hidden}
+  .list .mini i{display:block;height:100%;background:var(--beere)}
+  @media (prefers-color-scheme:dark){.list .mini i{background:var(--gold)}}
+  .list .n{width:46px;text-align:right;font-weight:600}
+  .btns{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .small{font-size:13.5px;color:var(--soft);text-align:center;line-height:1.5}
+  .prices{display:flex;gap:10px;margin-top:12px}
+  .prices div{flex:1;background:var(--chip);border-radius:14px;padding:12px;text-align:center}
+  .prices b{display:block;font-family:"Playfair Display",serif;font-size:22px;color:var(--beere)}
+  @media (prefers-color-scheme:dark){.prices b{color:var(--gold)}}
+  .invite{background:var(--beere);color:#fff;border:0}
+  .invite h2{font-size:26px;text-align:center}
+  .invite p{text-align:center}
+  .invite .prices div{background:rgba(255,255,255,.12)}
+  .invite .prices b{color:var(--gold)}
+  .invite .btn.ghost{color:#fff;border-color:rgba(255,255,255,.7)}
+  .help{font-size:14.5px;line-height:1.55}
+  .help b{color:var(--beere)}
+  @media (prefers-color-scheme:dark){.help b{color:var(--gold)}}
+  .foot{text-align:center;margin-top:22px}
+  .foot a{display:inline-block;padding:8px 18px;border:1.5px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none;font-size:14px;margin:3px}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <div class="t"><b>Woher kommt das?</b><span id="stepNo">von Kerstin</span></div>
+    <div class="bar"><i id="barFill"></i></div>
+  </div>
+</header>
+<main id="app"></main>
+<div class="foot"><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
+<script>
+/* ===== Hier kannst du ganz leicht deine Videos eintragen =====
+   Link zu einer mp4 Datei (z. B. "videos/brav.mp4") oder zu einem Instagram Reel.
+   Leer lassen = Platzhalter wird angezeigt. */
+const VIDEOS={brav:"",stark:"",troest:"",perfekt:"",fleiss:"",unsicht:""};
+
+const MAIL="office@innervision.at";
+const WA="436764753114";
+const TEL="+436764753114";
+
+const PAT={
+ brav:{name:"Die Brave",em:"🌸",
+  frueher:"Du hast früh gelernt, dass die Stimmung gut ist, wenn du lieb bist und keine Wellen machst. Ein Nein hat Ärger gebracht oder ein enttäuschtes Gesicht.",
+  brauch:"Zu spüren, dass du auch mit Nein und mit Wut geliebt wirst. Und dass deine Meinung zählt.",
+  heute:"Du spürst genau, was andere wollen, und lieferst es. Deine eigenen Wünsche kommen danach, wenn überhaupt.",
+  t:{essen:"Beim Essen heißt das, du isst auf oder mit, damit sich keiner kränkt.",grenzen:"Du sagst Ja, obwohl du Nein meinst, und ärgerst dich danach über dich.",geld:"Beim Geld verlangst du zu wenig und sagst schwer Nein, wenn wer was von dir will.",perfekt:"Du willst, dass alle zufrieden sind, und jede kleine Kritik trifft dich tief."},
+  zus:"Als Kind war Bravsein dein Weg, dich sicher und geliebt zu fühlen. Dein Körper hat sich das gemerkt. Darum fühlt sich ein Nein heute noch gefährlich an, obwohl längst keine Gefahr mehr da ist.",
+  schritt:"Sag beim nächsten Ja zuerst „Ich meld mich gleich.“ Dann spür nach, fühlt sich das leicht oder schwer an? Schwer darf ein Nein werden.",
+  blick:"Brav sein hat dich damals beschützt. Heute darfst du echt sein."},
+ stark:{name:"Die Starke",em:"🛡️",
+  frueher:"Gefühle hatten wenig Platz. Wenn du geweint hast, hieß es reiß di zam oder stell di nicht so an. Also hast du gelernt, alles allein auszumachen.",
+  brauch:"Jemanden, der dich in den Arm nimmt und sagt, es is okay, dass es dir grad schlecht geht.",
+  heute:"Du hältst viel aus. Ehrlich gesagt viel zu viel. Hilfe annehmen fühlt sich an wie Schwäche, und du merkst oft erst, dass es zu viel war, wenn gar nix mehr geht.",
+  t:{essen:"Beim Essen heißt das, du schluckst Gefühle runter, manchmal mit Essen, und spürst Hunger und Sattsein kaum.",grenzen:"Du gehst weiter, bis der Körper Stopp sagt, und bittest kaum um Hilfe.",geld:"Geldsorgen machst du mit dir allein aus und schaust lieber nicht so genau hin.",perfekt:"Du machst lieber alles selber und zeigst keine Schwäche."},
+  zus:"Wer als Kind Gefühle wegdrücken musste, drückt die Signale vom Körper gleich mit weg. Darum flüstert deine Grenze so lang, bis sie schreien muss.",
+  schritt:"Frag dich dreimal am Tag „Wie geht's mir grad wirklich?“ Und sag es einmal am Tag einem Menschen ehrlich, statt passt schon.",
+  blick:"Stark bist du schon lang genug. Jetzt darfst du dich halten lassen."},
+ troest:{name:"Die Trösterin",em:"🤲",
+  frueher:"Du hast früh gespürt, wie's den Großen geht, und geschaut, dass es ihnen wieder gut geht. Vielleicht hast du vermittelt, getröstet oder auf Geschwister geschaut.",
+  brauch:"Dass sich wer um dich kümmert. Dass du Kind sein darfst und die Gefühle der Großen nicht deine Aufgabe sind.",
+  heute:"Du bist für alle da und merkst sofort, wenn's wem schlecht geht. Nur wer schaut eigentlich auf dich?",
+  t:{essen:"Beim Essen heißt das, du schaust, dass alle satt sind, und isst selber nebenbei oder aus schlechtem Gewissen auf.",grenzen:"Wenn's wem schlecht geht, lässt du alles liegen, auch wenn du selber leer bist.",geld:"Für andere gibst du gern, für dich kaum, und die Geldsorgen der anderen trägst du mit.",perfekt:"Wenn was schiefgeht, fühlst du dich für alle verantwortlich."},
+  zus:"Wenn du als Kind für die Gefühle der Großen zuständig warst, hast du gelernt, dass deine eigenen warten müssen. Darum spürst du die anderen schneller als dich selbst.",
+  schritt:"Leg am Abend die Hand aufs Herz und frag dich „Und was brauch ich heute?“ Schreib einen einzigen Satz dazu auf.",
+  blick:"Du darfst die Last zurückgeben, die nie deine war."},
+ perfekt:{name:"Die Perfekte",em:"✨",
+  frueher:"Es ging immer noch ein bisschen besser. Fehler waren peinlich oder wurden lang besprochen. Lob gab's eher fürs Ergebnis als für dich.",
+  brauch:"Zu hören, dass du gut bist, so wie du bist. Auch mit Fehlern.",
+  heute:"Bei dir muss erst alles passen, bevor du durchatmen darfst. Und weil nie alles passt, kommst du nie dran.",
+  t:{essen:"Beim Essen heißt das, du hast strenge Regeln und bist hart mit dir, wenn du sie nicht schaffst.",grenzen:"Was du zusagst, muss perfekt werden, egal wie müde du bist.",geld:"Aus Angst vor einem Fehler schiebst du Entscheidungen beim Geld lang vor dir her.",perfekt:"Fehler verzeihst du dir kaum, und gut ist für dich nie gut genug."},
+  zus:"Wenn sich Liebe als Kind nach guten Noten und keinen Fehlern angefühlt hat, wird der eigene Anspruch so laut, dass deine Grenze darin untergeht.",
+  schritt:"Mach diese Woche eine Sache bewusst nur halb so schön wie sonst. Und schau, was passiert. Meistens gar nix.",
+  blick:"Gut genug ist gut genug. Und du warst es immer schon."},
+ fleiss:{name:"Die Fleißige",em:"🐝",
+  frueher:"Erst die Arbeit, dann das Vergnügen. Gelobt wurdest du vor allem, wenn du was geleistet hast. Ausruhen hat ausgeschaut wie Faulheit.",
+  brauch:"Dass du einfach so geliebt wirst. Ohne vorher was zu tun.",
+  heute:"Ruhe und Freude musst du dir bei dir erst verdienen. Müde sein zählt nicht als Grund aufzuhören.",
+  t:{essen:"Beim Essen heißt das, Essen ist deine Belohnung, wenn du viel geschafft hast.",grenzen:"Pause machst du erst, wenn alles erledigt ist. Und fertig wird's nie.",geld:"Geld muss man sich bei dir hart verdienen. Leicht darf's nicht gehen.",perfekt:"Zufrieden bist du erst, wenn wirklich alles erledigt ist."},
+  zus:"Wenn sich dein Wert als Kind über Leistung angefühlt hat, fühlt sich eine Pause heute an, als wärst du weniger wert. Darum gehst du immer ein Stück weiter, als dir guttut.",
+  schritt:"Gönn dir diese Woche jeden Tag 10 Minuten nur für dich, bevor du was erledigt hast. Das schlechte Gewissen darf mitkommen, es geht vorbei.",
+  blick:"Du musst dir Liebe nicht verdienen. Auch nicht deine eigene."},
+ unsicht:{name:"Die Unsichtbare",em:"🕊️",
+  frueher:"Du warst das Kind, das keine Arbeit macht. Deine Wünsche waren nicht so wichtig, andere gingen vor. Also hast du dich klein gemacht, damit du niemandem zur Last fällst.",
+  brauch:"Gesehen werden. Dass wer fragt, was du willst, und dass dein Platz genauso zählt.",
+  heute:"Du nimmst dir zuletzt, sagst lieber nix und weißt oft gar nicht so genau, was du eigentlich willst.",
+  t:{essen:"Beim Essen heißt das, du nimmst dir zuletzt und das, was übrig bleibt.",grenzen:"Du sagst lieber nix, bevor du wem zur Last fällst.",geld:"Wenn du dir was Schönes kaufst, kommt sofort das schlechte Gewissen.",perfekt:"Du stehst nicht gern im Mittelpunkt, auch wenn du was richtig gut gemacht hast."},
+  zus:"Wer als Kind gelernt hat, dass die eigenen Wünsche keinen Platz haben, hört irgendwann auf, sie zu spüren. Darum ist deine Grenze so leise.",
+  schritt:"Sag diese Woche jeden Tag einmal laut, was du willst. Ganz klein, z. B. „Ich will den Fensterplatz.“",
+  blick:"Du warst nie zu viel. Du wurdest nur zu selten gefragt."}
+};
+const PORDER=["brav","stark","troest","perfekt","fleiss","unsicht"];
+
+const TOPICS={
+ grenzen:{name:"Über meine Grenzen gehen",em:"🛑",
+  heute:[["Ich sag Ja, obwohl ich Nein mein.","brav"],["Ich merk erst, dass es zu viel war, wenn gar nix mehr geht.","stark"],["Wenn's wem schlecht geht, lass ich alles liegen und bin da.","troest"],["Pause mach ich erst, wenn alles erledigt ist.","fleiss"],["Wenn ich was zusag, muss es richtig gut werden, egal wie müde ich bin.","perfekt"],["Ich sag lieber nix, bevor ich wem zur Last fall.","unsicht"],["Ich hab ein schlechtes Gewissen, wenn ich mal nicht für alle da bin.","brav"],["Um Hilfe bitten fällt mir richtig schwer.","stark"]],
+  area:{title:"Grenzen damals",hint:"Hier schauen wir, ob deine Grenzen als Kind gegolten haben.",qs:[["Wenn ich Nein gesagt hab, war wer traurig oder beleidigt, und ich hab mich schuldig gefühlt.","troest"],["Müde oder krank sein hat nicht gezählt, man hat trotzdem mitgemacht.","fleiss"],["Ich hab erst was gesagt, wenn ich mir ganz sicher war, dass es richtig ist.","perfekt"],["In mein Zimmer, an meine Sachen, in meine Zeit konnte jeder einfach rein.","unsicht"]]},
+  uebung:{t:"Die Stopp Pause",x:"Bevor du Ja sagst, bleib kurz stehen. Atme einmal tief aus. Spür in deinen Körper, wird's eng oder weit? Erst dann entscheidest du. Diese kleine Pause kommt aus der Achtsamkeitsarbeit und hilft dir, nicht auf Autopilot zu antworten."},
+  help:""},
+ essen:{name:"Essen",em:"🍽️",
+  heute:[["Ich ess auf, obwohl ich satt bin, damit sich wer nicht kränkt.","brav"],["Wenn's mir schlecht geht, ess ich, statt mit wem zu reden.","stark"],["Ich schau, dass alle satt sind, und ess selber nebenbei im Stehen.","troest"],["Ich hab strenge Regeln beim Essen und ärger mich, wenn ich sie nicht schaff.","perfekt"],["Essen ist meine Belohnung, wenn ich viel geschafft hab.","fleiss"],["Ich nehm mir zuletzt und das, was übrig bleibt.","unsicht"],["Ich merk oft gar nicht, ob ich Hunger hab oder schon satt bin.","stark"],["Ich ess mit, auch ohne Hunger, weil die anderen grad essen.","brav"]],
+  area:{title:"Essen damals",hint:"Jetzt geht's darum, wie bei euch daheim gegessen wurde.",qs:[["Bei uns hieß es „Iss auf, ich hab's extra kocht.“","troest"],["Süßes oder Nachtisch war die Belohnung fürs Bravsein oder für gute Noten.","fleiss"],["Bei Tisch musste man ordentlich sitzen und durfte nix falsch machen.","perfekt"],["Was ich mag oder nicht mag, hat beim Essen kaum wen interessiert.","unsicht"]]},
+  uebung:{t:"Der Hunger Check",x:"Leg vor dem Essen kurz die Hand auf den Bauch und frag dich, wie hungrig bin ich gerade, von 1 bis 10? In der Mitte vom Teller leg das Besteck hin und frag nochmal. So übst du achtsames Essen, du lernst wieder zu spüren, wann's genug ist. Es geht nicht ums Verbieten, nur ums Hinhören."},
+  help:"Wenn sich Essen für dich schon länger schwer oder außer Kontrolle anfühlt, hol dir bitte Unterstützung. In Österreich gibt's die <b>Hotline für Essstörungen 0800 20 11 20</b>, gratis und anonym, und deine Hausärztin oder eine Psychotherapeutin."},
+ geld:{name:"Geld",em:"💰",
+  heute:[["Ich kann schwer Nein sagen, wenn mich wer um Geld oder einen Gefallen bittet.","brav"],["Über Geldsorgen red ich mit niemandem, das mach ich mit mir aus.","stark"],["Ich zahl gern für andere, damit's ihnen gut geht.","troest"],["Ich hab Angst, beim Geld einen Fehler zu machen, und schieb Entscheidungen lang vor mir her.","perfekt"],["Ich hab das Gefühl, Geld muss man sich hart verdienen.","fleiss"],["Wenn ich mir was Schönes kauf, hab ich ein schlechtes Gewissen.","unsicht"],["Beim Preis für meine Arbeit trau ich mich nicht, mehr zu verlangen.","brav"],["Ich schau lieber nicht auf mein Konto und mach's irgendwie allein.","stark"]],
+  area:{title:"Geld damals",hint:"Jetzt geht's darum, was du als Kind über Geld gehört und gespürt hast.",qs:[["Ich hab gespürt, dass sich meine Eltern ums Geld Sorgen machen, und wollt sie nicht belasten.","troest"],["„Von nix kommt nix“ oder „Geld wächst nicht auf den Bäumen“ hab ich oft gehört.","fleiss"],["Wenn ich Geld verloren oder was Teures kaputt gemacht hab, war das richtig schlimm.","perfekt"],["Wünsche hab ich mich oft gar nicht zu sagen getraut, weil eh kein Geld da war.","unsicht"]]},
+  uebung:{t:"Das Geld Tagebuch",x:"Schreib eine Woche lang jeden Abend auf, wofür du Geld ausgegeben hast und wie du dich dabei gefühlt hast. Ganz ohne Bewerten. Am Ende der Woche schau drauf und frag dich, welcher Satz von früher redet da mit? Und stimmt der heute noch?"},
+  help:"Wenn dir Geld gerade über den Kopf wächst, gibt's in Österreich kostenlose <b>Schuldenberatung</b> in jedem Bundesland, zu finden unter schuldenberatung.at."},
+ perfekt:{name:"Perfektionismus",em:"✨",
+  heute:[["Ich will, dass alle mit mir zufrieden sind.","brav"],["Schwäche zeigen geht für mich gar nicht.","stark"],["Wenn was schiefgeht, fühl ich mich verantwortlich, dass es allen wieder gut geht.","troest"],["Fehler kann ich mir ganz schwer verzeihen.","perfekt"],["Zufrieden bin ich erst, wenn alles fertig und erledigt ist.","fleiss"],["Ich steh nicht gern im Mittelpunkt, auch wenn ich was gut gemacht hab.","unsicht"],["Kritik trifft mich tief, auch wenn sie klein ist.","brav"],["Ich mach lieber alles selber, dann weiß ich, dass es passt.","stark"]],
+  area:{title:"Fehler damals",hint:"Hier geht's darum, wie bei euch mit Fehlern umgegangen wurde.",qs:[["Wenn ich was falsch gemacht hab, war wer enttäuscht, und das war schlimmer als jede Strafe.","troest"],["Ich hab gelernt, dass ich vor allem dann was wert bin, wenn ich was leist.","fleiss"],["Ein Gut war nie genug, es ging immer noch besser.","perfekt"],["Mit Problemen bin ich lieber nicht aufgefallen, damit keiner was merkt.","unsicht"]]},
+  uebung:{t:"Die Selbstmitgefühl Pause",x:"Wenn dir ein Fehler passiert, leg die Hand aufs Herz und sag dir leise drei Sätze. Das ist grad schwer. Das kennen ganz viele. Ich darf jetzt freundlich mit mir sein. Diese Übung kommt aus der Forschung zu Selbstmitgefühl von Kristin Neff."},
+  help:""}
+};
+
+const SHARED=[
+ {title:"Gefühle daheim",hint:"Hier geht's darum, wie bei euch daheim mit Gefühlen umgegangen wurde.",qs:[["Wenn ich traurig oder wütend war, hab ich gehört, ich soll mich nicht so anstellen.","stark"],["Ich hab gespürt, wie's der Mama oder dem Papa geht, und geschaut, dass es ihnen wieder gut geht.","troest"],["Wenn ich brav war, war die Stimmung daheim gut.","brav"],["Weinen hab ich mir lieber für allein aufgehoben.","stark"]]},
+ {title:"Lob und Leistung",hint:"Hier schauen wir, wofür du als Kind gelobt wurdest.",qs:[["Gelobt wurde ich vor allem, wenn ich was geleistet hab.","fleiss"],["Bei einem Zweier hat wer gefragt, warum's kein Einser war.","perfekt"],["Fehler waren bei uns peinlich oder wurden lang besprochen.","perfekt"],["Spielen durfte ich erst, wenn alles erledigt war.","fleiss"]]},
+ {title:"Dein Platz in der Familie",hint:"Jedes Kind hat in der Familie einen Platz. Hier schauen wir, welcher deiner war.",qs:[["Ich war das Kind, das keine Arbeit macht.","unsicht"],["Ich hab früh auf Geschwister, Eltern oder den Haushalt geschaut.","troest"],["Bei Streit hab ich vermittelt oder versucht, alle zu beruhigen.","troest"],["Ich hab mich angepasst, damit's keinen Ärger gibt.","brav"]]},
+ {title:"Platz für dich",hint:"Hier geht's darum, wie viel Platz deine Wünsche hatten.",qs:[["Meine Wünsche waren nicht so wichtig, andere gingen vor.","unsicht"],["Ich wollte niemandem zur Last fallen.","unsicht"],["Hilfe hab ich selten bekommen, also hab ich's allein gemacht.","stark"],["An mich selber zu denken hat sich egoistisch angefühlt.","brav"]]}
+];
+
+const BODY={
+ magen:{n:"Magen",em:"🫃",rw:"„Das liegt mir schwer im Magen.“",bel:"Wenn du vieles runterschluckst, kann sich Anspannung im Bauch zeigen, als Druck, Grummeln oder Enge.",hd:"Im Human Design gehört der Magen zum Herzzentrum, da geht's um deinen Wert und deine Willenskraft. Die Verdauung hängt auch mit dem Emotionalzentrum zusammen, also mit deinen Gefühlen.",gut:"Leg beide Hände auf den Bauch und atme so, dass sich die Hände heben. Fünf ruhige Atemzüge. Und iss, wenn's geht, langsam und ohne Handy."},
+ schultern:{n:"Schultern und Nacken",em:"🧣",rw:"„Ich trag die ganze Last auf meinen Schultern.“",bel:"Wenn du viel trägst und immer auf der Hut bist, ziehst du die Schultern oft hoch, ohne es zu merken.",hd:"Im Human Design gehören Schultern und Nacken zum Kehlzentrum, gemeinsam mit dem Hals. Wenn du viel trägst und wenig sagst, kann sich das als Last auf den Schultern zeigen.",gut:"Zieh die Schultern ganz hoch zu den Ohren, halt kurz, und lass sie mit dem Ausatmen fallen. Dreimal. Wärme im Nacken tut vielen gut."},
+ hals:{n:"Hals",em:"🗣️",rw:"„Mir bleibt das Wort im Hals stecken.“",bel:"Wenn du oft runterschluckst, was du sagen willst, kann sich das wie ein Kloß im Hals anfühlen.",hd:"Im Human Design gehört der Hals zum Kehlzentrum. Das ist das Zentrum fürs Sprechen und dafür, dass du dich zeigst.",gut:"Summ eine Minute lang ein Lied, das du magst. Und sprich einen Satz laut aus, den du dir sonst verkneifst, auch wenn's nur allein im Auto ist."},
+ kiefer:{n:"Kiefer",em:"😬",rw:"„Zähne zusammenbeißen und durch.“",bel:"Wer sich ständig zusammenreißt, beißt oft wortwörtlich die Zähne zusammen, manchmal sogar in der Nacht.",hd:"Der Kiefer liegt im Human Design ganz nah am Kehlzentrum, dem Zentrum fürs Sprechen. Was nicht gesagt werden darf, wird oft festgebissen.",gut:"Lippen zu, Zähne auseinander, Zunge locker. Massier mit den Fingerspitzen in kleinen Kreisen vor den Ohren, da sitzen die Kaumuskeln."},
+ kreuz:{n:"Kreuz und unterer Rücken",em:"🪨",rw:"„Da hab ich mir zu viel aufgeladen.“",bel:"Wenn du viel trägst und wenig Halt bekommst, spürst du das oft im Kreuz.",hd:"Im Human Design gehört der untere Rücken zum Sakralzentrum, deiner Lebens und Arbeitskraft. Wenn du ständig weitermachst, obwohl dein Bauch längst Nein sagt, kann das genau hier spürbar werden.",gut:"Leg dich auf den Rücken, zieh die Knie zur Brust und schaukel sanft hin und her. Und geh jeden Tag ein paar Minuten spazieren."}
+};
+const BODYOPTS=[["magen","Magen"],["schultern","Schultern und Nacken"],["hals","Hals"],["kiefer","Kiefer"],["kreuz","Kreuz und unterer Rücken"],["nirgends","Nirgends"],["weissnicht","Weiß ich nicht"]];
+const OPTS=[["Gar nicht",0],["Manchmal",1],["Oft",2],["Weiß ich nicht",null]];
+
+/* ===== Zustand, nichts wird gespeichert ===== */
+let topic=null,steps=[],cur=-1,ans={},satz="",wer="",body=new Set();
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function buildSteps(){
+  const T=TOPICS[topic];
+  steps=[
+   {kind:"q",title:"Dein Heute",hint:"Zuerst schauen wir, wie's dir heute geht. Tipp an, wie sehr du dich wiederfindest.",qs:T.heute.slice(0,4),id:"h1"},
+   {kind:"q",title:"Dein Heute",hint:"Noch vier Sätze zu heute.",qs:T.heute.slice(4),id:"h2"},
+   ...SHARED.map((a,i)=>({kind:"q",title:a.title,hint:a.hint,qs:a.qs,id:"f"+i,early:true})),
+   {kind:"q",title:T.area.title,hint:T.area.hint,qs:T.area.qs,id:"f4",early:true},
+   {kind:"satz"},{kind:"body"}];
+}
+function setProg(){
+  const n=steps.length;
+  document.getElementById('barFill').style.width=(cur<0?0:cur>=n?100:((cur+1)/n*100))+'%';
+  document.getElementById('stepNo').textContent=cur<0?'von Kerstin':cur>=n?'Dein Ergebnis':`Schritt ${cur+1} von ${n}`;
+}
+const toTop=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+function renderStart(){
+  cur=-1;setProg();
+  app.innerHTML=`
+  <div class="hero center">
+    <span class="hand">kostenloser Selbsttest</span>
+    <h1>Wurzel Finder 🌱</h1>
+    <p class="lead">Finde raus, wo als Kind der Grundstein für ein Muster von heute gelegt wurde.</p>
+    <img class="me" src="../fotos/lachend_rund.jpg" alt="Kerstin">
+    <p class="small" style="margin-top:6px">Ein Geschenk von Kerstin Püringer · InnerVision</p>
+  </div>
+  <div class="card">
+    <h3>Was ist ein Muster?</h3>
+    <p>Ein Muster ist ein Verhalten, das du immer wieder gleich machst. Fast automatisch, ohne nachzudenken. Du isst weiter, obwohl du satt bist. Du sagst Ja, obwohl du Nein meinst.</p>
+    <p><b>Jedes Muster hat einen Ursprung.</b> Und dieser Ursprung wurde in deiner Kindheit gelegt, meistens schon in den ersten Lebensjahren. Ganz unbewusst. Du hast damals einfach gelernt, was du tun musst, damit du geliebt wirst und dazugehörst.</p>
+    <p>Damals war das klug, es hat dir geholfen. Heute kostet es dich vielleicht Kraft. Und weil es so früh passiert ist, merkst du gar nicht, dass es ein Muster ist. Es fühlt sich einfach an wie „so bin ich halt“.</p>
+    <h3 style="margin-top:14px">So geht der Test</h3>
+    <p>1. Du tippst unten ein Thema an.<br>2. Dann kommen 8 Sätze zu heute und 20 Sätze zu früher.<br>3. Bei jedem Satz tippst du einen dieser Knöpfe an</p>
+    <div class="chips"><span class="chip o0">Gar nicht</span><span class="chip o1">Manchmal</span><span class="chip o2">Oft</span><span class="chip o3">Weiß ich nicht</span></div>
+    <p>4. Am Ende siehst du, welche Muster bei dir am lautesten sind und wo sie herkommen können.</p>
+    <p class="small" style="text-align:left">Dauert ungefähr 5 Minuten. Mit Zurück kannst du jederzeit was ändern.</p>
+    <p class="hint">🤍 Das ist keine Diagnose, sondern eine Einladung zum Hinschauen. Es gibt kein richtig und kein falsch. Nichts wird gespeichert.</p>
+  </div>
+  <div class="card">
+    <h3 class="center">Welches Thema magst du anschauen?</h3>
+    <div class="topics">${Object.entries(TOPICS).map(([k,t])=>`<button data-k="${k}"${k===topic?' class="on"':''}><span>${t.em}</span>${t.name}</button>`).join('')}</div>
+    <p class="miss" id="miss"></p>
+    <div class="center" style="margin-top:6px"><button class="btn" id="go">Los geht's 🌱</button></div>
+  </div>`;
+  app.querySelectorAll('.topics button').forEach(b=>b.onclick=()=>{topic=b.dataset.k;app.querySelectorAll('.topics button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('miss').textContent='';});
+  document.getElementById('go').onclick=()=>{if(!topic){document.getElementById('miss').textContent='Tipp zuerst ein Thema an 🤍';return;}
+    buildSteps();ans={};satz="";wer="";body=new Set();cur=0;renderStep();toTop();};
+}
+
+function navHtml(last){return `<p class="miss" id="miss"></p><div class="nav"><button class="btn ghost" id="back">Zurück</button><button class="btn" id="fwd">${last?'Zeig mir mein Ergebnis 🌱':'Weiter'}</button></div>`;}
+function bindNav(check){
+  document.getElementById('back').onclick=()=>{cur--;cur<0?renderStart():renderStep();toTop();};
+  document.getElementById('fwd').onclick=()=>{if(check&&!check())return;cur++;cur>=steps.length?renderResult():renderStep();toTop();};
+}
+
+function renderStep(){
+  setProg();const s=steps[cur];const T=TOPICS[topic];
+  if(s.kind==="q"){
+    const first=s.id==="f0";
+    app.innerHTML=`<div class="steph"><span class="tag">${s.early?'Früher':'Heute'} · ${T.name}</span><h2>${s.title}</h2></div>
+    ${first?'<p class="hint"><b>Jetzt gehen wir zurück in deine Kindheit.</b> Denk an alles, woran du dich von früher erinnerst. Vieles ist schon in den ersten Lebensjahren passiert, da hat man oft keine Erinnerung mehr. Dann tipp einfach Weiß ich nicht, das zählt nicht mit.</p>':''}
+    <p class="hint">${s.hint}</p>
+    ${s.qs.map(([q],i)=>`<div class="card q"><p>${q}</p><div class="opts" data-i="${i}">${OPTS.map(([t,v],j)=>`<button data-j="${j}" class="o${j}${ans[s.id+i]===j?' on':''}">${t}</button>`).join('')}</div></div>`).join('')}
+    ${navHtml(false)}`;
+    app.querySelectorAll('.opts').forEach(o=>o.querySelectorAll('button').forEach(b=>b.onclick=()=>{ans[s.id+o.dataset.i]=+b.dataset.j;o.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('miss').textContent='';}));
+    bindNav(()=>{if(s.qs.some((_,i)=>ans[s.id+i]===undefined)){document.getElementById('miss').textContent='Magst du noch bei jedem Satz was antippen? 🤍';return false;}return true;});
+  }else if(s.kind==="satz"){
+    app.innerHTML=`<div class="steph"><span class="tag">Früher · ${T.name}</span><h2>Dein Satz von damals</h2></div>
+    <div class="card"><p>Welcher Satz zum Thema ${T.name} ist dir von früher noch im Ohr? Und wer hat ihn gesagt?</p>
+    <p class="small" style="text-align:left">Zum Beispiel „Iss auf, ich hab's extra kocht“ oder „Stell di nicht so an“. Freiwillig, du kannst es auch leer lassen.</p>
+    <label class="lb" for="sz">Der Satz</label><textarea class="tx" id="sz" placeholder="Schreib ihn so, wie du ihn gehört hast">${esc(satz)}</textarea>
+    <label class="lb" for="wr">Wer hat ihn gesagt?</label><input class="tx" id="wr" placeholder="z. B. die Mama, die Oma, der Lehrer" value="${esc(wer)}"></div>
+    ${navHtml(false)}`;
+    bindNav(()=>{satz=document.getElementById('sz').value.trim();wer=document.getElementById('wr').value.trim();return true;});
+    const b=document.getElementById('back');const ob=b.onclick;b.onclick=()=>{satz=document.getElementById('sz').value.trim();wer=document.getElementById('wr').value.trim();ob();};
+  }else{
+    app.innerHTML=`<div class="steph"><span class="tag">Dein Körper</span><h2>Wo spürst du das?</h2></div>
+    <div class="card"><p>Wenn du an dein Thema ${T.name} denkst, wo spürst du das im Körper? Du kannst mehreres antippen.</p>
+    <div class="multi">${BODYOPTS.map(([k,t])=>`<button data-k="${k}"${body.has(k)?' class="on"':''}>${t}</button>`).join('')}</div></div>
+    ${navHtml(true)}`;
+    app.querySelectorAll('.multi button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+      if(k==="nirgends"||k==="weissnicht"){const had=body.has(k);body.clear();if(!had)body.add(k);}
+      else{body.delete("nirgends");body.delete("weissnicht");body.has(k)?body.delete(k):body.add(k);}
+      app.querySelectorAll('.multi button').forEach(x=>x.classList.toggle('on',body.has(x.dataset.k)));document.getElementById('miss').textContent='';});
+    bindNav(()=>{if(!body.size){document.getElementById('miss').textContent='Tipp bitte eins an, auch nirgends oder weiß ich nicht passt 🤍';return false;}return true;});
+  }
+}
+
+function scores(){
+  const pts={},max={};PORDER.forEach(k=>{pts[k]=0;max[k]=0;});
+  steps.filter(s=>s.kind==="q").forEach(s=>s.qs.forEach(([,p],i)=>{const v=OPTS[ans[s.id+i]][1];if(v!==null){pts[p]+=v;max[p]+=2;}}));
+  const pct={};PORDER.forEach(k=>pct[k]=max[k]?Math.round(pts[k]/max[k]*100):0);
+  return pct;
+}
+function videoHtml(k){
+  const v=VIDEOS[k];
+  if(!v)return `<div class="video">🎬 Hier kommt bald mein Video zu ${PAT[k].name}.</div>`;
+  if(/\.(mp4|webm|mov)$/i.test(v))return `<div class="video" style="border-style:solid"><video src="${esc(v)}" controls playsinline preload="metadata"></video></div>`;
+  return `<div class="video" style="border-style:solid"><a class="btn ghost" href="${esc(v)}" target="_blank" rel="noopener">🎬 Mein Video zu ${PAT[k].name} anschauen</a></div>`;
+}
+function patCard(k,pct){
+  const P=PAT[k];
+  return `<div class="card pat"><span class="tag">Dein Muster</span>
+   <h2>${P.em} ${P.name}</h2><span class="pct">${pct} Prozent</span>
+   <div class="part"><h3>Früher</h3><p>${P.frueher}</p></div>
+   <div class="part"><h3>Was du damals gebraucht hättest</h3><p>${P.brauch}</p></div>
+   <div class="part"><h3>Heute</h3><p>${P.heute} ${P.t[topic]}</p></div>
+   <div class="part"><h3>Der Zusammenhang</h3><p>${P.zus}</p></div>
+   <div class="step"><b>Dein kleiner Schritt</b><br>${P.schritt}</div>
+   <p class="blick"><span class="hand" style="display:block;font-size:22px">Kerstins Blick</span>${P.blick.replace(/\. /g,".<br>")}</p>
+   ${videoHtml(k)}</div>`;
+}
+
+let resultText="";
+function renderResult(){
+  cur=steps.length;setProg();
+  const T=TOPICS[topic],pct=scores();
+  const sorted=PORDER.slice().sort((a,b)=>pct[b]-pct[a]);
+  let show=sorted.filter(k=>pct[k]>=40).slice(0,2);
+  const quiet=!show.length;if(quiet)show=[sorted[0]];
+  const bodyK=[...body].filter(k=>BODY[k]);
+  let h=`<div class="center"><span class="hand">dein Ergebnis zum Thema</span><h2 class="big">${T.em} ${T.name}</h2></div>`;
+  if(quiet)h+=`<div class="card"><p>Bei dir redet kein Muster richtig laut mit. Das ist schön. Am ehesten zeigt sich noch dieses hier.</p></div>`;
+  else h+=`<div class="card"><p class="center" style="margin:0">${show.length>1?'Diese zwei Muster sind bei dir am stärksten.':'Dieses Muster ist bei dir am stärksten.'} Schau in Ruhe, wo du dich wiederfindest.</p></div>`;
+  h+=show.map(k=>patCard(k,pct[k])).join('');
+  h+=`<div class="card"><span class="tag">Warum du irgendwann nicht mehr weißt, was du brauchst</span>
+   <p style="margin-top:10px">Jedes Mal, wenn du dich übergehst, sagst du deinem Körper, das zählt jetzt nicht. Ob absichtlich, weil du's eh so gewohnt bist, oder unabsichtlich, weil du's gar nicht merkst.</p>
+   <p>Einmal ist das kein Problem. Aber nach hundert und tausend Mal hört dein Körper auf, so laut zu rufen. Dein Hunger, deine Müdigkeit, dein Nein werden immer leiser.</p>
+   <p>Und irgendwann weißt du nicht mehr, was ist meins und was hab ich nur übernommen? Was will ich, und was wollen die anderen von mir? Und vor allem, was brauch ich eigentlich?</p>
+   <p class="hand" style="font-size:24px;margin:6px 0 0">Die gute Nachricht, das lässt sich wieder lernen.</p>
+   <p style="margin-top:4px">Mit kleinen Schritten, mit Hinhören und manchmal mit wem, der von außen draufschaut.</p></div>`;
+  if(satz){h+=`<div class="card center"><span class="tag">Dein Satz von damals</span><p class="satz">„${esc(satz)}“</p>${wer?`<p class="hand" style="margin:0">${esc(wer)}</p>`:''}<p class="small">Dieser Satz war damals vielleicht gut gemeint. Heute darfst du entscheiden, ob er noch für dich gilt.</p></div>`;}
+  if(bodyK.length){
+    h+=`<div class="card"><span class="tag">Dein Körper</span><p class="small" style="text-align:left;margin-top:8px">Unsere Sprache weiß oft schon lang, was wir im Körper spüren.</p>`+
+    bodyK.map(k=>{const B=BODY[k];return `<div class="body part"><h3 style="font-family:'Playfair Display',serif;text-transform:none;letter-spacing:0;font-size:21px;color:inherit">${B.em} ${B.n}</h3><p class="rw">${B.rw}</p><p>${B.bel}</p>${B.hd?`<p class="small" style="text-align:left;margin-top:6px">🔮 ${B.hd}</p>`:""}<div class="step"><b>Was zusätzlich guttun kann</b><br>${B.gut}</div></div>`;}).join('')+
+    `<p class="small" style="text-align:left">Im Human Design hat jedes Zentrum seinen Platz im Körper. Welche Zentren bei dir offen sind, zeigt dir dein Chart. <a href="../human-design/" style="color:inherit;font-weight:600">Mehr über Human Design</a></p><p class="hint">🩺 Wenn du Beschwerden hast, lass sie bitte immer ärztlich abklären. Die Redewendungen sind ein Bild, keine Erklärung für eine Krankheit.</p></div>`;
+  }
+  h+=`<div class="card"><span class="tag">Eine Übung zu deinem Thema</span><h3 style="margin-top:10px">${T.uebung.t}</h3><p>${T.uebung.x}</p></div>`;
+  h+=`<div class="card"><span class="tag">Alle Muster im Überblick</span><ul class="list">${sorted.map(k=>`<li><span class="nm">${PAT[k].em} ${PAT[k].name}</span><span class="mini"><i style="width:${Math.max(pct[k],2)}%"></i></span><span class="n">${pct[k]} %</span></li>`).join('')}</ul>
+   <div class="btns"><button class="btn ghost" id="copy">📋 Ergebnis kopieren</button></div><p class="small" id="copied"></p></div>`;
+  h+=`<div class="card"><span class="tag">Und was hat das mit deinem Human Design zu tun?</span>
+   <p style="margin-top:10px">In deinem Human Design sieht man, wo du besonders offen bist. Offene Zentren sind wie offene Fenster. Da kommt die Energie von anderen rein, und du hältst sie für deine. Darum spürst du die Stimmung der anderen manchmal stärker als deine eigene.</p>
+   <p>Dazu kommen die Angsttore. Das sind leise Ängste wie die Angst, nicht zu genügen, nicht perfekt zu sein oder zu viel Verantwortung zu tragen. Die passen oft genau zu den Mustern von oben.</p>
+   <p>Wenn du sehen willst, wo deine offenen Fenster sind und welche Ängste bei dir mitreden, schau dir meine Human Design Analyse an.</p>
+   <div class="btns"><a class="btn" href="../human-design/">Mehr über Human Design</a></div></div>`;
+  h+=`<div class="card"><span class="tag">Du weißt es längst und machst trotzdem immer wieder dasselbe?</span>
+   <p style="margin-top:10px">Manchmal versteht der Kopf alles, und trotzdem landest du immer wieder im gleichen Muster. Dann schau ich mit dem 5D Flash, wo in deinem Energiekörper gerade was feststeckt, und mach eine Schwingungsanpassung. Sanft, online und ganz in deinem Tempo.</p>
+   <div class="btns"><a class="btn" href="../5d-flash/">Mehr über 5D Flash</a></div></div>`;
+  h+=`<div class="card invite"><img class="me" src="../fotos/brille_rund.jpg" alt="Kerstin" style="border-color:var(--gold)">
+   <h2 style="margin-top:12px">Du hast jetzt gesehen, wo der Grundstein liegt.</h2>
+   <p>Wenn du verstehen willst, wie das alles zusammenhängt, lad mich ein. Dann schauen wir uns das gemeinsam an.</p>
+   <p class="hand" style="text-align:center;margin:0">Mentaltraining Einzeltermin per Zoom</p>
+   <div class="prices"><div><b>90 €</b>60 Minuten</div><div><b>120 €</b>90 Minuten</div></div>
+   <div class="btns"><button class="btn gold" id="ask">Ich will meinen Blick von außen</button></div>
+   <div class="btns hide" id="book">
+     <a class="btn gold" id="mailBtn" href="#">✉️ Per Mail buchen</a>
+     <a class="btn ghost" id="waBtn" href="#" target="_blank" rel="noopener">💬 Per WhatsApp buchen</a>
+     <a class="btn ghost" href="tel:${TEL}">📞 Anrufen</a>
+     <p class="small" style="color:#fff;opacity:.85">Mail und WhatsApp öffnen sich mit deinem Ergebnis schon ausgefüllt. Du musst nur noch auf Senden drücken. Ich meld mich innerhalb von 24 Stunden.</p>
+   </div></div>`;
+  const helps=[T.help,"Wenn's dir gerade richtig schlecht geht, ist die <b>Telefonseelsorge unter 142</b> rund um die Uhr gratis für dich da. Und eine Ärztin oder Psychotherapeutin ist immer eine gute Adresse."].filter(Boolean);
+  h+=`<div class="card help">${helps.map(x=>`<p style="margin:6px 0">${x}</p>`).join('')}</div>`;
+  h+=`<div class="card"><h3 class="center">Willst du mehr wissen?</h3><div class="btns"><a class="btn ghost" href="../mentaltraining/">Mentaltraining</a><a class="btn ghost" href="../selbstliebe/">Selbstliebe</a><a class="btn ghost" href="../emotionsblockaden/">Emotionsblockaden</a><a class="btn ghost" href="../5d-flash/">5D Flash</a></div></div>`;
+  h+=`<div class="btns"><button class="btn ghost" id="again">Anderes Thema anschauen</button></div>
+   <p class="small" style="margin-top:22px">Von Herzen, Kerstin · Mentaltrainerin · InnerVision · innervision.at<br>Dieser Test ist keine Diagnose und ersetzt keine ärztliche oder therapeutische Begleitung. Deine Antworten werden nirgends gespeichert.</p>`;
+  app.innerHTML=h;
+
+  resultText=`Mein Ergebnis bei Woher kommt das?\nThema ${T.name}\n\n`+
+    (quiet?`Kein Muster redet richtig laut mit. Am ehesten ${PAT[show[0]].name}\n`:`Meine stärksten Muster\n${show.map(k=>`${PAT[k].name} ${pct[k]} Prozent`).join('\n')}\n`)+
+    (satz?`\nMein Satz von damals\n„${satz}“${wer?` (${wer})`:''}\n`:'')+
+    (bodyK.length?`\nIm Körper spür ich es\n${bodyK.map(k=>BODY[k].n).join(', ')}\n`:'')+
+    `\nAlle Muster\n${sorted.map(k=>`${PAT[k].name} ${pct[k]} Prozent`).join('\n')}`;
+
+  document.getElementById('copy').onclick=async()=>{
+    try{await navigator.clipboard.writeText(resultText);}catch(e){const t=document.createElement('textarea');t.value=resultText;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}
+    document.getElementById('copied').textContent='Kopiert 🤍';};
+  document.getElementById('ask').onclick=()=>{document.getElementById('book').classList.remove('hide');document.getElementById('ask').classList.add('hide');};
+  const msg=`Hallo Kerstin,\n\nich hab gerade deinen Test âWoher kommt das?â gemacht und will meinen Blick von außen. Ich interessier mich für einen Mentaltraining Einzeltermin per Zoom.\n\n${resultText}\n\nLiebe Grüße`;
+  document.getElementById('mailBtn').onclick=e=>{e.preventDefault();location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Mein Ergebnis bei Woher kommt das?')}&body=${encodeURIComponent(msg)}`;};
+  document.getElementById('waBtn').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('again').onclick=()=>{topic=null;renderStart();toTop();};
+}
+
+renderStart();
+</script>
+</body>
+</html>
