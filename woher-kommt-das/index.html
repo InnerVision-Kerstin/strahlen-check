@@ -47,14 +47,16 @@
   .steph h2{font-size:26px;margin-top:4px}
   .q p{margin:0 0 12px;font-size:17px}
   .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .opts button.o4{grid-column:1/-1;padding:9px 3px}
   .opts button,.multi button{border:1.5px solid var(--line);background:var(--chip);color:var(--text);border-radius:12px;padding:11px 3px;font:500 14px "Jost",sans-serif;cursor:pointer}
   .opts button,.multi button{box-shadow:0 2px 0 rgba(107,33,64,.25);font-weight:600}
   .opts button.o0,.chip.o0{background:#fbeef1;border-color:#e7b9c6}
   .opts button.o1,.chip.o1{background:#f3cfd9;border-color:#d996aa}
   .opts button.o2,.chip.o2{background:#e3a3b7;border-color:#b85d7b}
-  .opts button.o3,.chip.o3{background:#ece6dc;border-color:#c9bfae}
+  .opts button.o3,.chip.o3{background:#cf7f9b;border-color:#a04768}
+  .opts button.o4,.chip.o4{background:#ece6dc;border-color:#c9bfae}
   .multi button{background:#f3cfd9;border-color:#d996aa}
-  @media (prefers-color-scheme:dark){.opts button.o0,.chip.o0{background:#4a2333;border-color:#7a3d55}.opts button.o1,.chip.o1{background:#6b2f48;border-color:#9a5070}.opts button.o2,.chip.o2{background:#8f3d5f;border-color:#c06a8d}.opts button.o3,.chip.o3{background:#3f3530;border-color:#6d5f55}.multi button{background:#6b2f48;border-color:#9a5070}}
+  @media (prefers-color-scheme:dark){.opts button.o0,.chip.o0{background:#4a2333;border-color:#7a3d55}.opts button.o1,.chip.o1{background:#6b2f48;border-color:#9a5070}.opts button.o2,.chip.o2{background:#8f3d5f;border-color:#c06a8d}.opts button.o3,.chip.o3{background:#a84a72;border-color:#d27ea0}.opts button.o4,.chip.o4{background:#3f3530;border-color:#6d5f55}.multi button{background:#6b2f48;border-color:#9a5070}}
   .opts button.on,.multi button.on{background:var(--beere)!important;border-color:var(--gold)!important;color:#fff;box-shadow:0 0 0 2px var(--gold)}
   .chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
   .chip{display:inline-block;border:1.5px solid;border-radius:12px;padding:8px 12px;font-weight:600;font-size:14.5px;color:var(--text);box-shadow:0 2px 0 rgba(107,33,64,.25)}
@@ -220,7 +222,7 @@ const BODY={
  kreuz:{n:"Kreuz und unterer Rücken",em:"🪨",rw:"„Da hab ich mir zu viel aufgeladen.“",bel:"Wenn du viel trägst und wenig Halt bekommst, spürst du das oft im Kreuz.",hd:"Im Human Design gehört der untere Rücken zum Sakralzentrum, deiner Lebens und Arbeitskraft. Wenn du ständig weitermachst, obwohl dein Bauch längst Nein sagt, kann das genau hier spürbar werden.",gut:"Leg dich auf den Rücken, zieh die Knie zur Brust und schaukel sanft hin und her. Und geh jeden Tag ein paar Minuten spazieren."}
 };
 const BODYOPTS=[["magen","Magen"],["schultern","Schultern und Nacken"],["hals","Hals"],["kiefer","Kiefer"],["kreuz","Kreuz und unterer Rücken"],["nirgends","Nirgends"],["weissnicht","Weiß ich nicht"]];
-const OPTS=[["Gar nicht",0],["Manchmal",1],["Oft",2],["Weiß ich nicht",null]];
+const OPTS=[["Nie",0],["Manchmal",1],["Oft",2],["Immer",3],["Weiß ich nicht",null]];
 
 /* ===== Zustand, nichts wird gespeichert ===== */
 let topic=null,steps=[],cur=-1,ans={},satz="",wer="",body=new Set();
@@ -268,7 +270,7 @@ function renderStart(){
     </div>
     <h3 style="margin-top:14px">So geht der Test</h3>
     <p>1. Du tippst unten ein Thema an.<br>2. Dann kommen 8 Sätze zu heute und 20 Sätze zu früher.<br>3. Bei jedem Satz tippst du einen dieser Knöpfe an</p>
-    <div class="chips"><span class="chip o0">Gar nicht</span><span class="chip o1">Manchmal</span><span class="chip o2">Oft</span><span class="chip o3">Weiß ich nicht</span></div>
+    <div class="chips"><span class="chip o0">Nie</span><span class="chip o1">Manchmal</span><span class="chip o2">Oft</span><span class="chip o3">Immer</span><span class="chip o4">Weiß ich nicht</span></div>
     <p>4. Am Ende siehst du, welche Muster bei dir am lautesten sind und wo sie herkommen können.</p>
     <p class="small" style="text-align:left">Dauert ungefähr 5 Minuten. Mit Zurück kannst du jederzeit was ändern.</p>
     <p class="hint">🤍 Das ist keine Diagnose, sondern eine Einladung zum Hinschauen. Es gibt kein richtig und kein falsch. Nichts wird gespeichert.</p>
@@ -325,7 +327,7 @@ function renderStep(){
 
 function scores(){
   const pts={},max={};PORDER.forEach(k=>{pts[k]=0;max[k]=0;});
-  steps.filter(s=>s.kind==="q").forEach(s=>s.qs.forEach(([,p],i)=>{const v=OPTS[ans[s.id+i]][1];if(v!==null){pts[p]+=v;max[p]+=2;}}));
+  steps.filter(s=>s.kind==="q").forEach(s=>s.qs.forEach(([,p],i)=>{const v=OPTS[ans[s.id+i]][1];if(v!==null){pts[p]+=v;max[p]+=3;}}));
   const pct={};PORDER.forEach(k=>pct[k]=max[k]?Math.round(pts[k]/max[k]*100):0);
   return pct;
 }
