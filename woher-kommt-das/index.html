@@ -403,6 +403,19 @@ function renderResult(){
    </div></div>`;
   const helps=[T.help,"Wenn's dir gerade richtig schlecht geht, ist die <b>Telefonseelsorge unter 142</b> rund um die Uhr gratis für dich da. Und eine Ärztin oder Psychotherapeutin ist immer eine gute Adresse."].filter(Boolean);
   h+=`<div class="card help">${helps.map(x=>`<p style="margin:6px 0">${x}</p>`).join('')}</div>`;
+  h+=`<div class="card"><span class="tag">Schnelle Hilfe für jeden Tag</span>
+   <h3 style="margin-top:10px">Füttere den guten Wolf 🐺</h3>
+   <p>Es gibt eine alte Geschichte. In jedem von uns leben zwei Wölfe. Einer ist voller Angst, Sorgen und alter Sätze. Der andere voller Freude und Vertrauen. Welcher gewinnt? Der, den du fütterst.</p>
+   <p>Wenn du ein altes Muster weglässt, entsteht zuerst eine Lücke. Das kann sich am Anfang richtig unruhig anfühlen. Genau da entscheidest du neu. Füll die Lücke mit etwas, das dir guttut.</p>
+   <p><b>Such dir 3 bis 5 Dinge aus, die du ab heute jeden Tag machst.</b></p>
+   <ul class="list" style="margin-top:4px">
+    <li>🤍 Menschen, die dir guttun und mit dir lachen. Ruf heute eine davon an.</li>
+    <li>🌳 Ein Spaziergang, am besten ohne Handy.</li>
+    <li>🎧 Ein Buch, ein Podcast oder ein Video, das dich stärkt.</li>
+    <li>🌿 Ruhe für deinen Körper, ein paar Minuten Bewegung, Atmen oder Klopfen.</li>
+    <li>✍️ Am Abend drei Dinge aufschreiben, die heute gut waren. So lernt dein Kopf wieder, das Schöne zu sehen.</li>
+   </ul>
+   <p class="hand" style="font-size:24px;text-align:center;margin:12px 0 0">Das ist dein Futter für den guten Wolf.</p></div>`;
   h+=`<div class="card"><h3 class="center">Willst du mehr wissen?</h3><div class="btns"><a class="btn ghost" href="../mentaltraining/">Mentaltraining</a><a class="btn ghost" href="../selbstliebe/">Selbstliebe</a><a class="btn ghost" href="../emotionsblockaden/">Emotionsblockaden</a><a class="btn ghost" href="../5d-flash/">5D Flash</a></div></div>`;
   h+=`<div class="btns"><button class="btn ghost" id="again">Anderes Thema anschauen</button></div>
    <p class="small" style="margin-top:22px">Von Herzen, Kerstin · Mentaltrainerin · InnerVision · innervision.at<br>Dieser Test ist keine Diagnose und ersetzt keine ärztliche oder therapeutische Begleitung. Deine Antworten werden nirgends gespeichert.</p>`;
