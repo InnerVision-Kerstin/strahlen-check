@@ -126,7 +126,7 @@
 /* ===== Hier kannst du ganz leicht deine Videos eintragen =====
    Link zu einer mp4 Datei (z. B. "videos/brav.mp4") oder zu einem Instagram Reel.
    Leer lassen = Platzhalter wird angezeigt. */
-const VIDEOS={brav:"",stark:"",troest:"",perfekt:"",fleiss:"",unsicht:""};
+const VIDEOS={brav:"https://youtube.com/shorts/wc2zf2ikIDE",stark:"",troest:"",perfekt:"",fleiss:"",unsicht:""};
 
 const MAIL="office@innervision.at";
 const WA="436764753114";
@@ -334,6 +334,8 @@ function scores(){
 function videoHtml(k){
   const v=VIDEOS[k];
   if(!v)return `<div class="video">🎬 Hier kommt bald mein Video zu ${PAT[k].name}.</div>`;
+  const yt=v.match(/(?:youtu\.be\/|shorts\/|embed\/|[?&]v=)([\w-]{11})/);
+  if(yt)return `<div class="video" style="border-style:solid"><div class="ytbox" data-id="${yt[1]}"><button class="btn" onclick="playYT(this)">▶ Mein Video zu ${PAT[k].name} abspielen</button><p class="small" style="margin-top:10px">Erst wenn du auf Abspielen tippst, wird das Video von YouTube geladen. Dabei gelten die Datenschutzregeln von Google.</p></div></div>`;
   if(/\.(mp4|webm|mov)$/i.test(v))return `<div class="video" style="border-style:solid"><video src="${esc(v)}" controls playsinline preload="metadata"></video></div>`;
   return `<div class="video" style="border-style:solid"><a class="btn ghost" href="${esc(v)}" target="_blank" rel="noopener">🎬 Mein Video zu ${PAT[k].name} anschauen</a></div>`;
 }
@@ -350,6 +352,8 @@ function patCard(k,pct){
    ${videoHtml(k)}</div>`;
 }
 
+function playYT(b){const box=b.closest('.ytbox');const id=box.dataset.id;
+  box.innerHTML=`<div style="position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:9/16"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Video von Kerstin" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;}
 let resultText="";
 function renderResult(){
   cur=steps.length;setProg();
