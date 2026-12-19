@@ -338,6 +338,12 @@ function renderResult(){
   if(quiet)h+=`<div class="card"><p>Bei dir redet kein Muster richtig laut mit. Das ist schön. Am ehesten zeigt sich noch dieses hier.</p></div>`;
   else h+=`<div class="card"><p class="center" style="margin:0">${show.length>1?'Diese zwei Muster sind bei dir am stärksten.':'Dieses Muster ist bei dir am stärksten.'} Schau in Ruhe, wo du dich wiederfindest.</p></div>`;
   h+=show.map(k=>patCard(k,pct[k])).join('');
+  h+=`<div class="card"><span class="tag">Warum du irgendwann ned mehr weißt, was du brauchst</span>
+   <p style="margin-top:10px">Jedes Mal, wenn du dich übergehst, sagst du deinem Körper, das zählt jetzt ned. Ob absichtlich, weil du's eh so gewohnt bist, oder unabsichtlich, weil du's gar ned merkst.</p>
+   <p>Einmal ist das kein Problem. Aber nach hundert und tausend Mal hört dein Körper auf, so laut zu rufen. Dein Hunger, deine Müdigkeit, dein Nein werden immer leiser.</p>
+   <p>Und irgendwann weißt du nimmer, was ist meins und was hab ich nur übernommen? Was will ich, und was wollen die anderen von mir? Und vor allem, was brauch ich eigentlich?</p>
+   <p class="hand" style="font-size:24px;margin:6px 0 0">Die gute Nachricht, das lässt sich wieder lernen.</p>
+   <p style="margin-top:4px">Mit kleinen Schritten, mit Hinhören und manchmal mit wem, der von außen draufschaut.</p></div>`;
   if(satz){h+=`<div class="card center"><span class="tag">Dein Satz von damals</span><p class="satz">„${esc(satz)}“</p>${wer?`<p class="hand" style="margin:0">${esc(wer)}</p>`:''}<p class="small">Dieser Satz war damals vielleicht gut gemeint. Heute darfst du entscheiden, ob er noch für dich gilt.</p></div>`;}
   if(bodyK.length){
     h+=`<div class="card"><span class="tag">Dein Körper</span><p class="small" style="text-align:left;margin-top:8px">Unsere Sprache weiß oft schon lang, was wir im Körper spüren.</p>`+
@@ -347,6 +353,14 @@ function renderResult(){
   h+=`<div class="card"><span class="tag">Eine Übung zu deinem Thema</span><h3 style="margin-top:10px">${T.uebung.t}</h3><p>${T.uebung.x}</p></div>`;
   h+=`<div class="card"><span class="tag">Alle Muster im Überblick</span><ul class="list">${sorted.map(k=>`<li><span class="nm">${PAT[k].em} ${PAT[k].name}</span><span class="mini"><i style="width:${Math.max(pct[k],2)}%"></i></span><span class="n">${pct[k]} %</span></li>`).join('')}</ul>
    <div class="btns"><button class="btn ghost" id="copy">📋 Ergebnis kopieren</button></div><p class="small" id="copied"></p></div>`;
+  h+=`<div class="card"><span class="tag">Und was hat das mit deinem Human Design zu tun?</span>
+   <p style="margin-top:10px">In deinem Human Design sieht man, wo du besonders offen bist. Offene Zentren sind wie offene Fenster. Da kommt die Energie von anderen rein, und du hältst sie für deine. Darum spürst du die Stimmung der anderen manchmal stärker als deine eigene.</p>
+   <p>Dazu kommen die Angsttore. Das sind leise Ängste wie die Angst, ned zu genügen, ned perfekt zu sein oder zu viel Verantwortung zu tragen. Die passen oft genau zu den Mustern von oben.</p>
+   <p>Wenn du sehen willst, wo deine offenen Fenster sind und welche Ängste bei dir mitreden, schau dir meine Human Design Analyse an.</p>
+   <div class="btns"><a class="btn" href="../human-design/">Mehr über Human Design</a></div></div>`;
+  h+=`<div class="card"><span class="tag">Du weißt es längst und machst trotzdem immer wieder dasselbe?</span>
+   <p style="margin-top:10px">Manchmal versteht der Kopf alles, und trotzdem landest du immer wieder im gleichen Muster. Dann schau ich mit dem 5D Flash, wo in deinem Energiekörper gerade was feststeckt, und mach eine Schwingungsanpassung. Sanft, online und ganz in deinem Tempo.</p>
+   <div class="btns"><a class="btn" href="../5d-flash/">Mehr über 5D Flash</a></div></div>`;
   h+=`<div class="card invite"><img class="me" src="../fotos/brille_rund.jpg" alt="Kerstin" style="border-color:var(--gold)">
    <h2 style="margin-top:12px">Du hast jetzt gesehen, wo der Grundstein liegt.</h2>
    <p>Wenn du verstehen willst, wie das alles zusammenhängt, lad mich ein. Dann schauen wir uns das gemeinsam an.</p>
