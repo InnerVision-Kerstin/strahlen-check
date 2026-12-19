@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warum übergeh ich mich? Dein Selbstcheck</title>
+<meta name="description" content="Warum du isst, obwohl du satt bist, Ja sagst, obwohl du Nein meinst, und deine Grenzen erst spürst, wenn nix mehr geht. Ein Selbstcheck von Kerstin.">
+<meta property="og:title" content="Warum übergeh ich mich? Dein Selbstcheck">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  :root{--beere:#842652;--plum:#3a1f3d;--rose:#e7a9c4;--rose2:#f6d3e2;--gold:#f5c97a;--ink:#2b1a2c}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Lato",system-ui,sans-serif;color:#fff;min-height:100vh;
+    background:radial-gradient(ellipse at 50% 20%,#d98aa9 0%,#b45a82 28%,#842652 58%,#3a1f3d 92%) fixed;overflow-x:hidden}
+  main{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:30px 18px 60px}
+  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;margin:0}
+  .label{display:inline-block;background:var(--beere);border:1px solid rgba(255,255,255,.35);padding:6px 16px;border-radius:999px;font-size:14px;letter-spacing:.6px;text-transform:uppercase;font-weight:700}
+  .center{text-align:center}
+  .hero{text-align:center}
+  .hero h1{font-size:clamp(34px,8vw,50px);line-height:1.15;margin:18px 0 8px;text-shadow:0 2px 18px rgba(58,31,61,.45)}
+  .startwrap{min-height:calc(100vh - 90px);display:flex;flex-direction:column;justify-content:center;align-items:center}
+  .me{width:160px;height:160px;object-fit:cover;border-radius:50%;margin-top:22px;border:3px solid rgba(245,201,122,.85);box-shadow:0 0 40px rgba(245,201,122,.5)}
+  .by{margin-top:12px;text-align:center;font-family:"Playfair Display",serif;font-size:20px}
+  .by small{display:block;font-family:"Lato",sans-serif;font-size:14px;opacity:.85;margin-top:3px}
+  .intro{margin:18px auto 0;max-width:500px;font-size:17px;line-height:1.6;text-align:center;text-shadow:0 1px 8px rgba(58,31,61,.5)}
+  .story{margin:18px auto 0;max-width:500px;background:#fff;color:var(--beere);border-radius:16px;padding:16px 18px;font-family:"Playfair Display",serif;font-size:18px;line-height:1.5;text-align:center}
+  .story small{display:block;font-family:"Lato",sans-serif;font-size:14px;color:var(--ink);opacity:.75;margin-top:6px}
+  .card{background:rgba(43,26,44,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:22px 20px;margin-top:18px}
+  .btn{display:inline-block;border:0;cursor:pointer;font-family:"Lato",sans-serif;font-weight:700;font-size:17px;padding:15px 28px;border-radius:999px;background:linear-gradient(135deg,#f5c97a,#e7a9c4);color:var(--ink);box-shadow:0 6px 22px rgba(245,201,122,.35);text-decoration:none;transition:transform .15s;text-align:center}
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);box-shadow:none}
+  .prog{position:sticky;top:0;z-index:5;padding:12px 0 10px;background:linear-gradient(180deg,rgba(58,31,61,.85),rgba(58,31,61,0))}
+  .prog .top{display:flex;justify-content:space-between;font-size:14px;opacity:.9;margin-bottom:7px}
+  .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f5c97a,#e7a9c4);border-radius:99px;transition:width .4s}
+  .steptitle{text-align:center;margin-top:10px}
+  .steptitle h2{font-size:28px;margin-top:10px}
+  .q p{margin:0 0 12px;font-size:17px;line-height:1.5}
+  .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .opts button{border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;border-radius:14px;padding:11px 4px;font:600 14px "Lato",sans-serif;cursor:pointer}
+  .opts button.on{background:linear-gradient(135deg,#f5c97a,#e7a9c4);color:var(--ink);border-color:transparent}
+  .nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+  .nav .btn{flex:1;padding:14px 10px}
+  .miss{text-align:center;font-size:14px;color:var(--rose2);margin-top:12px;min-height:18px}
+  .big{font-size:clamp(28px,7vw,38px);line-height:1.2;text-align:center;margin:8px 0 10px}
+  .kid{background:#fff;color:var(--beere);border-radius:14px;padding:14px 16px;font-family:"Playfair Display",serif;font-size:19px;line-height:1.45;text-align:center;margin:12px 0 4px}
+  .msg{font-size:17px;line-height:1.6;margin:10px 0 0}
+  .box h3{font-size:22px;margin:10px 0 8px;color:var(--gold)}
+  .box p{font-size:16.5px;line-height:1.6;margin:0 0 10px}
+  .tag{display:inline-block;padding:5px 12px;font-family:"Playfair Display",serif;font-size:15px;background:var(--beere);border-radius:6px}
+  .newsatz{font-family:"Playfair Display",serif;font-size:24px;line-height:1.35;text-align:center;color:var(--gold);margin:12px 0 4px}
+  .step{background:rgba(255,255,255,.1);border-left:3px solid var(--gold);padding:12px 14px;border-radius:10px;margin-top:8px;line-height:1.55;font-size:16px}
+  .step b{color:var(--gold)}
+  .list{margin:8px 0 0;padding:0;list-style:none}
+  .list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}
+  .list li:last-child{border-bottom:0}
+  .list .nm{width:150px;flex-shrink:0}
+  .list .mini{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+  .list .mini i{display:block;height:100%;background:linear-gradient(90deg,#f5c97a,#e7a9c4)}
+  .me.small{display:block;width:110px;height:110px;margin:16px auto 6px}
+  .invite p{text-align:center;font-size:17px;line-height:1.6;margin:0 0 14px}
+  .invite h2{text-align:center;font-size:26px;margin:6px 0 12px}
+  .field{margin-top:12px}
+  .field label{display:block;font-size:14px;opacity:.9;margin-bottom:5px}
+  .field input,.field textarea{width:100%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;border-radius:12px;padding:12px 14px;font:16px "Lato",sans-serif}
+  .field textarea{min-height:90px;resize:vertical}
+  .field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.55)}
+  .btns{display:flex;flex-direction:column;gap:12px;align-items:stretch;margin-top:18px}
+  .hint{font-size:13px;opacity:.75;text-align:center;line-height:1.5;margin-top:10px}
+  .note{font-size:13px;opacity:.7;text-align:center;line-height:1.5;margin-top:28px}
+  .sig{text-align:center;margin-top:26px;font-family:"Playfair Display",serif;font-size:18px}
+  .sig small{display:block;font-family:"Lato",sans-serif;font-size:14px;opacity:.8;margin-top:4px}
+  .foot{text-align:center;margin-top:16px}
+  .foot a{display:inline-block;padding:9px 20px;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;color:#fff;text-decoration:none;font-size:14px;margin:3px}
+</style>
+</head>
+<body>
+<main>
+
+  <section id="start">
+    <div class="startwrap">
+      <div class="hero">
+        <span class="label">Dein Selbstcheck</span>
+        <h1>Warum übergeh ich mich? 🤍</h1>
+      </div>
+      <img class="me" src="../fotos/lachend_rund.jpg" alt="Kerstin">
+      <div class="by">Ein Geschenk von Kerstin<small>Mentaltrainerin · InnerVision</small></div>
+      <p class="intro">Du isst weiter, obwohl du längst satt bist.<br>Du sagst Ja, obwohl du Nein meinst.<br>Du merkst erst, dass es zu viel war, wenn gar nix mehr geht.<br><b>Das hat einen Grund. Meistens einen ganz alten.</b></p>
+      <div class="story">„Ich hab als Kind brav aufgegessen, obwohl ich satt war. Damit die Mama ned traurig is.“<small>Da hab ich mich zum ersten Mal selber übergangen. Kerstin</small></div>
+      <p class="intro" style="font-size:15px;opacity:.9">20 Sätze, ungefähr 3 Minuten. Du findest raus, welcher Satz aus deiner Kindheit heute noch mitredet, wenn du über deine Grenzen gehst. Kein richtig, kein falsch, nur dein ehrliches Bauchgefühl.</p>
+      <div class="center" style="margin-top:22px"><button class="btn" id="go">Los geht's 🤍</button></div>
+    </div>
+  </section>
+
+  <section id="quiz" style="display:none">
+    <div class="prog">
+      <div class="top"><span id="partName"></span><span id="stepNo"></span></div>
+      <div class="bar"><i id="barFill"></i></div>
+    </div>
+    <div class="steptitle"><span class="label" id="stepLabel"></span><h2 id="stepTitle"></h2></div>
+    <p class="center" style="font-size:15px;opacity:.85;margin:10px 0 0">Wie sehr kennst du das von dir?</p>
+    <div id="stepBody"></div>
+    <p class="miss" id="miss"></p>
+    <div class="nav">
+      <button class="btn ghost" id="back">Zurück</button>
+      <button class="btn" id="fwd">Weiter</button>
+    </div>
+  </section>
+
+  <section id="result" style="display:none">
+    <div class="center"><span class="label">Dein Ergebnis</span></div>
+    <div class="card">
+      <p class="center" style="margin:0;font-size:16px;opacity:.9">Am lautesten redet bei dir dieser alte Satz mit</p>
+      <h2 class="big" id="headline"></h2>
+      <div class="kid" id="kid"></div>
+      <p class="center" style="font-size:14px;opacity:.8;margin:4px 0 0">So oder so ähnlich hast du's vielleicht als Kind gehört</p>
+    </div>
+
+    <div class="card box">
+      <span class="tag">So zeigt sich das heute bei dir</span>
+      <p class="msg" id="today"></p>
+    </div>
+    <div class="card box">
+      <span class="tag">Warum du deine Grenze ned spürst</span>
+      <p class="msg" id="why"></p>
+    </div>
+    <div class="card box">
+      <span class="tag">Dein neuer Satz</span>
+      <p class="newsatz" id="newsatz"></p>
+      <div class="step"><b>Deine kleine Übung für diese Woche</b><br><span id="uebung"></span></div>
+    </div>
+
+    <div class="card box" id="secondBox">
+      <span class="tag">Und da redet auch noch wer mit</span>
+      <h3 id="secTitle"></h3><p id="secText"></p>
+    </div>
+
+    <div class="card">
+      <div class="center"><span class="tag">Alle fünf alten Sätze bei dir</span></div>
+      <ul class="list" id="allList"></ul>
+    </div>
+
+    <div class="card box">
+      <span class="tag">Was ich dabei gelernt hab</span>
+      <p class="msg">Selbstliebe war für mich lang Schaumbad und Gesichtsmaske. Heute weiß ich, Selbstliebe heißt, dass ich meine Grenze wieder hör. Beim Essen, beim Ja sagen, beim Weitermachen. Der alte Satz war damals klug. Er hat mich als Kind beschützt. Heute darf ich ihn freundlich in Pension schicken.</p>
+    </div>
+
+    <div class="card invite">
+      <img class="me small" src="../fotos/brille_rund.jpg" alt="Kerstin">
+      <h2>Magst du mir dein Ergebnis schicken? 🤍</h2>
+      <p>Dann schau ich's mir in Ruhe an und meld mich innerhalb von 24 Stunden bei dir. Wir reden in einem unverbindlichen Kennenlerngespräch darüber, ob's überhaupt was braucht und was dir guttun würde. Genau solche alten Sätze schauen wir uns in meinen Begleitungen gemeinsam an.</p>
+      <div class="field"><label for="fName">Dein Vorname</label><input id="fName" placeholder="z. B. Sabine"></div>
+      <div class="field"><label for="fTel">Deine Telefonnummer für den Rückruf</label><input id="fTel" type="tel" placeholder="0664 …"></div>
+      <div class="field"><label for="fWhen">Wann erreiche ich dich am besten?</label><input id="fWhen" placeholder="z. B. Dienstag am Abend"></div>
+      <div class="field"><label for="fMsg">Was du mir noch sagen magst (freiwillig)</label><textarea id="fMsg" placeholder="Bei mir is es vor allem beim Essen …"></textarea></div>
+      <div class="btns">
+        <a class="btn" id="mailBtn" href="#">Per Mail an Kerstin schicken ✉️</a>
+        <a class="btn ghost" id="waBtn" href="#" target="_blank" rel="noopener">Lieber per WhatsApp schicken</a>
+      </div>
+      <p class="hint">Dein Mail Programm oder WhatsApp öffnet sich mit allem schon ausgefüllt. Du musst nur noch auf Senden drücken.</p>
+      <div class="btns">
+        <a class="btn ghost" href="../selbstliebe/">Mehr über Selbstliebe mit mir</a>
+        <button class="btn ghost" id="again">Nochmal machen</button>
+      </div>
+    </div>
+
+    <div class="sig">Von Herzen, Kerstin<small>Mentaltrainerin · InnerVision · innervision.at</small></div>
+    <p class="note">Dieser Check ist eine Einladung zum Hinschauen und ersetzt keine ärztliche, therapeutische oder ernährungsmedizinische Begleitung. Deine Antworten bleiben auf deinem Handy, bis du sie selbst an mich schickst.</p>
+  </section>
+
+  <div class="foot"><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
+</main>
+<script>
+const MAIL="office@innervision.at";
+const WA="436764753114";
+
+/* Die fünf alten Sätze (innere Antreiber) */
+const P={
+  recht:{name:"Mach's allen recht",em:"🤍",
+    kid:"„Sei brav. Iss auf, sonst is die Mama traurig. Was sollen denn die Leut sagen?“",
+    today:"Du spürst ganz genau, was die anderen brauchen. Oft schneller, als sie's selber wissen. Nur deine eigene Grenze hörst du kaum. Darum isst du auf, obwohl du satt bist, und sagst Ja, obwohl du Nein meinst.",
+    why:"Deine Grenze ist leiser als die Angst, wen zu enttäuschen. Als Kind war das klug. Wenn alle zufrieden waren, warst du sicher und geliebt. Heute bist du erwachsen und darfst dich selber dazunehmen.",
+    neu:"Ich darf wen enttäuschen und bin trotzdem liebenswert.",
+    ueb:"Bevor du das nächste Mal Ja sagst, sag einfach „Ich meld mich gleich“. Dann frag dich, fühlt sich das leicht oder schwer an? Leicht heißt Ja. Schwer heißt Nein.",
+    short:"Du schaust zuerst, dass es den anderen gut geht. Frag dich öfter, und wie geht's eigentlich mir dabei?"},
+  stark:{name:"Sei stark",em:"🛡️",
+    kid:"„Reiß di zam. Stell di ned so an. Wein ned.“",
+    today:"Du hältst viel aus. Ehrlich gesagt viel zu viel. Hilfe annehmen fühlt sich für dich an wie Schwäche, also machst du's lieber selber. Und wenn's dir schlecht geht, schluckst du's runter. Manchmal mit Essen statt mit Worten.",
+    why:"Du hast gelernt, Gefühle wegzudrücken. Und wer Gefühle wegdrückt, drückt die Signale vom Körper gleich mit weg. Darum merkst du oft erst, dass es zu viel war, wenn gar nix mehr geht.",
+    neu:"Ich darf schwach sein und mir helfen lassen.",
+    ueb:"Sag diese Woche einmal ehrlich, wie's dir wirklich geht, statt „passt schon“. Einer einzigen Person reicht.",
+    short:"Du trägst viel allein. Probier mal, einen kleinen Teil davon abzugeben."},
+  perfekt:{name:"Sei perfekt",em:"✨",
+    kid:"„Das geht besser. Mach's gscheit oder gar ned.“",
+    today:"Bei dir muss erst alles passen, bevor du durchatmen darfst. Und weil nie alles passt, kommst du nie dran. Wenn du was zusagst, muss es auch top werden, egal wie müde du bist.",
+    why:"Dein Anspruch ist so laut, dass deine Grenze darin einfach untergeht. Du hörst ned „ich kann nimmer“, du hörst nur „das is noch ned gut genug“.",
+    neu:"Gut genug ist gut genug.",
+    ueb:"Mach diese Woche eine Sache bewusst nur halb so schön wie sonst. Und schau, ob die Welt untergeht. Spoiler, tut sie ned.",
+    short:"Du willst, dass alles passt. Erlaub dir öfter, dass gut auch reicht."},
+  muehe:{name:"Streng dich an",em:"🏋️‍♀️",
+    kid:"„Erst die Arbeit, dann das Vergnügen. Von nix kommt nix.“",
+    today:"Ruhe, Freude und manchmal sogar das Essen musst du dir bei dir erst verdienen. Müde sein zählt ned als Grund aufzuhören. Und wenn dich wer auf der Couch sieht, springst du schnell auf und tust irgendwas.",
+    why:"Du hast gelernt, dass du erst was wert bist, wenn du was geleistet hast. Darum gehst du immer noch ein Stück weiter, als dir guttut. Deine Grenze wirkt für dich wie Faulheit, dabei is sie einfach deine Grenze.",
+    neu:"Ich muss mir Liebe ned verdienen.",
+    ueb:"Gönn dir diese Woche einmal was Schönes, ohne dass du vorher was erledigt hast. Einfach so. Und halt das schlechte Gewissen dabei aus, es geht vorbei.",
+    short:"Du verdienst dir vieles erst. Schau, wo du dir einfach was schenken darfst."},
+  schnell:{name:"Beeil dich",em:"⏱️",
+    kid:"„Trödel ned. Mach schneller. Wir haben keine Zeit.“",
+    today:"Du bist im Kopf immer schon beim Nächsten. Du isst nebenbei, im Stehen oder beim Handy, und hetzt von einem Termin zum anderen. Pause fühlt sich an wie Zeit vertrödeln.",
+    why:"Wer so schnell ist, kriegt ned mit, wann er satt is oder wann der Akku leer is. Deine Grenze hat einfach keine Zeit, sich bei dir zu melden.",
+    neu:"Ich hab Zeit. Ich darf ankommen.",
+    ueb:"Iss diese Woche jeden Tag eine Mahlzeit ohne Handy und leg zwischen den Bissen die Gabel hin. Und spür nach, wann's genug is.",
+    short:"Du bist oft im Laufschritt unterwegs. Bau dir kleine Stopps ein, in denen du einfach nur da bist."}
+};
+const ORDER=["recht","stark","perfekt","muehe","schnell"];
+
+const STEPS=[
+  {label:"Am Teller",title:"Was passiert beim Essen?",qs:[
+    ["Ich ess auf, obwohl ich längst satt bin, weil sich wer anderer Mühe gemacht hat.","recht"],
+    ["Ich ess nebenbei, im Stehen oder beim Handy, und merk gar ned, wann ich satt bin.","schnell"],
+    ["Wenn's mir schlecht geht, ess ich, statt zu sagen, was los ist.","stark"],
+    ["Nach einem harten Tag hab ich mir das Essen verdient.","muehe"]]},
+  {label:"Nein sagen",title:"Wie leicht kommt dein Nein?",qs:[
+    ["Ich sag Ja, bevor ich überhaupt nachgedacht hab.","recht"],
+    ["Wenn ich was zusag, muss es auch richtig gut werden, auch wenn ich eigentlich keine Zeit hab.","perfekt"],
+    ["Um Hilfe bitten? Da mach ich's lieber gleich selber.","stark"],
+    ["Ich hab ein schlechtes Gewissen, wenn ich mal ned für alle da bin.","recht"]]},
+  {label:"Grenzen spüren",title:"Wann merkst du, dass es zu viel ist?",qs:[
+    ["Ich merk erst, dass es zu viel war, wenn gar nix mehr geht.","stark"],
+    ["Müde sein ist bei mir kein Grund aufzuhören.","muehe"],
+    ["Ich hetz von einem Termin zum nächsten und spür mich dabei kaum.","schnell"],
+    ["Was die anderen brauchen, weiß ich genau. Was ich selber will, oft gar ned.","recht"]]},
+  {label:"Pause",title:"Darfst du einfach sein?",qs:[
+    ["Pause mach ich erst, wenn alles erledigt ist. Fertig wird's halt nie.","perfekt"],
+    ["Wenn ich rast, hab ich das Gefühl, ich vertrödl Zeit.","schnell"],
+    ["Ruhe muss ich mir erst verdienen.","muehe"],
+    ["Wenn mich wer auf der Couch sieht, steh ich schnell auf und tu irgendwas.","muehe"]]},
+  {label:"Du mit dir",title:"Wie redest du mit dir?",qs:[
+    ["Ich zeig ned gern, wenn's mir schlecht geht. Mir geht's eh gut.","stark"],
+    ["Fehler kann ich mir ganz schwer verzeihen.","perfekt"],
+    ["Zufrieden mit mir bin ich erst, wenn wirklich alles passt.","perfekt"],
+    ["Mein Kopf ist immer schon beim Nächsten, bevor ich mit dem Jetzt fertig bin.","schnell"]]}
+];
+const OPTS=["Gar ned","Manchmal","Oft","Voll ich"];
+
+const ans=STEPS.map(s=>s.qs.map(()=>null));
+let cur=0;
+
+function renderStep(){
+  const s=STEPS[cur];
+  document.getElementById('partName').textContent=s.label;
+  document.getElementById('stepNo').textContent=`Schritt ${cur+1} von ${STEPS.length}`;
+  document.getElementById('barFill').style.width=((cur+1)/STEPS.length*100)+'%';
+  document.getElementById('stepLabel').textContent=s.label;
+  document.getElementById('stepTitle').textContent=s.title;
+  document.getElementById('miss').textContent='';
+  const body=document.getElementById('stepBody');body.innerHTML='';
+  s.qs.forEach(([q],qi)=>{
+    const c=document.createElement('div');c.className='card q';
+    c.innerHTML=`<p>${q}</p><div class="opts"></div>`;
+    const o=c.querySelector('.opts');
+    OPTS.forEach((t,v)=>{const b=document.createElement('button');b.type='button';b.textContent=t;
+      if(ans[cur][qi]===v)b.classList.add('on');
+      b.onclick=()=>{ans[cur][qi]=v;o.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('miss').textContent='';};
+      o.appendChild(b);});
+    body.appendChild(c);
+  });
+  document.getElementById('back').style.visibility=cur===0?'hidden':'visible';
+  document.getElementById('fwd').textContent=cur===STEPS.length-1?'Zeig mir mein Ergebnis 🤍':'Weiter';
+}
+
+const show=id=>{['start','quiz','result'].forEach(x=>document.getElementById(x).style.display=x===id?'block':'none');window.scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('go').onclick=()=>{cur=0;renderStep();show('quiz');};
+document.getElementById('back').onclick=()=>{if(cur>0){cur--;renderStep();window.scrollTo({top:0,behavior:'smooth'});}};
+document.getElementById('fwd').onclick=()=>{
+  if(ans[cur].some(a=>a===null)){document.getElementById('miss').textContent='Magst du noch bei jedem Satz was antippen? 🤍';return;}
+  if(cur<STEPS.length-1){cur++;renderStep();window.scrollTo({top:0,behavior:'smooth'});}
+  else{render();show('result');}
+};
+document.getElementById('again').onclick=()=>{ans.forEach(a=>a.fill(null));cur=0;renderStep();show('quiz');};
+
+let summary="";
+function render(){
+  const sc={},max={};ORDER.forEach(k=>{sc[k]=0;max[k]=0;});
+  STEPS.forEach((s,si)=>s.qs.forEach(([,k],qi)=>{sc[k]+=ans[si][qi];max[k]+=3;}));
+  const pct={};ORDER.forEach(k=>pct[k]=Math.round(sc[k]/max[k]*100));
+  const sorted=ORDER.slice().sort((a,b)=>pct[b]-pct[a]);
+  const A=P[sorted[0]],B=P[sorted[1]];
+  const set=(id,t)=>document.getElementById(id).textContent=t;
+  set('headline',A.em+' '+A.name);set('kid',A.kid);set('today',A.today);set('why',A.why);set('newsatz',A.neu);set('uebung',A.ueb);
+  const showSec=pct[sorted[1]]>=40;
+  document.getElementById('secondBox').style.display=showSec?'block':'none';
+  set('secTitle',B.em+' '+B.name);set('secText',B.short);
+  const list=document.getElementById('allList');list.innerHTML='';
+  sorted.forEach(k=>{const li=document.createElement('li');
+    li.innerHTML=`<span class="nm">${P[k].em} ${P[k].name}</span><span class="mini"><i style="width:${Math.max(pct[k],3)}%"></i></span>`;list.appendChild(li);});
+  summary="Mein lautester alter Satz ist "+A.name+"\n"+(showSec?"Und da redet auch noch "+B.name+" mit\n":"")+
+    "\nSo stark redet jeder Satz bei mir mit\n"+sorted.map(k=>`${P[k].name} ${pct[k]} von 100`).join("\n");
+}
+
+function buildMsg(){
+  const n=document.getElementById('fName').value.trim(),t=document.getElementById('fTel').value.trim(),
+    w=document.getElementById('fWhen').value.trim(),m=document.getElementById('fMsg').value.trim();
+  let s=`Hallo Kerstin,\n\nich hab gerade deinen Selbstcheck „Warum übergeh ich mich?“ gemacht und würde mich über einen Rückruf freuen.\n\n${summary}\n`;
+  if(m)s+=`\nWas ich dir noch sagen mag\n${m}\n`;
+  s+=`\nName ${n||'-'}\nTelefon ${t||'-'}\nAm besten erreichbar ${w||'-'}\n\nLiebe Grüße\n${n}`;
+  return s;
+}
+document.getElementById('mailBtn').addEventListener('click',e=>{
+  e.preventDefault();
+  location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Mein Selbstcheck Ergebnis')}&body=${encodeURIComponent(buildMsg())}`;
+});
+document.getElementById('waBtn').addEventListener('click',e=>{
+  e.currentTarget.href=`https://wa.me/${WA}?text=${encodeURIComponent(buildMsg())}`;
+});
+</script>
+</body>
+</html>
