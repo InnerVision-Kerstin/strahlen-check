@@ -364,7 +364,7 @@ function patCard(k,pct){
   const P=PAT[k];
   return `<div class="card pat"><span class="tag">Dein Typ</span>
    <h2>${P.em} ${P.name}</h2><span class="pct">${pct} Prozent</span>
-   ${partsHtml(k)}
+   ${partsHtml(k,true)}
    <div class="step"><b>Dein kleiner Schritt</b><br>${P.schritt}</div>
    <p class="blick"><span class="hand" style="display:block;font-size:22px">Kerstins Blick</span>${P.blick.replace(/\. /g,".<br>")}</p>
    ${videoHtml(k)}</div>`;
@@ -393,14 +393,16 @@ function renderResult(){
     <p>Damals hat dir das Muster geholfen, dazuzugehören. Heute kostet es dich vielleicht Kraft.</p>
     <p><b>Bei mir war es so.</b> Meine Oma ist allein mit meiner Uroma und der Tante aufgewachsen. Ein Haushalt, in dem die Frauen alles bestimmt und alles getragen haben. Das hat sich über Generationen bis zu mir gezogen. Irgendwann bin ich draufgekommen, warum ich so schwer die Kontrolle loslassen kann. Für mich war das einfach völlig normal.</p>
     </details>
-    <div class="hint" style="margin-top:16px">
-    <h3 style="margin-bottom:6px">Niemand ist schuld. Und trotzdem darfst du hinschauen.</h3>
+    <details class="gs"><summary>Niemand ist schuld. Woher Muster kommen</summary><div style="padding-top:4px">
     <p style="margin:0 0 8px">Deine Eltern haben das nicht absichtlich gemacht. Sie haben selber Muster übernommen, von ihren Eltern und Großeltern.</p>
     <p style="margin:0 0 8px">Deine Urgroßeltern hatten Krieg. Sie haben geschaut, dass die Kinder durchkommen.<br>Deine Großeltern haben noch lang an dieser Zeit getragen.<br>Und deine Eltern? Die waren oft einfach mit sich selber beschäftigt.<br>Zum Hinterfragen war da keine Zeit.</p>
     <p style="margin:0 0 8px">Die Forschung findet immer mehr Hinweise, dass Stress und schwere Erlebnisse sogar über Generationen weitergegeben werden können. Das nennt man Epigenetik.</p>
     <p style="margin:0 0 8px"><b>Was heißt das einfach gesagt?</b> Stell dir deine Gene wie ein Klavier vor. Die Tasten bleiben immer dieselben. Aber was deine Familie erlebt hat, kann mitbestimmen, welche Tasten lauter und welche leiser gespielt werden. Zum Beispiel, wie schnell dein Körper bei Stress Alarm schlägt. Und das Schöne, das ist kein fixes Schicksal. Wie du heute lebst und wie gut du für dich sorgst, spielt auch mit.</p>
     <p style="margin:0 0 8px">Weitergegeben werden aber nicht nur Erlebnisse, sondern auch Glaubenssätze. Man sagt sie ganz unbewusst, weil man sie selber so gehört hat. So wird ein Verhalten abgespeichert und von Generation zu Generation weitergegeben.</p>
     <p style="margin:0 0 8px">Und dann stehen wir da und essen zu viel und wissen nicht warum. Oder wir können nicht Nein sagen und wissen nicht warum. Wir suchen verzweifelt nach einer Lösung. Oder es fällt uns gar nicht auf, und wir brennen immer wieder aus.</p>
+
+    <p style="margin:0">Jede Generation hat ihre Aufgaben. Und wir dürfen jetzt die Generation sein, die hinschaut.<br><b>Und genau deshalb kannst du es jetzt anders machen. Für dich. Und vielleicht auch für die, die nach dir kommen.</b></p>
+    </div></details>
     <details class="gs"><summary>Was sind Glaubenssätze?</summary><div style="padding-top:4px">
    <p>Ein Glaubenssatz ist ein Satz, den du über dich glaubst, als wär er die Wahrheit. Zum Beispiel „Ich muss immer stark sein“.</p>
    <p>Oft steckt ein Satz von früher dahinter. Aus „Ruhe jetzt, du bist zu laut“ wird innen vielleicht „Ich bin nicht richtig, so wie ich bin“.</p>
@@ -408,15 +410,13 @@ function renderResult(){
    <ul class="list" style="margin:4px 0 0"><li>„Reiß dich zusammen.“</li><li>„Erst die Arbeit, dann das Vergnügen.“</li><li>„Was sollen denn die Leute denken?“</li><li>„Von nichts kommt nichts.“</li><li>„Ein Indianer kennt keinen Schmerz.“</li><li>„Wenn du heiratest, wird alles wieder gut.“</li><li>„Das Leben ist schwer.“</li><li>„Geld verdirbt den Charakter.“</li><li>„Wenn du aufisst, gibt's morgen schönes Wetter.“</li><li>„Schule ist schwierig, da müssen wir durch.“</li></ul>
    <p>Die gute Nachricht, Glaubenssätze lassen sich verändern.</p>
    </div></details>
-    <p style="margin:0">Jede Generation hat ihre Aufgaben. Und wir dürfen jetzt die Generation sein, die hinschaut.<br><b>Und genau deshalb kannst du es jetzt anders machen. Für dich. Und vielleicht auch für die, die nach dir kommen.</b></p>
-    </div>
 </div>`;
-  h+=`<div class="card"><span class="tag">Warum du irgendwann nicht mehr weißt, was du brauchst</span>
+  h+=`<div class="card"><details class="gs" style="margin:0"><summary>Warum du irgendwann nicht mehr weißt, was du brauchst</summary>
    <p style="margin-top:10px">Jedes Mal, wenn du dich übergehst, sagst du deinem Körper, das zählt jetzt nicht. Ob absichtlich, weil du's eh so gewohnt bist, oder unabsichtlich, weil du's gar nicht merkst.</p>
    <p>Einmal ist das kein Problem. Aber nach hundert und tausend Mal hört dein Körper auf, so laut zu rufen. Dein Hunger, deine Müdigkeit, dein Nein werden immer leiser.</p>
    <p>Und irgendwann weißt du nicht mehr, was ist meins und was hab ich nur übernommen? Was will ich, und was wollen die anderen von mir? Und vor allem, was brauch ich eigentlich?</p>
    <p class="hand" style="font-size:24px;margin:6px 0 0">Die gute Nachricht, das lässt sich wieder lernen.</p>
-   <p style="margin-top:4px">Mit kleinen Schritten, mit Hinhören und manchmal mit wem, der von außen draufschaut.</p></div>`;
+   <p style="margin-top:4px">Mit kleinen Schritten, mit Hinhören und manchmal mit wem, der von außen draufschaut.</p></details></div>`;
   if(satz){h+=`<div class="card center"><span class="tag">Dein Satz von damals</span><p class="satz">„${esc(satz)}“</p>${wer?`<p class="hand" style="margin:0">${esc(wer)}</p>`:''}<p class="small">Dieser Satz war damals vielleicht gut gemeint. Heute darfst du entscheiden, ob er noch für dich gilt.</p></div>`;}
   if(bodyK.length){
     h+=`<div class="card"><span class="tag">Dein Körper</span><p class="small" style="text-align:left;margin-top:8px">Unsere Sprache weiß oft schon lang, was wir im Körper spüren.</p>`+
