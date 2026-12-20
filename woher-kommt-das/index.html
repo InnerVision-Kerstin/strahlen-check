@@ -111,6 +111,12 @@
   .foot{text-align:center;margin-top:22px}
   .foot a{display:inline-block;padding:8px 18px;border:1.5px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none;font-size:14px;margin:3px}
   .hide{display:none}
+  details.gs{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 10px}
+  details.gs summary{cursor:pointer;font-weight:600;color:var(--beere);list-style:none}
+  details.gs summary::before{content:"＋ "}
+  details.gs[open] summary::before{content:"－ "}
+  details.gs p{margin:8px 0 0}
+  @media (prefers-color-scheme:dark){details.gs summary{color:var(--gold)}}
 </style>
 </head>
 <body>
@@ -266,6 +272,12 @@ function renderStart(){
     <h3 style="margin-bottom:6px">Niemand ist schuld. Und trotzdem darfst du hinschauen.</h3>
     <p style="margin:0 0 8px">Deine Eltern haben das nicht absichtlich gemacht. Sie haben selber Muster übernommen, von ihren Eltern und Großeltern.</p>
     <p style="margin:0 0 8px">Deine Urgroßeltern hatten Krieg. Sie haben geschaut, dass die Kinder durchkommen.<br>Deine Großeltern haben noch lang an dieser Zeit getragen.<br>Und deine Eltern? Die waren oft einfach mit sich selber beschäftigt.<br>Zum Hinterfragen war da keine Zeit.</p>
+    <p style="margin:0 0 8px">So werden auch Glaubenssätze oft von Generation zu Generation weitergegeben. Ganz unbewusst, einfach weil man sie so gesagt hat.</p>
+    <details class="gs"><summary>Was sind Glaubenssätze?</summary><div style="padding-top:4px">
+   <p>Ein Glaubenssatz ist ein Satz, den du über dich glaubst, als wär er die Wahrheit. Zum Beispiel „Ich muss immer stark sein“.</p>
+   <p>Oft steckt ein Satz von früher dahinter. Aus „Ruhe jetzt, du bist zu laut“ wird innen vielleicht „Ich bin nicht richtig, so wie ich bin“.</p>
+   <p>Die gute Nachricht, Glaubenssätze lassen sich verändern.</p>
+   </div></details>
     <p style="margin:0 0 8px">Die Forschung findet immer mehr Hinweise, dass Stress und schwere Erlebnisse sogar über Generationen weitergegeben werden können. Das nennt man Epigenetik.</p>
     <p style="margin:0 0 8px"><b>Was heißt das einfach gesagt?</b> Stell dir deine Gene wie ein Klavier vor. Die Tasten bleiben immer dieselben. Aber was deine Familie erlebt hat, kann mitbestimmen, welche Tasten lauter und welche leiser gespielt werden. Zum Beispiel, wie schnell dein Körper bei Stress Alarm schlägt. Und das Schöne, das ist kein fixes Schicksal. Wie du heute lebst und wie gut du für dich sorgst, spielt auch mit.</p>
     <p style="margin:0">Jede Generation hat ihre Aufgaben. Und wir dürfen jetzt die Generation sein, die hinschaut.<br><b>Und genau deshalb kannst du es jetzt anders machen. Für dich. Und vielleicht auch für die, die nach dir kommen.</b></p>
@@ -375,12 +387,6 @@ function renderResult(){
    <p class="hand" style="font-size:24px;margin:6px 0 0">Die gute Nachricht, das lässt sich wieder lernen.</p>
    <p style="margin-top:4px">Mit kleinen Schritten, mit Hinhören und manchmal mit wem, der von außen draufschaut.</p></div>`;
   if(satz){h+=`<div class="card center"><span class="tag">Dein Satz von damals</span><p class="satz">„${esc(satz)}“</p>${wer?`<p class="hand" style="margin:0">${esc(wer)}</p>`:''}<p class="small">Dieser Satz war damals vielleicht gut gemeint. Heute darfst du entscheiden, ob er noch für dich gilt.</p></div>`;}
-  h+=`<div class="card"><span class="tag">Was ist ein Glaubenssatz?</span>
-   <p style="margin-top:10px">Ein Glaubenssatz ist ein Satz, den du über dich oder das Leben glaubst. So fest, dass er sich anfühlt wie die Wahrheit.</p>
-   <p>Die meisten haben wir als Kind aufgeschnappt. Von den Eltern, in der Schule, von Oma und Opa oder aus eigenen Erfahrungen. Wenn ein Kind oft hört „Ruhe jetzt, du bist zu laut“, wird daraus innen vielleicht „Ich bin nicht richtig, so wie ich bin“.</p>
-   <p>Du erkennst sie oft an kleinen Wörtern wie <b>immer, nie, man, muss</b> oder <b>darf nicht</b>. Zum Beispiel „Ich muss immer stark sein“ oder „Man sagt nicht Nein“.</p>
-   <p>Das Gute ist, Glaubenssätze wollten dich mal schützen. Und sie lassen sich verändern.</p>
-   <p class="hand" style="font-size:23px;margin:8px 0 0">Wie das geht, zeig ich dir in meinen Begleitungen.</p></div>`;
   if(bodyK.length){
     h+=`<div class="card"><span class="tag">Dein Körper</span><p class="small" style="text-align:left;margin-top:8px">Unsere Sprache weiß oft schon lang, was wir im Körper spüren.</p>`+
     bodyK.map(k=>{const B=BODY[k];return `<div class="body part"><h3 style="font-family:'Playfair Display',serif;text-transform:none;letter-spacing:0;font-size:21px;color:inherit">${B.em} ${B.n}</h3><p class="rw">${B.rw}</p><p>${B.bel}</p>${B.hd?`<p class="small" style="text-align:left;margin-top:6px">🔮 ${B.hd}</p>`:""}<div class="step"><b>Was zusätzlich guttun kann</b><br>${B.gut}</div></div>`;}).join('')+
