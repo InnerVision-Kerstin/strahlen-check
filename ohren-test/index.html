@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welches Ohr hört bei dir am lautesten? Der Ohren Test von Kerstin</title>
+<meta name="description" content="Ein kostenloser Test von Kerstin Püringer, InnerVision. Finde raus, mit welchem Ohr du hörst und warum's dann manchmal kracht.">
+<meta property="og:title" content="Der Ohren Test von Kerstin">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  :root{--beere:#6B2140;--rosa:#F6E3E7;--creme:#FCF8F2;--gold:#C9A24A;
+    --bg:var(--creme);--card:#fff;--text:#3b1424;--soft:#7a4a5c;--line:#ecd6dc;--chip:var(--rosa)}
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#24101a;--card:#341826;--text:#fbeef2;--soft:#d9b3c2;--line:#4d2638;--chip:#4a1e33}
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Jost",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:17px;line-height:1.55}
+  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;margin:0;line-height:1.2}
+  .hand{font-family:"Caveat",cursive;font-weight:600;color:var(--gold);font-size:1.35em}
+  header{position:sticky;top:0;z-index:10;background:var(--beere);color:#fff;padding:12px 18px 12px}
+  header .in{max-width:620px;margin:0 auto}
+  header .t{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
+  header .t b{font-family:"Playfair Display",serif;font-size:17px}
+  .bar{height:7px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .4s}
+  main{max-width:620px;margin:0 auto;padding:22px 18px 60px}
+  .center{text-align:center}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;margin-top:16px;box-shadow:0 4px 18px rgba(107,33,64,.06)}
+  .me{width:130px;height:130px;object-fit:cover;border-radius:50%;border:3px solid var(--gold);display:block;margin:6px auto 0}
+  .hero h1{font-size:clamp(32px,8vw,44px);color:var(--beere);margin:8px 0 6px}
+  @media (prefers-color-scheme:dark){.hero h1,.big,.pat h2{color:#f3c6d6}}
+  .lead{font-size:18px;color:var(--soft)}
+  .btn{display:inline-block;border:0;cursor:pointer;font:600 17px "Jost",sans-serif;padding:15px 26px;border-radius:999px;background:var(--beere);color:#fff;text-decoration:none;text-align:center;transition:transform .15s}
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--beere)}
+  @media (prefers-color-scheme:dark){.btn.ghost{border-color:#f3c6d6}}
+  .btn.gold{background:var(--gold);color:#2b1a10}
+  .topics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .topics button{border:2px solid var(--line);background:var(--chip);color:var(--text);border-radius:16px;padding:16px 8px;font:600 16px "Jost",sans-serif;cursor:pointer}
+  .topics button span{display:block;font-size:26px;margin-bottom:4px}
+  .topics button.on{border-color:var(--beere);background:var(--beere);color:#fff}
+  .hint{background:var(--chip);border-radius:14px;padding:12px 14px;font-size:15.5px;margin-top:14px}
+  .hint b{color:var(--beere)}
+  @media (prefers-color-scheme:dark){.hint b{color:var(--gold)}}
+  .steph{text-align:center;margin-top:6px}
+  .steph h2{font-size:26px;margin-top:4px}
+  .q p{margin:0 0 12px;font-size:17px}
+  .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .opts button.o4{grid-column:1/-1;padding:9px 3px}
+  .opts button,.multi button{border:1.5px solid var(--line);background:var(--chip);color:var(--text);border-radius:12px;padding:11px 3px;font:500 14px "Jost",sans-serif;cursor:pointer}
+  .opts button,.multi button{box-shadow:0 2px 0 rgba(107,33,64,.25);font-weight:600}
+  .opts button.o0,.chip.o0{background:#fbeef1;border-color:#e7b9c6}
+  .opts button.o1,.chip.o1{background:#f3cfd9;border-color:#d996aa}
+  .opts button.o2,.chip.o2{background:#e3a3b7;border-color:#b85d7b}
+  .opts button.o3,.chip.o3{background:#cf7f9b;border-color:#a04768}
+  .opts button.o4,.chip.o4{background:#ece6dc;border-color:#c9bfae}
+  .multi button{background:#f3cfd9;border-color:#d996aa}
+  @media (prefers-color-scheme:dark){.opts button.o0,.chip.o0{background:#4a2333;border-color:#7a3d55}.opts button.o1,.chip.o1{background:#6b2f48;border-color:#9a5070}.opts button.o2,.chip.o2{background:#8f3d5f;border-color:#c06a8d}.opts button.o3,.chip.o3{background:#a84a72;border-color:#d27ea0}.opts button.o4,.chip.o4{background:#3f3530;border-color:#6d5f55}.multi button{background:#6b2f48;border-color:#9a5070}}
+  .opts button.on,.multi button.on{background:var(--beere)!important;border-color:var(--gold)!important;color:#fff;box-shadow:0 0 0 2px var(--gold)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+  .chip{display:inline-block;border:1.5px solid;border-radius:12px;padding:8px 12px;font-weight:600;font-size:14.5px;color:var(--text);box-shadow:0 2px 0 rgba(107,33,64,.25)}
+  .multi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .multi button{padding:14px 6px;font-size:15.5px}
+  .nav{display:flex;gap:12px;margin-top:20px}
+  .nav .btn{flex:1;padding:14px 10px}
+  .miss{text-align:center;font-size:14.5px;color:var(--beere);min-height:20px;margin-top:10px}
+  @media (prefers-color-scheme:dark){.miss{color:var(--gold)}}
+  label.lb{display:block;font-size:15px;color:var(--soft);margin:12px 0 5px}
+  input.tx,textarea.tx{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--text);border-radius:12px;padding:12px 14px;font:16px "Jost",sans-serif}
+  textarea.tx{min-height:80px;resize:vertical}
+  .tag{display:inline-block;background:var(--beere);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;letter-spacing:.5px;text-transform:uppercase;font-weight:600}
+  .big{font-size:clamp(28px,7vw,36px);color:var(--beere);text-align:center;margin:6px 0}
+  .pat h2{font-size:30px;color:var(--beere);margin:8px 0 2px}
+  .pct{font-family:"Caveat",cursive;font-weight:600;color:var(--gold);font-size:26px}
+  .part{margin-top:14px}
+  .part h3{font-size:18px;color:var(--soft);font-family:"Jost",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.6px;font-size:13.5px}
+  .part p{margin:4px 0 0}
+  .blick{font-family:"Playfair Display",serif;font-size:21px;line-height:1.4;text-align:center;color:var(--beere);margin:16px 0 4px;padding:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  @media (prefers-color-scheme:dark){.blick{color:#f3c6d6}}
+  .step{background:var(--chip);border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px;margin-top:14px}
+  .video{margin-top:14px;border:2px dashed var(--line);border-radius:14px;padding:16px;text-align:center;color:var(--soft);font-size:15px}
+  .video video{width:100%;border-radius:12px}
+  .satz{font-family:"Playfair Display",serif;font-size:clamp(24px,6.5vw,32px);line-height:1.35;text-align:center;color:var(--beere);margin:10px 0 6px}
+  @media (prefers-color-scheme:dark){.satz{color:#f3c6d6}}
+  .body h3{font-size:21px;margin-top:4px}
+  .body .rw{font-family:"Caveat",cursive;font-weight:600;font-size:24px;color:var(--gold);margin:4px 0}
+  .list{list-style:none;padding:0;margin:8px 0 0}
+  .list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+  .list li:last-child{border-bottom:0}
+  .list .nm{width:150px;flex-shrink:0}
+  .list .mini{flex:1;height:9px;border-radius:99px;background:var(--chip);overflow:hidden}
+  .list .mini i{display:block;height:100%;background:var(--beere)}
+  @media (prefers-color-scheme:dark){.list .mini i{background:var(--gold)}}
+  details.pp{border-top:1px solid var(--line);padding:10px 0 2px}
+  details.pp:first-of-type{margin-top:12px}
+  details.pp summary{cursor:pointer;list-style:none;font-weight:600;font-size:15.5px;display:flex;justify-content:space-between;gap:10px}
+  details.pp summary::-webkit-details-marker,details.ov summary::-webkit-details-marker{display:none}
+  details.pp summary::after{content:"＋";color:var(--beere)}
+  details.pp[open] summary::after{content:"－"}
+  details.pp p{margin:8px 0 6px}
+  details.ov{border-bottom:1px solid var(--line)}
+  details.ov:last-child{border-bottom:0}
+  details.ov>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:10px 0;font-size:15.5px}
+  details.ov>summary::after{content:"＋";color:var(--beere);width:14px}
+  details.ov[open]>summary::after{content:"－"}
+  .ovb{padding:0 0 12px}
+  @media (prefers-color-scheme:dark){details.pp summary::after,details.ov>summary::after{color:var(--gold)}}
+  .list .n{width:46px;text-align:right;font-weight:600}
+  .btns{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .small{font-size:13.5px;color:var(--soft);text-align:center;line-height:1.5}
+  .prices{display:flex;gap:10px;margin-top:12px}
+  .prices div{flex:1;background:var(--chip);border-radius:14px;padding:12px;text-align:center}
+  .prices b{display:block;font-family:"Playfair Display",serif;font-size:22px;color:var(--beere)}
+  @media (prefers-color-scheme:dark){.prices b{color:var(--gold)}}
+  .invite{background:var(--beere);color:#fff;border:0}
+  .invite h2{font-size:26px;text-align:center}
+  .invite p{text-align:center}
+  .invite .prices div{background:rgba(255,255,255,.12)}
+  .invite .prices b{color:var(--gold)}
+  .invite .btn.ghost{color:#fff;border-color:rgba(255,255,255,.7)}
+  .help{font-size:14.5px;line-height:1.55}
+  .help b{color:var(--beere)}
+  @media (prefers-color-scheme:dark){.help b{color:var(--gold)}}
+  .foot{text-align:center;margin-top:22px}
+  .foot a{display:inline-block;padding:8px 18px;border:1.5px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none;font-size:14px;margin:3px}
+  .hide{display:none}
+  details.gs{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 10px}
+  details.gs summary{cursor:pointer;font-weight:600;color:var(--beere);list-style:none}
+  details.gs summary::before{content:"＋ "}
+  details.gs[open] summary::before{content:"－ "}
+  details.gs p{margin:8px 0 0}
+  @media (prefers-color-scheme:dark){details.gs summary{color:var(--gold)}}
+</style>
+<style>
+  .ans{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  .ans button{text-align:left;border:1.5px solid var(--line);background:var(--chip);color:var(--text);border-radius:14px;padding:13px 14px;font:500 16px "Jost",sans-serif;cursor:pointer;box-shadow:0 2px 0 rgba(107,33,64,.2)}
+  .ans button.on{background:var(--beere);color:#fff;border-color:var(--gold)}
+  .sit{font-family:"Playfair Display",serif;font-size:23px;line-height:1.35;color:var(--beere);margin:10px 0 0}
+  @media (prefers-color-scheme:dark){.sit{color:#f3c6d6}}
+  .ear{font-size:30px;color:var(--beere);margin:8px 0 2px}
+  @media (prefers-color-scheme:dark){.ear{color:#f3c6d6}}
+  .kalt{background:var(--chip);border-radius:14px;padding:12px 14px;margin-top:12px}
+  .ears4{list-style:none;padding:0;margin:8px 0 0}
+  .ears4 li{padding:7px 0;border-bottom:1px solid var(--line)}
+  .ears4 li:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <div class="t"><b>Der Ohren Test</b><span id="stepNo">von Kerstin</span></div>
+    <div class="bar"><i id="barFill"></i></div>
+  </div>
+</header>
+<main id="app"></main>
+<div class="foot"><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></div>
+<script>
+const WA="436764753114";
+const EARS={
+ fakten:{name:"Fakten Ohr",em:"📋",
+  kind:"Du hörst nur die Wörter. Was gesagt wird, ist gesagt. Punkt.",
+  kalt:"„Mir ist kalt.“ heißt für dich, aha, eine Info. Es ist kalt.",
+  kracht:"Du sagst was ganz Richtiges, zum Beispiel „Es hat eh 22 Grad.“ Und trotzdem ist der andere beleidigt. Er fühlt sich nicht gehört.",
+  tipp:"Frag einmal nach. „Was brauchst du gerade?“ Dann weißt du, was eigentlich gemeint war.",
+  gut:"Du bleibst ruhig und sachlich, wenn rundherum alle aufgeregt sind.",
+  blick:"Richtig ist nicht immer das, was der andere gerade braucht."},
+ gefuehl:{name:"Gefühls Ohr",em:"💗",
+  kind:"Du hörst, wie's dem anderen geht. Noch bevor er's selber weiß.",
+  kalt:"„Mir ist kalt.“ heißt für dich, oje, ihr geht's nicht gut. Wird sie krank?",
+  kracht:"Du kümmerst dich, ohne dass wer gefragt hat. Und dann wartest du still, dass auch mal wer für dich da ist. Kommt nichts zurück, tut's weh.",
+  tipp:"Leg die Hand auf deinen Bauch und frag dich zuerst, „Und wie geht's mir gerade?“",
+  gut:"Du merkst sofort, wenn's wem nicht gut geht. Bei dir fühlen sich Menschen gesehen.",
+  blick:"Du darfst mitfühlen. Und trotzdem bei dir bleiben.",
+  ich:"Bei mir war's lang das Gefühls Ohr. Hat wer gesagt, mir ist kalt, bin ich aufgestanden und hab eine Decke gebracht. Ungefragt. Und ganz still hab ich gehofft, dass das irgendwann zurückkommt. Ist es aber nicht. Weil ich nie gesagt hab, was ich brauch."},
+ bez:{name:"Beziehungs Ohr",em:"🪞",
+  kind:"Du hörst, was der andere über dich denkt. Jeder Satz ist ein bisserl über dich.",
+  kalt:"„Mir ist kalt.“ heißt für dich, aha, ich hab zu wenig eingeheizt. Schon wieder ich.",
+  kracht:"Du fühlst dich angegriffen und wehrst dich, obwohl dich gar keiner gemeint hat. Und schon kracht's, und keiner weiß mehr, wie's angefangen hat.",
+  tipp:"Atme einmal durch und frag ganz ruhig, „Meinst du mich damit?“ Meistens heißt die Antwort nein.",
+  gut:"Du spürst ganz fein, wie's zwischen Menschen steht.",
+  blick:"Nicht jeder Satz ist ein Urteil über dich."},
+ tuwas:{name:"Tu was Ohr",em:"🏃‍♀️",
+  kind:"Du hörst einen Auftrag. Jemand sagt was, und du springst schon auf.",
+  kalt:"„Mir ist kalt.“ heißt für dich, schnell, Fenster zumachen und Heizung aufdrehen.",
+  kracht:"Du rennst, bevor überhaupt wer was will. Am Abend bist du müde und ärgerst dich, dass keiner danke sagt.",
+  tipp:"Zähl bis drei, bevor du aufspringst. Und frag, „Soll ich was tun?“",
+  gut:"Auf dich ist Verlass. Du packst an, wo andere noch reden.",
+  blick:"Nicht jeder Satz ist dein Auftrag."}
+};
+const ORDER=["fakten","gefuehl","bez","tuwas"];
+const Q=[
+ {s:"Dein Partner sagt „Mir ist kalt.“",a:{fakten:"„Es hat eh 22 Grad.“",gefuehl:"„Oje, wirst du krank?“",bez:"Du denkst, jetzt bin wieder ich schuld, weil ich gelüftet hab.",tuwas:"Du springst auf und machst das Fenster zu."}},
+ {s:"Beim Essen sagt wer „Die Suppe ist aber salzig.“",a:{fakten:"Du kostest nach. Stimmt, ein bisserl.",gefuehl:"Du fragst dich, ob er schlecht drauf ist.",bez:"Du bist gekränkt. Du hast extra gekocht.",tuwas:"Du stehst auf und machst schnell was anderes."}},
+ {s:"Dein Partner sagt „Der Mistkübel ist voll.“",a:{fakten:"„Ja, seh ich.“",gefuehl:"Du merkst, er ist heute genervt.",bez:"Du hörst, immer muss ich alles machen.",tuwas:"Du bringst ihn sofort raus."}},
+ {s:"Deine Chefin sagt „Der Bericht ist noch nicht da.“",a:{fakten:"„Stimmt, der kommt morgen.“",gefuehl:"Du spürst, sie ist gestresst.",bez:"Du denkst, jetzt hält sie mich für unzuverlässig.",tuwas:"Du lässt alles liegen und machst ihn gleich."}},
+ {s:"Deine Mama sagt am Telefon „Du rufst ja eh nie an.“",a:{fakten:"„Ich hab am Dienstag angerufen.“",gefuehl:"Du hörst, sie fühlt sich allein.",bez:"Schon wieder ein Vorwurf an dich.",tuwas:"Du versprichst, ab jetzt jeden Tag anzurufen."}},
+ {s:"Eine Freundin schreibt „Ich hab heut so viel zu tun.“",a:{fakten:"Du schreibst „Ok.“",gefuehl:"Du fragst, wie's ihr damit geht.",bez:"Du denkst, aha, für mich hat sie keine Zeit.",tuwas:"Du bietest an, ihr was abzunehmen."}},
+ {s:"Dein Kind sagt „Ich hab nichts zum Anziehen.“",a:{fakten:"„Der Kasten ist voll.“",gefuehl:"Du fragst dich, ob in der Schule was los war.",bez:"Du hörst, du kümmerst dich nicht genug.",tuwas:"Du suchst sofort was raus oder fährst einkaufen."}},
+ {s:"In der Arbeit sagt wer „Schon wieder kein Kaffee da.“",a:{fakten:"Stimmt, die Packung ist leer.",gefuehl:"Du denkst, die hat einen schweren Tag.",bez:"Du fragst dich, ob sie dich meint.",tuwas:"Du machst sofort frischen Kaffee."}}
+];
+let step=0,ans=Array(Q.length).fill(null),shuf=Q.map(()=>ORDER.slice().sort(()=>Math.random()-.5));
+const app=document.getElementById('app'),bar=document.getElementById('barFill'),no=document.getElementById('stepNo');
+function top0(){window.scrollTo({top:0,behavior:'smooth'});}
+function start(){
+ bar.style.width='0%';no.textContent='von Kerstin';
+ app.innerHTML=`<div class="hero center"><span class="hand">kostenloser Test</span>
+  <h1>Welches Ohr hört bei dir am lautesten? 👂</h1>
+  <p class="lead">Jemand sagt einen Satz, und du springst sofort an. Finde raus, mit welchem Ohr du hörst. Und warum's dann manchmal kracht.</p>
+  <img class="me" src="../fotos/kamera_a_rund.jpg" alt="Kerstin"></div>
+  <div class="card">
+   <h3>So geht der Test</h3>
+   <p>Du bekommst 8 Sätze aus dem Alltag. Bei jedem tippst du an, was dir als Erstes durch den Kopf geht. Nicht das, was du gern hättest, sondern das, was wirklich passiert.</p>
+   <p class="small" style="text-align:left">Dauert ungefähr 2 Minuten. Nichts wird gespeichert.</p>
+   <details class="gs"><summary>Was sind die 4 Ohren?</summary>
+    <p>Jeder Satz hat vier Seiten. Und wir hören mit vier Ohren. Meistens ist eins davon besonders laut.</p>
+    <ul class="ears4">${ORDER.map(k=>`<li><b>${EARS[k].em} ${EARS[k].name}</b><br>${EARS[k].kind}</li>`).join('')}</ul>
+    <p class="small" style="text-align:left">Die Idee kommt vom Kommunikationsforscher Friedemann Schulz von Thun. Ich hab sie für dich ganz einfach gemacht.</p>
+   </details>
+   <div class="btns"><button class="btn" id="go">Los geht's 👂</button></div>
+  </div>`;
+ document.getElementById('go').onclick=()=>{step=0;q();};
+}
+function q(){
+ const Qs=Q[step];bar.style.width=(step/Q.length*100)+'%';no.textContent=`Satz ${step+1} von ${Q.length}`;
+ app.innerHTML=`<div class="card"><span class="tag">Satz ${step+1} von ${Q.length}</span>
+  <p class="sit">${Qs.s}</p>
+  <p class="small" style="text-align:left;margin-top:8px">Was geht dir als Erstes durch den Kopf?</p>
+  <div class="ans">${shuf[step].map(k=>`<button data-k="${k}" class="${ans[step]===k?'on':''}">${Qs.a[k]}</button>`).join('')}</div>
+  <div class="nav" style="margin-top:16px"><button class="btn ghost" id="back">Zurück</button></div></div>`;
+ app.querySelectorAll('.ans button').forEach(b=>b.onclick=()=>{ans[step]=b.dataset.k;b.classList.add('on');
+   setTimeout(()=>{step++;if(step<Q.length)q();else result();top0();},220);});
+ document.getElementById('back').onclick=()=>{if(step==0)start();else{step--;q();}top0();};
+}
+function earCard(k,n,first){
+ const E=EARS[k];
+ return `<div class="card"><span class="tag">${first?'Dein lautestes Ohr':'Genauso laut'}</span>
+  <h2 class="ear">${E.em} ${E.name}</h2><span class="hand" style="font-size:22px">${n} von ${Q.length} Sätzen</span>
+  <p style="margin-top:10px"><b>Einfach gesagt.</b> ${E.kind}</p>
+  <div class="kalt">${E.kalt}</div>
+  <details class="pp" open><summary>💥 Darum kracht's dann manchmal</summary><p>${E.kracht}</p></details>
+  <details class="pp"><summary>🌱 Das ist schön an deinem Ohr</summary><p>${E.gut}</p></details>
+  ${E.ich?`<details class="pp"><summary>🤍 So war's bei mir</summary><p>${E.ich}</p></details>`:''}
+  <div class="step" style="margin-top:12px"><b>Springt's bei dir an?</b><br>${E.tipp}</div>
+  <p class="blick"><span class="hand" style="display:block;font-size:22px">Kerstins Blick</span>${E.blick}</p></div>`;
+}
+function result(){
+ bar.style.width='100%';no.textContent='Dein Ergebnis';
+ const c={};ORDER.forEach(k=>c[k]=0);ans.forEach(k=>c[k]++);
+ const sorted=ORDER.slice().sort((a,b)=>c[b]-c[a]);
+ const max=c[sorted[0]];const tops=sorted.filter(k=>c[k]===max).slice(0,2);
+ let h=`<div class="center"><span class="hand">dein Ergebnis</span><h2 class="big">${tops.length>1?'Du hörst mit zwei Ohren gleich laut':'So hörst du'}</h2></div>`;
+ h+=tops.map((k,i)=>earCard(k,c[k],i==0)).join('');
+ h+=`<div class="card"><span class="tag">Alle Ohren im Überblick</span>
+  <p class="small" style="text-align:left;margin-top:8px">Tipp auf ein Ohr, dann kannst du nachlesen. Nochmal tippen macht es wieder zu.</p>
+  <div class="list">${sorted.map(k=>`<details class="ov"><summary><span class="nm">${EARS[k].em} ${EARS[k].name}</span><span class="mini"><i style="width:${Math.max(c[k]/Q.length*100,3)}%"></i></span><span class="n">${c[k]}</span></summary><div class="ovb"><p>${EARS[k].kind}</p><div class="kalt">${EARS[k].kalt}</div><div class="step" style="margin-top:10px"><b>Springt's an?</b><br>${EARS[k].tipp}</div></div></details>`).join('')}</div></div>`;
+ h+=`<div class="card"><details class="gs" style="margin:0"><summary>Warum hören wir alle so verschieden?</summary>
+  <p style="margin-top:10px">Welches Ohr bei dir laut ist, hast du meistens schon als Kind gelernt. Wenn's daheim wichtig war, dass alle zufrieden sind, ist oft das Gefühls Ohr oder das Tu was Ohr gewachsen. Wenn's oft Kritik gab, eher das Beziehungs Ohr.</p>
+  <p>Keins davon ist falsch. Spannend wird's, wenn du merkst, wann dein Ohr anspringt. Dann kannst du neu entscheiden.</p>
+  <p>Wenn du schauen willst, woher das bei dir kommen könnte, mach meinen zweiten Test. <a href="../woher-kommt-das/" style="color:inherit;font-weight:600">Woher das kommen könnte</a></p></details></div>`;
+ const wa=`https://wa.me/${WA}?text=${encodeURIComponent(`Hallo Kerstin, ich hab den Ohren Test gemacht. Bei mir ist das ${tops.map(k=>EARS[k].name).join(' und ')} am lautesten. Ich hätt gern ein Kennenlerngespräch.`)}`;
+ h+=`<div class="card invite center"><img class="me" src="../fotos/kamera_a_rund.jpg" alt="Kerstin" style="border-color:var(--gold)">
+  <h2 style="margin-top:12px">Du hast dich wiedererkannt?</h2>
+  <p>Dann schauen wir uns das gern gemeinsam an. Ganz in deinem Tempo. Das Kennenlerngespräch ist unverbindlich.</p>
+  <div class="btns"><a class="btn gold" href="${wa}" target="_blank" rel="noopener">💬 Kennenlerngespräch anfragen</a></div>
+  <p class="small" style="color:#fff;opacity:.85">WhatsApp öffnet sich mit deinem Ergebnis schon ausgefüllt. Ich meld mich innerhalb von 24 Stunden.</p></div>`;
+ h+=`<p class="small center" style="margin:14px 0">🔮 Übrigens, auch in deinem Human Design sieht man, wie du hörst. Das schauen wir uns gern gemeinsam an.</p>`;
+ h+=`<div class="btns"><button class="btn ghost" id="again">Nochmal machen</button></div>
+  <p class="small center" style="margin-top:18px">Von Herzen, Kerstin · Mentaltrainerin · InnerVision · innervision.at<br>Dieser Test ist keine Diagnose und ersetzt keine ärztliche oder therapeutische Begleitung.</p>`;
+ app.innerHTML=h;
+ document.getElementById('again').onclick=()=>{ans=Array(Q.length).fill(null);start();top0();};
+}
+start();
+</script>
+</body>
+</html>
