@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Woher kommt das? Finde den Ursprung deiner Muster</title>
+<title>Woher das kommen könnte. Finde den Ursprung deiner Muster</title>
 <meta name="description" content="Ein kostenloser Selbsttest von Kerstin Püringer, InnerVision. Finde raus, wo als Kind der Grundstein für ein Muster von heute gelegt wurde.">
-<meta property="og:title" content="Woher kommt das? Ein Selbsttest von Kerstin">
+<meta property="og:title" content="Woher das kommen könnte, ein Selbsttest von Kerstin">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
   :root{--beere:#6B2140;--rosa:#F6E3E7;--creme:#FCF8F2;--gold:#C9A24A;
@@ -92,6 +92,20 @@
   .list .mini{flex:1;height:9px;border-radius:99px;background:var(--chip);overflow:hidden}
   .list .mini i{display:block;height:100%;background:var(--beere)}
   @media (prefers-color-scheme:dark){.list .mini i{background:var(--gold)}}
+  details.pp{border-top:1px solid var(--line);padding:10px 0 2px}
+  details.pp:first-of-type{margin-top:12px}
+  details.pp summary{cursor:pointer;list-style:none;font-weight:600;font-size:15.5px;display:flex;justify-content:space-between;gap:10px}
+  details.pp summary::-webkit-details-marker,details.ov summary::-webkit-details-marker{display:none}
+  details.pp summary::after{content:"＋";color:var(--beere)}
+  details.pp[open] summary::after{content:"－"}
+  details.pp p{margin:8px 0 6px}
+  details.ov{border-bottom:1px solid var(--line)}
+  details.ov:last-child{border-bottom:0}
+  details.ov>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:10px 0;font-size:15.5px}
+  details.ov>summary::after{content:"＋";color:var(--beere);width:14px}
+  details.ov[open]>summary::after{content:"－"}
+  .ovb{padding:0 0 12px}
+  @media (prefers-color-scheme:dark){details.pp summary::after,details.ov>summary::after{color:var(--gold)}}
   .list .n{width:46px;text-align:right;font-weight:600}
   .btns{display:flex;flex-direction:column;gap:10px;margin-top:16px}
   .small{font-size:13.5px;color:var(--soft);text-align:center;line-height:1.5}
@@ -122,7 +136,7 @@
 <body>
 <header>
   <div class="in">
-    <div class="t"><b>Woher kommt das?</b><span id="stepNo">von Kerstin</span></div>
+    <div class="t"><b>Woher das kommen könnte</b><span id="stepNo">von Kerstin</span></div>
     <div class="bar"><i id="barFill"></i></div>
   </div>
 </header>
@@ -262,7 +276,7 @@ function renderStart(){
   app.innerHTML=`
   <div class="hero center">
     <span class="hand">kostenloser Selbsttest</span>
-    <h1>Woher kommt das? 🌱</h1>
+    <h1>Woher das kommen könnte 🌱</h1>
     <p class="lead">Finde raus, wo als Kind der Grundstein für ein Muster von heute gelegt wurde.</p>
     <img class="me" src="../fotos/kamera_a_rund.jpg" alt="Kerstin">
     <p class="small" style="margin-top:6px">Ein Geschenk von Kerstin Püringer · InnerVision</p>
@@ -365,15 +379,16 @@ function videoHtml(k){
   if(/\.(mp4|webm|mov)$/i.test(v))return `<div class="video" style="border-style:solid"><video src="${esc(v)}" controls playsinline preload="metadata"></video></div>`;
   return `<div class="video" style="border-style:solid"><a class="btn ghost" href="${esc(v)}" target="_blank" rel="noopener">🎬 Mein Video zu ${PAT[k].name} anschauen</a></div>`;
 }
+function partsHtml(k,open){
+  const P=PAT[k];
+  const parts=[["🕰️ Früher",`<p>${P.frueher}</p>`],["🤍 Was du damals gebraucht hättest",`<p>${P.brauch}</p>`],["☕ Heute",`<p>${P.heute} ${P.t[topic]}</p>`],["🌧️ Die Angst, die leise mitredet",`<p class="satz" style="font-size:20px;margin:6px 0">${P.angst}</p>`],["🧵 Der Zusammenhang",`<p>${P.zus}</p>`]];
+  return parts.map(([h,b],i)=>`<details class="pp"${open&&i==0?' open':''}><summary>${h}</summary>${b}</details>`).join('');
+}
 function patCard(k,pct){
   const P=PAT[k];
   return `<div class="card pat"><span class="tag">Dein Muster</span>
    <h2>${P.em} ${P.name}</h2><span class="pct">${pct} Prozent</span>
-   <div class="part"><h3>Früher</h3><p>${P.frueher}</p></div>
-   <div class="part"><h3>Was du damals gebraucht hättest</h3><p>${P.brauch}</p></div>
-   <div class="part"><h3>Heute</h3><p>${P.heute} ${P.t[topic]}</p></div>
-   <div class="part"><h3>Die Angst, die leise mitredet</h3><p class="satz" style="font-size:20px;margin:6px 0">${P.angst}</p></div>
-   <div class="part"><h3>Der Zusammenhang</h3><p>${P.zus}</p></div>
+   ${partsHtml(k)}
    <div class="step"><b>Dein kleiner Schritt</b><br>${P.schritt}</div>
    <p class="blick"><span class="hand" style="display:block;font-size:22px">Kerstins Blick</span>${P.blick.replace(/\. /g,".<br>")}</p>
    ${videoHtml(k)}</div>`;
@@ -406,7 +421,7 @@ function renderResult(){
     `<p class="hint">🩺 Wenn du Beschwerden hast, lass sie bitte immer ärztlich abklären. Die Redewendungen sind ein Bild, keine Erklärung für eine Krankheit.</p></div>`;
   }
   h+=`<div class="card"><span class="tag">Eine Übung zu deinem Thema</span><h3 style="margin-top:10px">${T.uebung.t}</h3><p>${T.uebung.x}</p></div>`;
-  h+=`<div class="card"><span class="tag">Alle Muster im Überblick</span><ul class="list">${sorted.map(k=>`<li><span class="nm">${PAT[k].em} ${PAT[k].name}</span><span class="mini"><i style="width:${Math.max(pct[k],2)}%"></i></span><span class="n">${pct[k]} %</span></li>`).join('')}</ul>
+  h+=`<div class="card"><span class="tag">Alle Muster im Überblick</span><p class="small" style="text-align:left;margin-top:8px">Tipp auf ein Muster, dann kannst du nachlesen. Nochmal tippen macht es wieder zu.</p><div class="list">${sorted.map(k=>`<details class="ov"><summary><span class="nm">${PAT[k].em} ${PAT[k].name}</span><span class="mini"><i style="width:${Math.max(pct[k],2)}%"></i></span><span class="n">${pct[k]} %</span></summary><div class="ovb">${partsHtml(k)}<div class="step"><b>Dein kleiner Schritt</b><br>${PAT[k].schritt}</div></div></details>`).join('')}</div>
    <div class="btns"><button class="btn ghost" id="copy">📋 Ergebnis kopieren</button></div><p class="small" id="copied"></p></div>`;
   h+=`<div class="card"><span class="tag">Du weißt es längst und machst trotzdem immer wieder dasselbe?</span>
    <p style="margin-top:10px">Manchmal versteht der Kopf alles, und trotzdem landest du immer wieder im gleichen Muster. Dann schau ich mit dem 5D Flash, wo in deinem Energiekörper gerade was feststeckt, und mach eine Schwingungsanpassung. Sanft, online und ganz in deinem Tempo.</p>
@@ -439,12 +454,12 @@ function renderResult(){
    </ul>
    <p class="hand" style="font-size:24px;text-align:center;margin:12px 0 0">Das ist dein Futter für den guten Wolf.</p></div>`;
   h+=`<div class="card"><h3 class="center">Willst du mehr wissen?</h3><div class="btns"><a class="btn ghost" href="../mentaltraining/">Mentaltraining</a><a class="btn ghost" href="../selbstliebe/">Selbstliebe</a><a class="btn ghost" href="../emotionsblockaden/">Emotionsblockaden</a><a class="btn ghost" href="../5d-flash/">5D Flash</a></div></div>`;
-  h+=`<p class="small center" style="margin:6px 0 14px">🔮 Was dein Human Design dazu sagt, schauen wir uns gemeinsam an. <a href="https://wa.me/${WA}?text=${encodeURIComponent("Hallo Kerstin, ich hab den Test Woher kommt das? gemacht und hätte gern ein Kennenlerngespräch.")}" target="_blank" rel="noopener" style="color:inherit;font-weight:600">Kennenlerngespräch anfragen</a></p>`;
+  h+=`<p class="small center" style="margin:6px 0 14px">🔮 Was dein Human Design dazu sagt, schauen wir uns gemeinsam an. <a href="https://wa.me/${WA}?text=${encodeURIComponent("Hallo Kerstin, ich hab den Test „Woher das kommen könnte“ gemacht und hätte gern ein Kennenlerngespräch.")}" target="_blank" rel="noopener" style="color:inherit;font-weight:600">Kennenlerngespräch anfragen</a></p>`;
   h+=`<div class="btns"><button class="btn ghost" id="again">Anderes Thema anschauen</button></div>
    <p class="small" style="margin-top:22px">Von Herzen, Kerstin · Mentaltrainerin · InnerVision · innervision.at<br>Dieser Test ist keine Diagnose und ersetzt keine ärztliche oder therapeutische Begleitung. Deine Antworten werden nirgends gespeichert.</p>`;
   app.innerHTML=h;
 
-  resultText=`Mein Ergebnis bei Woher kommt das?\nThema ${T.name}\n\n`+
+  resultText=`Mein Ergebnis bei „Woher das kommen könnte“\nThema ${T.name}\n\n`+
     (quiet?`Kein Muster redet richtig laut mit. Am ehesten ${PAT[show[0]].name}\n`:`Meine stärksten Muster\n${show.map(k=>`${PAT[k].name} ${pct[k]} Prozent`).join('\n')}\n`)+
     (satz?`\nMein Satz von damals\n„${satz}“${wer?` (${wer})`:''}\n`:'')+
     (bodyK.length?`\nIm Körper spür ich es\n${bodyK.map(k=>BODY[k].n).join(', ')}\n`:'')+
@@ -454,8 +469,8 @@ function renderResult(){
     try{await navigator.clipboard.writeText(resultText);}catch(e){const t=document.createElement('textarea');t.value=resultText;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}
     document.getElementById('copied').textContent='Kopiert 🤍';};
   document.getElementById('ask').onclick=()=>{document.getElementById('book').classList.remove('hide');document.getElementById('ask').classList.add('hide');};
-  const msg=`Hallo Kerstin,\n\nich hab gerade deinen Test âWoher kommt das?â gemacht und will meinen Blick von außen. Ich interessier mich für einen Mentaltraining Einzeltermin per Zoom.\n\n${resultText}\n\nLiebe Grüße`;
-  document.getElementById('mailBtn').onclick=e=>{e.preventDefault();location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Mein Ergebnis bei Woher kommt das?')}&body=${encodeURIComponent(msg)}`;};
+  const msg=`Hallo Kerstin,\n\nich hab gerade deinen Test âWoher das kommen könnteâ gemacht und will meinen Blick von außen. Ich interessier mich für einen Mentaltraining Einzeltermin per Zoom.\n\n${resultText}\n\nLiebe Grüße`;
+  document.getElementById('mailBtn').onclick=e=>{e.preventDefault();location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Mein Ergebnis bei „Woher das kommen könnte“')}&body=${encodeURIComponent(msg)}`;};
   document.getElementById('waBtn').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
   document.getElementById('again').onclick=()=>{topic=null;renderStart();toTop();};
 }
