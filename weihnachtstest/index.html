@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcher Weihnachtstyp bist du? Der Test von Kerstin</title>
+<meta name="description" content="Braten, Hängematte oder Koffer? Finde in 2 Minuten raus, was du zu Weihnachten wirklich brauchst.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Welcher Weihnachtstyp bist du?">
+<meta property="og:description" content="Braten, Hängematte oder Koffer? Finde in 2 Minuten raus, was du zu Weihnachten wirklich brauchst.">
+<meta property="og:url" content="https://innervision-kerstin.github.io/strahlen-check/weihnachtstest/">
+<meta property="og:image" content="https://innervision-kerstin.github.io/strahlen-check/weihnachtstest/bilder/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{color-scheme:light;--salbei:#C8D4C0;--hell:#EEF2EA;--linie:#b3c2a9;--beere:#842652;--text:#4a1630}
+*{box-sizing:border-box}
+body{margin:0;background:var(--salbei);color:var(--text);font:18px/1.55 "Jost",system-ui,sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:10px 0 0}
+.hand{font-family:"Caveat",cursive;font-weight:600;color:var(--beere);font-size:28px;line-height:1.15}
+main{max-width:600px;margin:0 auto;padding:0 18px 40px}
+.start{text-align:center;padding-top:26px}
+.start h1{font-size:clamp(38px,10.5vw,54px);margin-top:4px}
+.start h1 b{color:var(--beere);display:block}
+.foto{display:block;width:calc(100% + 36px);max-width:560px;margin:14px -18px 0}
+@media(min-width:600px){.foto{margin:14px auto 0;width:100%}}
+.box{background:#fff;border-radius:22px;padding:22px 20px;margin-top:16px}
+.start .box{margin-top:0;position:relative}
+.btn{display:block;width:100%;border:0;cursor:pointer;font:600 18px/1.3 "Jost",sans-serif;padding:16px 20px;border-radius:999px;background:var(--beere);color:#fff;text-decoration:none;text-align:center;margin-top:14px}
+.btn.leer{background:transparent;color:var(--beere);box-shadow:inset 0 0 0 2px var(--beere)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.klein{font-size:15px;line-height:1.5}
+.lauf{display:flex;justify-content:space-between;padding:18px 0 8px;font-weight:600;font-size:16px}
+.bar{height:8px;border-radius:9px;background:var(--hell);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--beere);border-radius:9px;transition:width .3s}
+.box h2{font-size:27px}
+.ans{display:grid;gap:10px;margin-top:18px}
+.ans button{text-align:left;border:2px solid var(--linie);background:var(--hell);color:var(--text);border-radius:16px;padding:14px 16px;font:500 17px/1.4 "Jost",sans-serif;cursor:pointer}
+.ans button.on{background:var(--beere);border-color:var(--beere);color:#fff}
+.zur{border:0;background:none;color:var(--beere);font:600 16px "Jost",sans-serif;padding:14px 0 0;cursor:pointer;min-height:44px}
+.erg{text-align:center;padding-top:24px}
+.erg img{height:190px;max-width:80%;object-fit:contain;display:block;margin:12px auto 10px}
+.erg h1{font-size:clamp(42px,12vw,58px);color:var(--beere)}
+.erg .unter{font-family:"Playfair Display",serif;font-weight:700;font-size:23px;line-height:1.3;margin-top:6px}
+.erg .auch{margin-top:8px}
+.box h3{font-size:22px;color:var(--beere)}
+.box h3:not(:first-child){margin-top:22px}
+.satz{background:var(--beere);color:#fff;text-align:center}
+.satz q{display:block;font-family:"Playfair Display",serif;font-weight:700;font-size:30px;line-height:1.25;margin-top:6px;quotes:"„" "“"}
+.satz .hand{color:#fff}
+details{border-top:1.5px solid var(--linie)}
+details:last-of-type{border-bottom:1.5px solid var(--linie)}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;padding:12px 0;font-weight:600;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary img{width:48px;height:48px;object-fit:contain;flex:none}
+summary::after{content:"+";margin-left:auto;color:var(--beere);font-size:26px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin:0 0 14px}
+.tisch{margin-top:14px}
+footer{text-align:center;padding:26px 0 0}
+footer a{color:var(--text);display:inline-block;padding:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const WA="436764753114",URL_TEST="https://innervision-kerstin.github.io/strahlen-check/weihnachtstest/";
+const T={
+ L:{n:"Luise",u:"Alles soll schön sein. Und du machst es.",b:"braten",hd:"eine Projektorin",
+  film:"Im Film ist sie die Mama. Der Braten muss perfekt sein. Und keiner sieht, was sie alles macht.",
+  du:"Du hast die Liste im Kopf, bevor die anderen wach sind. Du merkst, was fehlt, und machst es gleich selber. Und wenn wer fragt, ob er helfen kann, sagst du „Geht schon“.",
+  br:"Dass wer sieht, was du alles machst. Und dass wer mithilft, auch wenn's dann nicht so wird wie bei dir.",
+  s:"Ich schaff das nicht allein.",
+  ue:"Such dir heute eine Sache auf deiner Liste und gib sie her. Sag dazu, was du brauchst. Und dann schau nicht nach, ob's richtig gemacht wird. 😅",
+  gut:"Bei dir fühlen sich alle daheim."},
+ O:{n:"Omama",u:"Du brauchst ja nichts. Sagst du.",b:"topf",hd:"eine Generatorin",
+  film:"Im Film hat sie sich für ihren Buam alles vom Mund abgespart.",
+  du:"Du nimmst das kleinste Stück und sagst „Passt schon“. Du richtest dich nach allen anderen. Und manchmal tut's trotzdem weh, wenn keiner nachfragt.",
+  br:"Einmal was, das nur dir Freude macht. Ohne dass du's dir vorher verdienen musst.",
+  s:"Was mag eigentlich ich?",
+  ue:"Wenn dich wer fragt, was du magst, zähl innerlich bis drei. Und dann sag was anderes als „Mir ist alles recht“. Fang klein an, zum Beispiel beim Essen.",
+  gut:"Du gibst von Herzen. Das spürt man."},
+ J:{n:"Joe",u:"Du sagst Ja. Zu allen.",b:"gans",hd:"ein Generator",
+  film:"Im Film ist er der Papa. Er sagt zu allen Ja. Auch zur Omama und ihrer Gans.",
+  du:"Du willst, dass alle zufrieden sind. Drum sagst du schnell Ja und denkst erst danach nach. Und dann stehst du da mit drei Zusagen für einen Tag.",
+  br:"Einen Moment zum Hinspüren, bevor du was versprichst.",
+  s:"Ich meld mich gleich.",
+  ue:"Sag heute kein einziges Mal sofort Ja. Sag „Ich meld mich gleich“, geh aus dem Zimmer und frag dich, fühlt sich das leicht an oder schwer?",
+  gut:"Mit dir ist es friedlich. Du suchst immer einen Weg für alle."},
+ G:{n:"Gregor",u:"Du wärst jetzt gern in der Hängematte.",b:"haengematte",hd:"ein Projektor",
+  film:"Im Film ist er der Sohn und liegt in der Hängematte. Faul ist er nicht.",
+  du:"Dir ist schnell alles zu laut und zu viel. Also gehst du raus, aufs Klo oder in den Keller, und keiner weiß, warum. Und dann hast du ein schlechtes Gewissen.",
+  br:"Ruhe. Und zwar ohne dass du dich dafür rechtfertigen musst.",
+  s:"Ich brauch eine Pause.",
+  ue:"Sag es, bevor du verschwindest. „Ich brauch zehn Minuten, dann bin ich wieder da.“ Mehr Erklärung braucht's nicht.",
+  gut:"Du bleibst ruhig, wenn rundherum alle rennen."},
+ B:{n:"Lilibet",u:"Du machst dein Ding. Auch am 24.",b:"koffer",hd:"eine Manifestorin",
+  film:"Im Film ist sie die andere Oma. Auf einmal steht sie da und erzählt von ihren Reisen.",
+  du:"„Das war immer schon so“ ist für dich kein Grund. Du entscheidest selber, wann du kommst und wann du gehst. Die anderen erfahren's halt manchmal als Letzte.",
+  br:"Deine Freiheit. Und Menschen, die dir deswegen nicht böse sind.",
+  s:"Übrigens, ich mach's heuer so.",
+  ue:"Sag's vorher. Nicht um Erlaubnis fragen, nur ansagen. Dann wissen die anderen Bescheid und du kannst mit gutem Gewissen fahren.",
+  gut:"Du zeigst den anderen, was alles möglich ist."},
+ K:{n:"Kati",u:"Neuer Plan. Und zwar jetzt.",b:"geschenk",hd:"eine Manifestierende Generatorin",
+  film:"Im Film ist sie die Schwester. Mauritius abgesagt und Jonas verlassen. Alles auf einmal.",
+  du:"Du spürst, das passt so nicht mehr, und wirfst alles um. Die anderen kommen nicht mit und sagen „Jetzt wart halt einmal“. Und du fragst dich, ob du zu viel bist.",
+  br:"Dass wer deinen Wunsch ernst nimmt. Und ihn dir nicht gleich ausredet.",
+  s:"Ich will das. Wirklich.",
+  ue:"Schreib auf, was du dir wünschst. Nur einen Satz. Schlaf eine Nacht drüber. Ist er in der Früh noch da, dann erzähl ihn wem, der dir zuhört.",
+  gut:"Du traust dich, wo andere noch überlegen."},
+ S:{n:"Sissi",u:"Du spürst alles. Noch bevor wer was sagt.",b:"teddy",hd:"eine Reflektorin",
+  film:"Im Film ist sie die Kleine. Sie spürt alles, was rundherum los ist.",
+  du:"Du kommst bei der Tür rein und weißt, was los ist. Ist die Stimmung gut, geht's dir gut. Ist sie es nicht, nimmst du das mit heim.",
+  br:"Dass wer fragt, wie's dir geht. Und dass du zwischendurch aus dem Trubel raus darfst.",
+  s:"Magst du kurz zu mir?",
+  ue:"Leg die Hand auf deinen Bauch und frag dich, gehört das gerade zu mir oder zu wem anderen? Geh dann kurz an die frische Luft.",
+  gut:"Du merkst, wie's den anderen wirklich geht."}
+};
+const ORD=["L","O","J","G","B","K","S"];
+const Q=[
+ {s:"Es ist der 24. in der Früh. Was passiert bei dir als Erstes?",a:{L:"Ich geh im Kopf schon die Liste durch.",G:"Ich zieh mir die Decke nochmal übern Kopf.",K:"Ich hab eine neue Idee und werf den ganzen Plan um.",S:"Ich spür gleich, was daheim für eine Stimmung ist."}},
+ {s:"In der Familiengruppe geht's ums Essen. Was schreibst du?",a:{J:"„Ja, mach ich.“ Dabei hab ich gestern schon wem anderen zugesagt.",K:"„Heuer machen wir's einmal ganz anders!“",L:"„Lasst's, ich mach's selber.“ Dann passt's wenigstens.",O:"„Mir ist alles recht. Richtet euch nicht nach mir.“"}},
+ {s:"Drei Einladungen an einem Tag. Und jetzt?",a:{B:"Ich entscheid spontan und steh dann einfach wo vor der Tür.",L:"Ich mach einen Zeitplan. Mit Reserve fürs Mehlspeis Einpacken.",J:"Ich sag bei allen dreien zu.",G:"Am liebsten würd ich daheim bleiben."}},
+ {s:"Beim Essen wird's am Tisch auf einmal komisch still.",a:{G:"Ich geh kurz raus. Und bleib ein bisserl länger.",S:"Ich hab's schon gespürt, bevor's still war.",O:"Ich schluck's runter und frag, wer noch Knödel mag.",J:"Ich geb jedem ein bisserl recht, dann ist Ruhe."}},
+ {s:"Wer fragt dich, was du dir wünschst.",a:{K:"Ich weiß es genau. Morgen ist es vielleicht was anderes.",O:"„Ich brauch nichts.“",G:"„Meine Ruhe.“ Alle lachen. Ich mein's ernst.",B:"„Ein Ticket. Wohin, ist mir egal.“"}},
+ {s:"Du packst dein Geschenk aus und alle schauen her.",a:{O:"„Das wär doch nicht notwendig gewesen.“",B:"Ich freu mich und erzähl gleich, was ich mir heuer selber gegönnt hab.",S:"Ich schau in die Gesichter, ob sich eh alle mitfreuen.",L:"Ich räum nebenbei schon das Papier weg."}},
+ {s:"Es heißt „Heuer feiern wir so wie immer.“",a:{S:"Ich spür, dass das eigentlich keiner mehr mag.",J:"„Passt schon.“ Und nichts passt.",B:"Ich hab was anderes vor. Das sag ich dann am 23.",K:"Ich hab schon drei bessere Vorschläge."}},
+ {s:"Und jetzt ganz ehrlich. Was tät dir heuer am meisten gut?",a:{L:"Dass wer sagt „Ich seh, was du alles machst.“",O:"Einmal was, das nur mir Freude macht.",J:"Eine Nacht drüber schlafen, bevor ich zusag.",G:"Ruhe. Ohne dass ich mich erklären muss.",B:"Fahren, wohin ich mag. Ohne schlechtes Gewissen.",K:"Dass wer meinen Wunsch ernst nimmt.",S:"Dass wer fragt, wie's mir geht."}}
+];
+const app=document.getElementById("app");
+const misch=()=>Q.map(q=>Object.keys(q.a).map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]));
+let i=0,ans=[],mix=misch(),frei=true;
+const FUSS='<footer class="klein">Von Herzen, Kerstin · InnerVision<br><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></footer>';
+const rauf=()=>scrollTo(0,0);
+function start(){
+ app.innerHTML=`<div class="start"><div class="hand">Ich sag ja nichts, aber …</div>
+ <h1>Welcher <b>Weihnachtstyp</b> bist du?</h1>
+ <img class="foto" src="bilder/kerstin.jpg" alt="Kerstin mit Weihnachtsmütze und Finger am Mund">
+ <div class="box"><p style="margin:0">Die mit dem Braten, der in der Hängematte oder die mit dem Koffer? Bei Single Bells sitzen sie alle an einem Tisch. Bei uns daheim auch. 😅</p>
+ <p>8 Fragen, 2 Minuten. Dann weißt du, was du zu Weihnachten wirklich brauchst.</p>
+ <button class="btn" id="go">Los geht's 🎄</button>
+ <p class="klein">Tipp an, was wirklich passiert. Nicht, was du gern hättest. Deine Antworten werden nicht gespeichert.</p></div></div>${FUSS}`;
+ document.getElementById("go").onclick=()=>{i=0;ans=[];mix=misch();frage();rauf()};
+}
+function frage(){
+ frei=true;
+ app.innerHTML=`<div class="lauf"><span>Welcher Weihnachtstyp bist du?</span><span>${i+1} von ${Q.length}</span></div>
+ <div class="bar"><i style="width:${(i+1)/Q.length*100}%"></i></div>
+ <div class="box"><h2>${Q[i].s}</h2><div class="ans">${mix[i].map(k=>`<button data-k="${k}"${ans[i]===k?' class="on"':''}>${Q[i].a[k]}</button>`).join("")}</div>
+ <button class="zur" id="zur">Zurück</button></div>`;
+ app.querySelectorAll(".ans button").forEach(b=>b.onclick=()=>{
+  if(!frei)return;frei=false;
+  app.querySelectorAll(".ans .on").forEach(x=>x.classList.remove("on"));b.classList.add("on");ans[i]=b.dataset.k;
+  setTimeout(()=>{i++;i<Q.length?frage():ergebnis();rauf()},230)});
+ document.getElementById("zur").onclick=()=>{if(!frei)return;if(i){i--;frage()}else start();rauf()};
+}
+function ergebnis(){
+ // Die letzte Frage zählt etwas mehr, so gibt's kaum Gleichstand
+ const c={};ORD.forEach(k=>c[k]=0);ans.forEach((k,n)=>c[k]+=n===Q.length-1?1.5:1);
+ const so=[...ORD].sort((a,b)=>c[b]-c[a]),k=so[0],t=T[k],z=c[so[1]]>=2&&c[k]-c[so[1]]<=.5?so[1]:null;
+ const teilen="https://wa.me/?text="+encodeURIComponent(`Ich bin ${t.n}. 😅 Und welcher Weihnachtstyp bist du? ${URL_TEST}`);
+ const reden=`https://wa.me/${WA}?text=`+encodeURIComponent(`Hallo Kerstin, ich hab den Weihnachtstest gemacht und bin ${t.n}. Ich hätt gern ein Kennenlerngespräch.`);
+ app.innerHTML=`<div class="erg"><div class="hand">Du bist heuer</div><img src="bilder/${t.b}.png" alt=""><h1>${t.n}</h1><p class="unter">${t.u}</p>${z?`<p class="auch">Und ein bisserl ${T[z].n} steckt auch in dir.</p>`:""}</div>
+ <div class="box"><p style="margin:0">${t.film}</p>
+ <h3>Kommt dir das bekannt vor?</h3><p>${t.du}</p>
+ <h3>Das brauchst du wirklich</h3><p>${t.br}</p>
+ <h3>Und das ist schön an dir</h3><p>${t.gut}</p></div>
+ <div class="box satz"><div class="hand">Dein Satz für die Feiertage</div><q>${t.s}</q></div>
+ <div class="box"><h3>Deine kleine Übung</h3><p>${t.ue}</p><p>Mach einen Screenshot, dann hast du's am Heiligen Abend dabei. 🤍</p>
+ <a class="btn" href="${teilen}" target="_blank" rel="noopener">Schick ihn deiner Familie 😅</a></div>
+ <div class="box"><h3>Wer sitzt bei dir noch am Tisch?</h3><p>Tipp jemanden an. Vielleicht verstehst du dann, warum's manchmal kracht.</p>
+ <div class="tisch">${ORD.filter(x=>x!==k).map(x=>`<details><summary><img src="bilder/${T[x].b}.png" alt=""><span>${T[x].n}</span></summary><p>${T[x].film}</p><p><b>Braucht eigentlich</b><br>${T[x].br}</p></details>`).join("")}</div></div>
+ <div class="box"><h3>Und was sagt dein Human Design?</h3><p>${t.n} tickt für mich wie ${t.hd}. Das ist mit Augenzwinkern gemeint. 😉 Was du wirklich bist, steht in deinem eigenen Chart.</p>
+ <p>Wenn du dich wiedererkannt hast und mehr wissen magst, schreib mir. Wir lernen uns kurz kennen, ganz unverbindlich.</p>
+ <a class="btn" href="${reden}" target="_blank" rel="noopener">Kerstin auf WhatsApp schreiben</a>
+ <a class="btn leer" href="../woher-kommt-das/">Test, woher das kommen könnte</a>
+ <button class="zur" id="neu">Nochmal machen</button></div>
+ <p class="klein" style="text-align:center;margin-top:20px">Ein Test zum Schmunzeln und Nachspüren. Keine Diagnose, kein Ersatz für ärztliche oder therapeutische Begleitung. Von mir gemacht, weil ich den Film so gern mag, ohne Verbindung zu den Machern.</p>${FUSS}`;
+ document.getElementById("neu").onclick=()=>{start();rauf()};
+}
+start();
+</script>
+</body>
+</html>
